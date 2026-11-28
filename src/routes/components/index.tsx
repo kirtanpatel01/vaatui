@@ -68,7 +68,7 @@ function ComponentsIndexPage() {
 
             return (
               <section key={category}>
-                <h2 className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-4 pb-2 border-b border-border/50">
+                <h2 className="text-sm font-medium tracking-wider text-muted-foreground mb-4 pb-2 border-b border-border/50">
                   {category}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-5">

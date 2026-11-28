@@ -29,7 +29,7 @@ export function MessageDateSeparator({
         return (
           <div className="flex w-full items-center gap-3">
             <div className="h-px flex-1 bg-border/60" />
-            <span className="rounded-md px-2 py-0.5 text-[11px] font-medium tracking-tight text-muted-foreground select-none">
+            <span className="rounded-md px-2 py-0.5 text-xs font-medium tracking-tight text-muted-foreground select-none">
               {date}
             </span>
             <div className="h-px flex-1 bg-border/60" />
@@ -38,14 +38,14 @@ export function MessageDateSeparator({
 
       case "frosted":
         return (
-          <span className="inline-flex items-center rounded-full border border-border/40 bg-background/60 px-3.5 py-1 text-[11px] font-medium text-foreground/80 shadow-xs backdrop-blur-md select-none transition-colors">
+          <span className="inline-flex items-center rounded-full border border-border/40 bg-background/60 px-3.5 py-1 text-xs font-medium text-foreground/80 shadow-xs backdrop-blur-md select-none transition-colors">
             {date}
           </span>
         )
 
       case "outline":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/90 px-3 py-0.5 text-[11px] font-medium text-muted-foreground shadow-2xs select-none">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/90 px-3 py-0.5 text-xs font-medium text-muted-foreground shadow-2xs select-none">
             <span className="size-1.5 rounded-full bg-primary/60" />
             {date}
           </span>
@@ -55,7 +55,7 @@ export function MessageDateSeparator({
       case "pill":
       default:
         return (
-          <span className="inline-flex items-center rounded-full bg-secondary/80 px-3 py-1 text-[11px] font-medium text-muted-foreground shadow-2xs backdrop-blur-xs select-none transition-all hover:bg-secondary">
+          <span className="inline-flex items-center rounded-full bg-secondary/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-2xs backdrop-blur-xs select-none transition-all hover:bg-secondary">
             {date}
           </span>
         )

@@ -58,11 +58,11 @@ export function VoiceRecorder({
             )}
           />
         </span>
-        <span className="text-xs font-semibold tabular-nums text-destructive min-w-[36px]">
+        <span className="text-sm font-semibold tabular-nums text-destructive min-w-[36px]">
           {minutes}:{formattedSeconds}
         </span>
         {isPaused && (
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-starred bg-starred/15 px-1.5 py-0.5 rounded-sm">
+          <span className="text-sm font-semibold tracking-wider text-starred bg-starred/15 px-1.5 py-0.5 rounded-sm">
             Paused
           </span>
         )}

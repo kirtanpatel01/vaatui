@@ -116,20 +116,20 @@ export function CreatePollModal({ open, onOpenChange, onCreatePoll }: CreatePoll
           <div className="p-5 space-y-4 max-h-[60vh] overflow-y-auto">
             {/* Question Input */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-foreground">Question</label>
+              <label className="text-sm font-semibold text-foreground">Question</label>
               <input
                 type="text"
                 required
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="Ask a question..."
-                className="w-full h-9 rounded-xl border border-border/80 bg-muted/30 px-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
+                className="w-full h-9 rounded-xl border border-border/80 bg-muted/30 px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
               />
             </div>
 
             {/* Options */}
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-foreground">Options</label>
+              <label className="text-sm font-semibold text-foreground">Options</label>
               <div className="space-y-2">
                 {options.map((opt, idx) => (
                   <div key={idx} className="flex items-center gap-2">
@@ -139,7 +139,7 @@ export function CreatePollModal({ open, onOpenChange, onCreatePoll }: CreatePoll
                       value={opt}
                       onChange={(e) => handleOptionChange(idx, e.target.value)}
                       placeholder={`Option ${idx + 1}`}
-                      className="flex-1 h-8 rounded-xl border border-border/80 bg-muted/20 px-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
+                      className="flex-1 h-8 rounded-xl border border-border/80 bg-muted/20 px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
                     />
                     {options.length > 2 && (
                       <button
@@ -161,7 +161,7 @@ export function CreatePollModal({ open, onOpenChange, onCreatePoll }: CreatePoll
                   variant="ghost"
                   size="sm"
                   onClick={handleAddOption}
-                  className="w-full h-8 text-xs gap-1.5 text-primary hover:text-primary/90 mt-1 cursor-pointer"
+                  className="w-full h-8 text-sm gap-1.5 text-primary hover:text-primary/90 mt-1 cursor-pointer"
                 >
                   <IconPlus className="size-3.5" />
                   <span>Add option</span>
@@ -177,7 +177,7 @@ export function CreatePollModal({ open, onOpenChange, onCreatePoll }: CreatePoll
                 onChange={(e) => setAllowMultiple(e.target.checked)}
                 className="size-4 rounded accent-primary cursor-pointer"
               />
-              <span className="text-xs text-foreground font-medium">Allow multiple answers</span>
+              <span className="text-sm text-foreground font-medium">Allow multiple answers</span>
             </label>
           </div>
 

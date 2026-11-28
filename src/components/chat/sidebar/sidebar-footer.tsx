@@ -48,7 +48,7 @@ export function SidebarFooter({ className, onOpenSettings }: SidebarFooterProps)
           <p className="text-xs font-semibold leading-tight text-foreground truncate group-hover:text-primary transition-colors">
             {currentUser.name}
           </p>
-          <p className="text-[11px] text-muted-foreground truncate">
+          <p className="text-xs text-muted-foreground truncate">
             {currentUser.thought || currentUser.phone || currentUser.username}
           </p>
         </div>

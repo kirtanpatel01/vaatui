@@ -50,8 +50,8 @@ export function LinksTabContent({ links }: LinksTabContentProps) {
     return (
       <div className="flex flex-col items-center justify-center py-8 text-center text-muted-foreground">
         <IconLinkOff className="size-8 opacity-40 mb-1.5 stroke-[1.5]" />
-        <p className="text-xs font-medium text-foreground">No links shared</p>
-        <p className="text-[11px] opacity-75 max-w-[200px]">
+        <p className="text-sm font-medium text-foreground">No links shared</p>
+        <p className="text-sm opacity-75 max-w-[200px]">
           Web links shared in this chat will appear here.
         </p>
       </div>
@@ -75,7 +75,7 @@ export function LinksTabContent({ links }: LinksTabContentProps) {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 min-w-0">
                 {renderDomainIcon(linkItem.domain)}
-                <span className="text-[11px] font-semibold text-primary truncate uppercase tracking-wider">
+                <span className="text-sm font-semibold text-primary truncate tracking-wider">
                   {linkItem.domain}
                 </span>
               </div>
@@ -108,18 +108,18 @@ export function LinksTabContent({ links }: LinksTabContentProps) {
             </div>
 
             {linkItem.title && linkItem.title !== linkItem.domain && (
-              <h4 className="text-xs font-semibold text-foreground line-clamp-1 leading-snug group-hover/link:underline">
+              <h4 className="text-sm font-semibold text-foreground line-clamp-1 leading-snug group-hover/link:underline">
                 {linkItem.title}
               </h4>
             )}
 
             {linkItem.description && (
-              <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed">
+              <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                 {linkItem.description}
               </p>
             )}
 
-            <span className="text-[10px] text-muted-foreground/80 truncate block">
+            <span className="text-sm text-muted-foreground/80 truncate block">
               {linkItem.url}
             </span>
           </div>

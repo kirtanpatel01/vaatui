@@ -28,7 +28,7 @@ export function DetailsTabs({
   return (
     <div className={cn("p-3 flex flex-col flex-1 min-h-0", className)}>
       {!hideSectionHeader && (
-        <span className="text-[10px] font-semibold tracking-wider uppercase text-muted-foreground block px-1 mb-2">
+        <span className="text-sm font-semibold tracking-wider text-muted-foreground block px-1 mb-2">
           Shared Media & Docs
         </span>
       )}
@@ -42,7 +42,7 @@ export function DetailsTabs({
           >
             <IconPhoto className="size-3.5 shrink-0" />
             <span className="truncate">Media</span>
-            <span className="text-[10px] opacity-75 tabular-nums">({mediaMessages.length})</span>
+            <span className="text-sm opacity-75 tabular-nums">({mediaMessages.length})</span>
           </TabsTrigger>
 
           <TabsTrigger
@@ -52,7 +52,7 @@ export function DetailsTabs({
           >
             <IconFile className="size-3.5 shrink-0" />
             <span className="truncate">Files</span>
-            <span className="text-[10px] opacity-75 tabular-nums">({fileMessages.length})</span>
+            <span className="text-sm opacity-75 tabular-nums">({fileMessages.length})</span>
           </TabsTrigger>
 
           <TabsTrigger
@@ -62,7 +62,7 @@ export function DetailsTabs({
           >
             <IconLink className="size-3.5 shrink-0" />
             <span className="truncate">Links</span>
-            <span className="text-[10px] opacity-75 tabular-nums">({links.length})</span>
+            <span className="text-sm opacity-75 tabular-nums">({links.length})</span>
           </TabsTrigger>
         </TabsList>
 

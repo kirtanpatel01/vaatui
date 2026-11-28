@@ -16,20 +16,20 @@ function renderFileIcon(fileName?: string) {
   const ext = fileName?.split(".").pop()?.toLowerCase() || ""
   if (ext === "pdf") {
     return (
-      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive font-bold text-[10px]">
+      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive font-bold text-sm">
         <IconFileTypePdf className="size-5" />
       </div>
     )
   }
   if (ext === "zip" || ext === "fig" || ext === "tar") {
     return (
-      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-starred/10 text-starred font-bold text-[10px]">
+      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-starred/10 text-starred font-bold text-sm">
         <IconArchive className="size-5" />
       </div>
     )
   }
   return (
-    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary font-bold text-[10px]">
+    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary font-bold text-sm">
       <IconFileText className="size-5" />
     </div>
   )
@@ -40,8 +40,8 @@ export function FilesTabContent({ fileMessages }: FilesTabContentProps) {
     return (
       <div className="flex flex-col items-center justify-center py-8 text-center text-muted-foreground">
         <IconFileX className="size-8 opacity-40 mb-1.5 stroke-[1.5]" />
-        <p className="text-xs font-medium text-foreground">No documents or files</p>
-        <p className="text-[11px] opacity-75 max-w-[200px]">
+        <p className="text-sm font-medium text-foreground">No documents or files</p>
+        <p className="text-sm opacity-75 max-w-[200px]">
           Files and attachments will appear here.
         </p>
       </div>
@@ -76,10 +76,10 @@ export function FilesTabContent({ fileMessages }: FilesTabContentProps) {
             <div className="flex items-center gap-2.5 min-w-0">
               {renderFileIcon(fileName)}
               <div className="min-w-0">
-                <span className="text-xs font-semibold text-foreground truncate block leading-snug group-hover/file:text-primary transition-colors">
+                <span className="text-sm font-semibold text-foreground truncate block leading-snug group-hover/file:text-primary transition-colors">
                   {fileName}
                 </span>
-                <span className="text-[10px] text-muted-foreground block mt-0.5">
+                <span className="text-sm text-muted-foreground block mt-0.5">
                   {fileSize} • {msg.timestamp}
                 </span>
               </div>

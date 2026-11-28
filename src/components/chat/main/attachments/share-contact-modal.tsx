@@ -102,7 +102,7 @@ export function ShareContactModal({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search contacts..."
-              className="w-full h-8 pl-8 pr-3 rounded-xl bg-muted/30 border border-border/80 text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
+              className="w-full h-8 pl-8 pr-3 rounded-xl bg-muted/30 border border-border/80 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
             />
           </div>
         </div>
@@ -110,7 +110,7 @@ export function ShareContactModal({
         {/* Contact list */}
         <div className="flex-1 overflow-y-auto p-2 space-y-1 no-scrollbar">
           {filtered.length === 0 ? (
-            <div className="py-8 text-center text-xs text-muted-foreground">
+            <div className="py-8 text-center text-sm text-muted-foreground">
               No contacts found
             </div>
           ) : (
@@ -124,12 +124,12 @@ export function ShareContactModal({
                   className="flex items-center justify-between gap-3 p-2.5 rounded-2xl hover:bg-muted/60 transition-colors cursor-pointer select-none"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted font-semibold text-xs text-foreground">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted font-semibold text-sm text-foreground">
                       {c.name[0]}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-foreground truncate">{c.name}</p>
-                      <p className="text-[11px] text-muted-foreground truncate">{c.phone || "+91 98250 11223"}</p>
+                      <p className="text-sm font-semibold text-foreground truncate">{c.name}</p>
+                      <p className="text-sm text-muted-foreground truncate">{c.phone || "+91 98250 11223"}</p>
                     </div>
                   </div>
 

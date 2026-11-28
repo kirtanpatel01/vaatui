@@ -42,7 +42,7 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
         >
           <IconArrowLeft className="size-4" />
         </Button>
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <h3 className="text-sm font-semibold tracking-wider text-muted-foreground">
           Chats & Appearance
         </h3>
       </div>
@@ -51,7 +51,7 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
       <div className="flex-1 overflow-y-auto min-h-0 p-4 space-y-5 [scrollbar-width:thin]">
         {/* Theme Section */}
         <div>
-          <span className="text-[10px] font-semibold tracking-wider uppercase text-muted-foreground block mb-2">
+          <span className="text-sm font-semibold tracking-wider text-muted-foreground block mb-2">
             Theme Mode
           </span>
           <div className="grid grid-cols-3 gap-2">
@@ -66,7 +66,7 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
               )}
             >
               <IconSun className="size-5" />
-              <span className="text-xs">Light</span>
+              <span className="text-sm">Light</span>
             </button>
 
             <button
@@ -80,7 +80,7 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
               )}
             >
               <IconMoon className="size-5" />
-              <span className="text-xs">Dark</span>
+              <span className="text-sm">Dark</span>
             </button>
 
             <button
@@ -94,7 +94,7 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
               )}
             >
               <IconDeviceDesktop className="size-5" />
-              <span className="text-xs">System</span>
+              <span className="text-sm">System</span>
             </button>
           </div>
         </div>
@@ -103,10 +103,10 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
         <div className="rounded-xl border border-border/60 bg-card p-3 shadow-2xs space-y-3">
           <div className="flex items-center justify-between gap-3">
             <label htmlFor="enter-is-send" className="min-w-0 flex-1 cursor-pointer">
-              <span className="text-xs font-medium text-foreground block">
+              <span className="text-sm font-medium text-foreground block">
                 Enter is send
               </span>
-              <span className="text-[11px] text-muted-foreground block mt-0.5">
+              <span className="text-sm text-muted-foreground block mt-0.5">
                 {enterIsSend
                   ? "Press Enter to send message, Shift + Enter for a new line"
                   : "Press Enter for a new line, Ctrl + Enter to send message"}

@@ -38,7 +38,7 @@ export function DetailsHeader({
           >
             <IconArrowLeft className="size-4" />
           </Button>
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground truncate ml-1">
+          <h3 className="text-sm font-semibold tracking-wider text-muted-foreground truncate ml-1">
             Media, links and docs
           </h3>
         </div>
@@ -67,7 +67,7 @@ export function DetailsHeader({
         ) : (
           <IconInfoCircle className="size-4 text-muted-foreground shrink-0" />
         )}
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground truncate">
+        <h3 className="text-sm font-semibold tracking-wider text-muted-foreground truncate">
           {isGroup ? "Group Details" : isAnnouncement ? "Channel Details" : "Contact Details"}
         </h3>
       </div>

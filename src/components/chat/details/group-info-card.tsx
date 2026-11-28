@@ -36,10 +36,10 @@ export function GroupInfoCard({
   }
 
   return (
-    <div className="p-4 space-y-4 text-xs">
+    <div className="p-4 space-y-4 text-sm">
       {/* Description & Creation info */}
       <div>
-        <span className="text-[10px] font-semibold tracking-wider uppercase text-muted-foreground block mb-1">
+        <span className="text-sm font-semibold tracking-wider text-muted-foreground block mb-1">
           Group Description
         </span>
         <p className="text-foreground leading-relaxed">
@@ -47,7 +47,7 @@ export function GroupInfoCard({
             "Welcome to the group! Keep conversations polite and productive."}
         </p>
         {contact.createdAt && (
-          <p className="text-[10px] text-muted-foreground mt-1.5 flex items-center gap-1">
+          <p className="text-sm text-muted-foreground mt-1.5 flex items-center gap-1">
             <span>Created by {contact.createdBy || "Admin"} on {contact.createdAt}</span>
           </p>
         )}
@@ -58,10 +58,10 @@ export function GroupInfoCard({
       {/* Group Members List */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <span className="text-[10px] font-semibold tracking-wider uppercase text-muted-foreground">
+          <span className="text-sm font-semibold tracking-wider text-muted-foreground">
             Members ({contact.members?.length || 0})
           </span>
-          <span className="text-[10px] text-online font-medium">
+          <span className="text-sm text-online font-medium">
             {contact.members?.filter((m) => m.isOnline).length || 1} online
           </span>
         </div>
@@ -74,7 +74,7 @@ export function GroupInfoCard({
             placeholder="Search members..."
             value={memberSearchQuery}
             onChange={(e) => setMemberSearchQuery(e.target.value)}
-            className="w-full rounded-md border border-border/60 bg-muted/30 pl-8 pr-2.5 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-ring"
+            className="w-full rounded-md border border-border/60 bg-muted/30 pl-8 pr-2.5 py-1 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-ring"
           />
         </div>
 
@@ -104,21 +104,21 @@ export function GroupInfoCard({
                 )}
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="relative flex size-6.5 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-semibold">
+                  <div className="relative flex size-6.5 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold">
                     {member.name.charAt(0)}
                     {member.isOnline && (
                       <span className="absolute bottom-0 right-0 size-2 rounded-full bg-online ring-1 ring-background" />
                     )}
                   </div>
                   <div className="min-w-0">
-                    <span className="font-medium text-xs text-foreground truncate block">
-                      {member.name} {isCurrentUser && <span className="text-[10px] text-muted-foreground font-normal">(You)</span>}
+                    <span className="font-medium text-sm text-foreground truncate block">
+                      {member.name} {isCurrentUser && <span className="text-sm text-muted-foreground font-normal">(You)</span>}
                     </span>
                   </div>
                 </div>
 
                 {member.role === "admin" && (
-                  <span className="px-1.5 py-0.2 rounded-md bg-primary/10 text-primary text-[10px] font-semibold shrink-0">
+                  <span className="px-1.5 py-0.2 rounded-md bg-primary/10 text-primary text-sm font-semibold shrink-0">
                     Admin
                   </span>
                 )}
@@ -133,7 +133,7 @@ export function GroupInfoCard({
       <button
         type="button"
         onClick={handleLeaveGroup}
-        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
       >
         <IconLogout className="size-4" />
         <span>Exit Group</span>

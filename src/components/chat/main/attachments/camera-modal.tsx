@@ -158,7 +158,7 @@ export function CameraModal({ open, onOpenChange, onCapture }: CameraModalProps)
         {/* Viewfinder Area */}
         <div className="relative bg-muted aspect-4/3 flex items-center justify-center overflow-hidden">
           {cameraError ? (
-            <div className="flex flex-col items-center gap-2 p-6 text-center text-xs text-muted-foreground max-w-xs">
+            <div className="flex flex-col items-center gap-2 p-6 text-center text-sm text-muted-foreground max-w-xs">
               <IconAlertCircle className="size-8 text-destructive" />
               <p>{cameraError}</p>
             </div>

@@ -62,7 +62,7 @@ export function PinnedMessageBar({
 
         {/* Counter indicator if multiple pins */}
         {totalCount > 1 && (
-          <span className="text-[10px] font-medium text-muted-foreground shrink-0 tabular-nums">
+          <span className="text-xs font-medium text-muted-foreground shrink-0 tabular-nums">
             {currentIndex + 1}/{totalCount}
           </span>
         )}

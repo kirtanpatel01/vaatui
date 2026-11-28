@@ -104,12 +104,12 @@ export function ChatHeaderSearch({
           onKeyDown={handleKeyDown}
           placeholder="Search messages..."
           tabIndex={isSearchOpen ? 0 : -1}
-          className="h-9 px-0 text-xs"
+          className="h-9 px-0 text-sm"
         />
 
         {/* Match Counter & Next/Prev when there are results */}
         {searchQuery.trim().length > 0 && (
-          <InputGroupAddon align="inline-end" className="gap-0.5 pr-0.5 text-[11px] font-medium select-none">
+          <InputGroupAddon align="inline-end" className="gap-0.5 pr-0.5 text-sm font-medium select-none">
             {searchMatchCount > 0 ? (
               <>
                 <span className="tabular-nums mr-0.5">

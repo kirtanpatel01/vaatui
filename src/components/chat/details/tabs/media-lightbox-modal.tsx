@@ -252,7 +252,7 @@ export function MediaLightboxModal({
       <header className="h-14 shrink-0 flex items-center justify-between px-4 bg-card/80 border-b border-border/60 backdrop-blur-md z-20">
         {/* Left: Sender info */}
         <div className="flex items-center gap-3 min-w-0">
-          <div className="size-9 rounded-full overflow-hidden shrink-0 bg-muted border border-border flex items-center justify-center text-xs font-semibold text-foreground">
+          <div className="size-9 rounded-full overflow-hidden shrink-0 bg-muted border border-border flex items-center justify-center text-sm font-semibold text-foreground">
             {media.senderAvatar || activeContact.avatar ? (
               <img
                 src={media.senderAvatar || activeContact.avatar}
@@ -268,7 +268,7 @@ export function MediaLightboxModal({
             <h4 className="text-sm font-semibold text-foreground truncate max-w-[220px]">
               {media.senderName || activeContact.name}
             </h4>
-            <p className="text-[11px] text-muted-foreground truncate">
+            <p className="text-sm text-muted-foreground truncate">
               {media.timestamp}
               {media.date && media.date !== "Today" ? ` • ${media.date}` : ""}
             </p>
@@ -296,7 +296,7 @@ export function MediaLightboxModal({
             <button
               type="button"
               onClick={() => handleZoomChange(1)}
-              className="px-2 py-1 rounded-md text-xs font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors flex items-center gap-1 cursor-pointer"
+              className="px-2 py-1 rounded-md text-sm font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors flex items-center gap-1 cursor-pointer"
               title="Reset Zoom (0)"
             >
               <IconZoomReset className="size-3.5" />
@@ -453,7 +453,7 @@ export function MediaLightboxModal({
 
         {/* Message Caption (if available) */}
         {media.text && (
-          <div className="absolute bottom-4 z-20 max-w-xl px-4 py-2 rounded-xl bg-card/90 border border-border text-xs text-card-foreground text-center backdrop-blur-md shadow-md pointer-events-auto">
+          <div className="absolute bottom-4 z-20 max-w-xl px-4 py-2 rounded-xl bg-card/90 border border-border text-sm text-card-foreground text-center backdrop-blur-md shadow-md pointer-events-auto">
             {media.text}
           </div>
         )}
@@ -493,7 +493,7 @@ export function MediaLightboxModal({
                       loading="lazy"
                     />
                   ) : (
-                    <div className="size-full bg-muted text-muted-foreground flex items-center justify-center text-xs">
+                    <div className="size-full bg-muted text-muted-foreground flex items-center justify-center text-sm">
                       {itemIsVideo ? "🎥" : "🖼️"}
                     </div>
                   )}

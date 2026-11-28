@@ -117,7 +117,7 @@ export function CreateTabSheet({
           <h3 className="font-heading text-base font-medium text-foreground leading-none">
             New Filter Tab
           </h3>
-          <p className="text-xs text-muted-foreground mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             Select conversations for this tab.
           </p>
         </div>
@@ -139,7 +139,7 @@ export function CreateTabSheet({
         <ScrollArea className="flex-1 min-h-0">
           <div className="p-4 space-y-4">
             <div className="space-y-1.5">
-              <label htmlFor="tab-name-input" className="text-xs font-medium text-foreground">
+              <label htmlFor="tab-name-input" className="text-sm font-medium text-foreground">
                 Tab Name
               </label>
               <Input
@@ -153,7 +153,7 @@ export function CreateTabSheet({
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-muted-foreground">
+                <span className="text-sm font-medium text-muted-foreground">
                   Include Conversations ({selectedIds.size})
                 </span>
                 <button
@@ -165,7 +165,7 @@ export function CreateTabSheet({
                         : new Set(contacts.map((c) => c.id))
                     )
                   }
-                  className="text-[11px] text-primary hover:underline font-medium cursor-pointer"
+                  className="text-sm text-primary hover:underline font-medium cursor-pointer"
                 >
                   {selectedIds.size === contacts.length ? "Deselect All" : "Select All"}
                 </button>
@@ -192,7 +192,7 @@ export function CreateTabSheet({
                         onClick={(e) => e.stopPropagation()}
                       />
 
-                      <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold">
+                      <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold">
                         {contact.type === "group" ? (
                           <IconUsers className="size-4 text-muted-foreground" />
                         ) : contact.type === "announcement" ? (
@@ -203,8 +203,8 @@ export function CreateTabSheet({
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs text-foreground truncate">{contact.name}</p>
-                        <p className="text-[10px] text-muted-foreground truncate">
+                        <p className="text-sm text-foreground truncate">{contact.name}</p>
+                        <p className="text-sm text-muted-foreground truncate">
                           {contact.lastMessage.text}
                         </p>
                       </div>

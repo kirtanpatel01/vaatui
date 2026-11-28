@@ -88,7 +88,7 @@ export function LinkAttachmentBubble({
         </p>
         <p
           className={cn(
-            "text-[11px] truncate leading-tight mt-0.5",
+            "text-xs truncate leading-tight mt-0.5",
             isSentByMe ? "text-primary-foreground/65" : "text-muted-foreground"
           )}
         >

@@ -84,7 +84,7 @@ export function MessageReactions({
             ))}
           </span>
           {totalCount > 1 && (
-            <span className="text-[11px] font-medium text-muted-foreground tabular-nums leading-none">
+            <span className="text-xs font-medium text-muted-foreground tabular-nums leading-none">
               {totalCount}
             </span>
           )}
@@ -176,7 +176,7 @@ export function MessageReactions({
                             <p className="text-xs font-medium text-foreground leading-tight">
                               You
                             </p>
-                            <p className="text-[11px] text-muted-foreground leading-tight mt-0.5">
+                            <p className="text-xs text-muted-foreground leading-tight mt-0.5">
                               Click to remove
                             </p>
                           </div>

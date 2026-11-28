@@ -30,9 +30,9 @@ export const ArchivedChatsTrigger = React.forwardRef<
         <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
           <IconArchive className="size-3.5" />
         </div>
-        <span className="text-xs font-medium text-foreground">Archived</span>
+        <span className="text-sm font-medium text-foreground">Archived</span>
       </div>
-      <div className="flex items-center gap-1 text-xs text-muted-foreground">
+      <div className="flex items-center gap-1 text-sm text-muted-foreground">
         <span>{count}</span>
         <IconChevronRight className="size-3.5" />
       </div>
@@ -112,7 +112,7 @@ export function ArchivedChatsSheet({
             <h3 className="font-heading text-base font-semibold text-foreground leading-none">
               Archived Chats
             </h3>
-            <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+            <span className="rounded-full bg-secondary px-2 py-0.5 text-sm font-semibold text-muted-foreground">
               {archivedContacts.length}
             </span>
           </div>
@@ -127,7 +127,7 @@ export function ArchivedChatsSheet({
               <IconArchive className="size-6" />
             </div>
             <p className="text-sm font-medium text-foreground">No archived chats</p>
-            <p className="text-xs text-muted-foreground mt-1 max-w-[200px]">
+            <p className="text-sm text-muted-foreground mt-1 max-w-[200px]">
               Chats you archive will appear here instead of your main list.
             </p>
           </div>

@@ -169,7 +169,7 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
         <div className="flex flex-col h-full bg-background text-foreground">
           {/* Header */}
           <div className="flex h-14 shrink-0 items-center justify-between px-4 border-b border-border/60 bg-muted/20">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <h3 className="text-sm font-semibold tracking-wider text-muted-foreground">
               Settings
             </h3>
             <Button
@@ -191,7 +191,7 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search settings..."
-                className="pl-8 text-xs h-8 bg-muted/40 border-border/50"
+                className="pl-8 text-sm h-8 bg-muted/40 border-border/50"
               />
             </div>
           </div>
@@ -204,7 +204,7 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
               <button
                 type="button"
                 onClick={() => setView("profile")}
-                className="relative mb-2 px-3 py-1 rounded-full bg-muted/70 hover:bg-muted text-foreground text-xs font-medium border border-border/60 shadow-2xs transition-all cursor-pointer flex items-center gap-1.5 max-w-[90%]"
+                className="relative mb-2 px-3 py-1 rounded-full bg-muted/70 hover:bg-muted text-foreground text-sm font-medium border border-border/60 shadow-2xs transition-all cursor-pointer flex items-center gap-1.5 max-w-[90%]"
                 title="Click to edit thought"
               >
                 <IconMessageDots className="size-3 text-primary shrink-0" />
@@ -239,7 +239,7 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
               >
                 {currentUser.name}
               </h4>
-              <p className="text-[11px] text-muted-foreground truncate max-w-[220px]">
+              <p className="text-sm text-muted-foreground truncate max-w-[220px]">
                 {currentUser.username || currentUser.phone}
               </p>
             </div>
@@ -260,10 +260,10 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
                         <Icon className="size-4" />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-xs font-medium text-foreground block truncate">
+                        <span className="text-sm font-medium text-foreground block truncate">
                           {item.label}
                         </span>
-                        <span className="text-[10px] text-muted-foreground block truncate">
+                        <span className="text-sm text-muted-foreground block truncate">
                           {item.description}
                         </span>
                       </div>
@@ -271,7 +271,7 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
 
                     <div className="flex items-center gap-2 shrink-0">
                       {item.badge !== undefined && (
-                        <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground">
+                        <span className="text-sm font-bold px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground">
                           {item.badge}
                         </span>
                       )}
@@ -293,8 +293,8 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
                   <IconLogout className="size-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="text-xs font-medium block">Log out</span>
-                  <span className="text-[10px] text-destructive/70 block">
+                  <span className="text-sm font-medium block">Log out</span>
+                  <span className="text-sm text-destructive/70 block">
                     Sign out of this session
                   </span>
                 </div>

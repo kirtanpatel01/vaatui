@@ -47,7 +47,7 @@ export function PhotoAttachmentBubble({
 
         {/* Gradient Overlay & Download Button */}
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-2 bg-gradient-to-t from-background/90 via-background/40 to-transparent text-foreground opacity-90 transition-opacity">
-          <span className="text-[10px] tabular-nums font-medium opacity-90 backdrop-blur-xs px-1.5 py-0.5 rounded-md bg-background/60">
+          <span className="text-xs tabular-nums font-medium opacity-90 backdrop-blur-xs px-1.5 py-0.5 rounded-md bg-background/60">
             {fileSize}
           </span>
           <button
@@ -72,7 +72,7 @@ export function PhotoAttachmentBubble({
               isSentByMe ? "text-primary-foreground/75" : "text-muted-foreground"
             }`}
           >
-            <span className="text-[10px] tabular-nums leading-none tracking-tight">{timestamp}</span>
+            <span className="text-xs tabular-nums leading-none tracking-tight">{timestamp}</span>
             {isSentByMe && <DeliveryStatusIcon status={status} className="size-3" />}
           </div>
         </div>
@@ -82,7 +82,7 @@ export function PhotoAttachmentBubble({
             isSentByMe ? "text-primary-foreground/75" : "text-muted-foreground"
           }`}
         >
-          <span className="text-[10px] tabular-nums leading-none">{timestamp}</span>
+          <span className="text-xs tabular-nums leading-none">{timestamp}</span>
           {isSentByMe && <DeliveryStatusIcon status={status} className="size-3" />}
         </div>
       )}

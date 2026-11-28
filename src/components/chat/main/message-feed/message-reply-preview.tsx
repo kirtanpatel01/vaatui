@@ -44,7 +44,7 @@ export function MessageReplyPreview({
           />
           <span
             className={cn(
-              "text-[11px] font-semibold tracking-tight truncate",
+              "text-xs font-semibold tracking-tight truncate",
               isSentByMe ? "text-chat-bubble-sent-foreground font-semibold" : "text-primary"
             )}
           >
@@ -53,7 +53,7 @@ export function MessageReplyPreview({
         </div>
         <p
           className={cn(
-            "text-[11px] truncate mt-0.5 line-clamp-1",
+            "text-xs truncate mt-0.5 line-clamp-1",
             isSentByMe ? "text-chat-bubble-sent-foreground/70" : "text-muted-foreground"
           )}
         >

@@ -72,7 +72,7 @@ export function AttachmentMenu({
         sideOffset={12}
         className="w-52 p-1.5"
       >
-        <div className="flex flex-col gap-0.5 text-xs font-medium">
+        <div className="flex flex-col gap-0.5 text-sm font-medium">
           {options.map((item) => {
             const handleClick = () => {
               onOpenChange(false)

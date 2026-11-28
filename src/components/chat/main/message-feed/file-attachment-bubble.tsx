@@ -34,7 +34,7 @@ export function FileAttachmentBubble({
     >
       <div
         className={cn(
-          "flex size-10 shrink-0 flex-col items-center justify-center rounded-lg font-bold text-[10px] tracking-tight",
+          "flex size-10 shrink-0 flex-col items-center justify-center rounded-lg font-bold text-xs tracking-tight",
           isSentByMe
             ? "bg-chat-bubble-sent-foreground/15 text-chat-bubble-sent-foreground"
             : "bg-primary/10 text-primary"
@@ -55,7 +55,7 @@ export function FileAttachmentBubble({
         </p>
         <p
           className={cn(
-            "text-[11px] mt-0.5",
+            "text-xs mt-0.5",
             isSentByMe ? "text-chat-bubble-sent-foreground/75" : "text-muted-foreground"
           )}
         >

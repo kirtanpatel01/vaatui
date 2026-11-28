@@ -270,7 +270,7 @@ export function VoiceNoteBubble({
         type="button"
         onClick={toggleSpeed}
         className={cn(
-          "rounded-md px-1.5 py-0.5 text-[10px] font-semibold tabular-nums shrink-0 cursor-pointer transition-all",
+          "rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums shrink-0 cursor-pointer transition-all",
           isSentByMe
             ? "bg-chat-bubble-sent-foreground/15 text-chat-bubble-sent-foreground hover:bg-chat-bubble-sent-foreground/25"
             : "bg-background/80 text-foreground border border-border/60 hover:bg-background"

@@ -53,10 +53,10 @@ export function ContactInfoCard({
   }
 
   return (
-    <div className="p-4 space-y-4 text-xs">
+    <div className="p-4 space-y-4 text-sm">
       {/* About / Bio */}
       <div>
-        <span className="text-[10px] font-semibold tracking-wider uppercase text-muted-foreground block mb-1">
+        <span className="text-sm font-semibold tracking-wider text-muted-foreground block mb-1">
           About
         </span>
         <p className="text-foreground leading-relaxed">
@@ -68,15 +68,15 @@ export function ContactInfoCard({
 
       {/* Phone & Username with One-Click Copy */}
       <div className="space-y-2.5">
-        <span className="text-[10px] font-semibold tracking-wider uppercase text-muted-foreground block">
+        <span className="text-sm font-semibold tracking-wider text-muted-foreground block">
           Contact Info
         </span>
 
         {contact.phone && (
           <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-muted/40 border border-border/50">
             <div className="min-w-0">
-              <span className="text-[10px] text-muted-foreground block leading-none">Phone</span>
-              <span className="font-medium text-foreground text-xs mt-0.5 block truncate">
+              <span className="text-sm text-muted-foreground block leading-none">Phone</span>
+              <span className="font-medium text-foreground text-sm mt-0.5 block truncate">
                 {contact.phone}
               </span>
             </div>
@@ -98,8 +98,8 @@ export function ContactInfoCard({
         {contact.username && (
           <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-muted/40 border border-border/50">
             <div className="min-w-0">
-              <span className="text-[10px] text-muted-foreground block leading-none">Username</span>
-              <span className="font-medium text-foreground text-xs mt-0.5 block truncate">
+              <span className="text-sm text-muted-foreground block leading-none">Username</span>
+              <span className="font-medium text-foreground text-sm mt-0.5 block truncate">
                 {contact.username}
               </span>
             </div>
@@ -125,10 +125,10 @@ export function ContactInfoCard({
           <Separator />
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-semibold tracking-wider uppercase text-muted-foreground">
+              <span className="text-sm font-semibold tracking-wider text-muted-foreground">
                 Groups in Common
               </span>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground">
+              <span className="text-sm font-bold px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground">
                 {mutualGroups.length}
               </span>
             </div>
@@ -141,14 +141,14 @@ export function ContactInfoCard({
                   className="flex items-center justify-between gap-2.5 p-2 rounded-lg hover:bg-muted/60 transition-colors cursor-pointer border border-transparent hover:border-border/60"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground text-xs font-semibold">
+                    <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground text-sm font-semibold">
                       <IconUsers className="size-4" />
                     </div>
                     <div className="min-w-0">
-                      <span className="font-medium text-xs text-foreground block truncate">
+                      <span className="font-medium text-sm text-foreground block truncate">
                         {group.name}
                       </span>
-                      <span className="text-[10px] text-muted-foreground block truncate">
+                      <span className="text-sm text-muted-foreground block truncate">
                         {group.members?.length || 0} members
                       </span>
                     </div>
@@ -168,7 +168,7 @@ export function ContactInfoCard({
           type="button"
           onClick={onToggleBlock}
           className={cn(
-            "w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer",
+            "w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer",
             isBlocked
               ? "text-primary hover:bg-primary/10"
               : "text-destructive hover:bg-destructive/10"
@@ -181,7 +181,7 @@ export function ContactInfoCard({
         <button
           type="button"
           onClick={handleClearChat}
-          className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+          className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
         >
           <IconTrash className="size-4" />
           <span>Clear Chat History</span>

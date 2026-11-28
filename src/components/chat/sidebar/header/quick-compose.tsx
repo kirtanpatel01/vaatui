@@ -99,7 +99,7 @@ export function QuickCompose({
           </InputGroup>
 
           <div className="space-y-1">
-            <span className="text-xs font-medium text-muted-foreground px-1">
+            <span className="text-sm font-medium text-muted-foreground px-1">
               Contacts
             </span>
 
@@ -119,7 +119,7 @@ export function QuickCompose({
                       <p className="text-sm font-medium leading-none truncate">
                         {contact.name}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-1 truncate">
+                      <p className="text-sm text-muted-foreground mt-1 truncate">
                         {contact.phone}
                       </p>
                     </div>
@@ -127,7 +127,7 @@ export function QuickCompose({
                 ))}
               </div>
             ) : (
-              <div className="py-6 text-center text-xs text-muted-foreground">
+              <div className="py-6 text-center text-sm text-muted-foreground">
                 No contacts found matching &ldquo;{search}&rdquo;
               </div>
             )}

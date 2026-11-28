@@ -29,7 +29,7 @@ export function MessageReplyBar({
         <span className="font-semibold text-primary block leading-tight">
           {replyingTo.senderName}
         </span>
-        <span className="text-muted-foreground truncate block text-[11px]">
+        <span className="text-muted-foreground truncate block text-xs">
           {replyingTo.text}
         </span>
       </div>

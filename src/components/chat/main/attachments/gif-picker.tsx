@@ -421,7 +421,7 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search all GIFs via Giphy..."
-              className="w-full h-8 pl-8 pr-7 rounded-xl bg-background border border-border/70 text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
+              className="w-full h-8 pl-8 pr-7 rounded-xl bg-background border border-border/70 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
             />
             {query && (
               <button
@@ -445,7 +445,7 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
                   setQuery("")
                 }}
                 className={cn(
-                  "px-2.5 py-1 rounded-full text-[11px] font-medium shrink-0 transition-colors cursor-pointer select-none",
+                  "px-2.5 py-1 rounded-full text-sm font-medium shrink-0 transition-colors cursor-pointer select-none",
                   activeCategory === cat && !query
                     ? "bg-primary text-primary-foreground font-semibold"
                     : "bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -460,7 +460,7 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
         {/* GIFs Grid */}
         <div className="flex-1 overflow-y-auto p-2.5 min-h-[240px] max-h-[300px] no-scrollbar">
           {gifs.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 gap-1 text-xs text-muted-foreground">
+            <div className="flex flex-col items-center justify-center py-16 gap-1 text-sm text-muted-foreground">
               <IconSparkles className="size-5 opacity-40 mb-1" />
               <span>No GIFs found for "{query}"</span>
             </div>
@@ -483,7 +483,7 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
                     className="size-full object-cover transition-transform duration-200"
                   />
                   <div className="absolute inset-0 bg-background/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-1.5 text-left">
-                    <span className="text-[10px] text-foreground truncate font-medium">
+                    <span className="text-sm text-foreground truncate font-medium">
                       {gif.title}
                     </span>
                   </div>
@@ -494,7 +494,7 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
         </div>
 
         {/* Giphy Attribution Footer */}
-        <div className="px-3 py-1.5 border-t bg-muted/30 flex items-center justify-between text-[10px] text-muted-foreground select-none">
+        <div className="px-3 py-1.5 border-t bg-muted/30 flex items-center justify-between text-sm text-muted-foreground select-none">
           <span>Powered by GIPHY</span>
           <span className="opacity-60">Click to send</span>
         </div>

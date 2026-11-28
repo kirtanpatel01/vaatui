@@ -9,7 +9,7 @@ export const chatAvatarVariants = cva(
   {
     variants: {
       size: {
-        xs: "size-6 text-[10px]",
+        xs: "size-6 text-xs",
         sm: "size-8 text-xs",
         default: "size-10 text-sm",
         md: "size-12 text-base",

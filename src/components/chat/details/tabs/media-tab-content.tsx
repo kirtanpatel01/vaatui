@@ -14,8 +14,8 @@ export function MediaTabContent({
     return (
       <div className="flex flex-col items-center justify-center py-8 text-center text-muted-foreground">
         <IconPhotoOff className="size-8 opacity-40 mb-1.5 stroke-[1.5]" />
-        <p className="text-xs font-medium text-foreground">No photos or videos</p>
-        <p className="text-[11px] opacity-75 max-w-[200px]">
+        <p className="text-sm font-medium text-foreground">No photos or videos</p>
+        <p className="text-sm opacity-75 max-w-[200px]">
           Media shared in this chat will appear here.
         </p>
       </div>
@@ -52,7 +52,7 @@ export function MediaTabContent({
                   <IconPlayerPlayFilled className="size-3 ml-0.5" />
                 </div>
                 {msg.attachment?.duration && (
-                  <span className="absolute bottom-1 right-1 px-1 py-0.2 rounded-xs bg-background/90 text-[9px] tabular-nums font-medium text-foreground">
+                  <span className="absolute bottom-1 right-1 px-1 py-0.2 rounded-xs bg-background/90 text-sm tabular-nums font-medium text-foreground">
                     {msg.attachment.duration}
                   </span>
                 )}
@@ -61,7 +61,7 @@ export function MediaTabContent({
 
             {/* Hover Overlay */}
             <div className="absolute inset-0 bg-background/60 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-end p-1 text-foreground">
-              <span className="text-[9px] truncate drop-shadow-xs font-medium">
+              <span className="text-sm truncate drop-shadow-xs font-medium">
                 {msg.attachment?.fileSize || msg.timestamp}
               </span>
             </div>

@@ -49,7 +49,7 @@ export function MessageItem({
   if ((message as ChatMessage & { isSystem?: boolean }).isSystem) {
     return (
       <div className="flex justify-center my-2">
-        <span className="rounded-full bg-muted/80 px-3 py-1 text-[11px] font-medium text-muted-foreground select-none">
+        <span className="rounded-full bg-muted/80 px-3 py-1 text-xs font-medium text-muted-foreground select-none">
           {message.text}
         </span>
       </div>
@@ -154,7 +154,7 @@ export function MessageItem({
       >
         {/* Sender Name in group chats */}
         {!isMe && isGroup && (
-          <span className="text-[11px] font-semibold text-primary/90 ml-2 mb-1 select-none">
+          <span className="text-xs font-semibold text-primary/90 ml-2 mb-1 select-none">
             {message.senderName}
           </span>
         )}
@@ -163,7 +163,7 @@ export function MessageItem({
         {message.isForwarded && (
           <div
             className={cn(
-              "flex items-center gap-1 text-[11px] font-medium italic select-none mb-1 px-1",
+              "flex items-center gap-1 text-xs font-medium italic select-none mb-1 px-1",
               isMe ? "text-chat-bubble-sent-foreground/75 justify-end" : "text-muted-foreground justify-start"
             )}
           >
@@ -183,7 +183,7 @@ export function MessageItem({
             />
             <div
               className={cn(
-                "flex items-center gap-1 text-[10px] text-muted-foreground select-none px-1.5",
+                "flex items-center gap-1 text-xs text-muted-foreground select-none px-1.5",
                 isMe ? "justify-end" : "justify-start"
               )}
             >
@@ -294,7 +294,7 @@ export function MessageItem({
                 {message.isPinned && (
                   <IconPin className="size-3 text-primary shrink-0" />
                 )}
-                <span className="text-[10px] tabular-nums leading-none tracking-tight">
+                <span className="text-xs tabular-nums leading-none tracking-tight">
                   {message.timestamp}
                 </span>
                 {isMe && (

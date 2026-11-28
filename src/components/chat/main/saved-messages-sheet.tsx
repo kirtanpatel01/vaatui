@@ -36,7 +36,7 @@ export const StarredMessagesMenuItem = React.forwardRef<
     <IconStar className="size-4 text-starred" />
     <span className="flex-1">Starred messages</span>
     {count > 0 && (
-      <span className="text-[11px] tabular-nums text-muted-foreground bg-muted px-1.5 py-0.5 rounded-full">
+      <span className="text-sm tabular-nums text-muted-foreground bg-muted px-1.5 py-0.5 rounded-full">
         {count}
       </span>
     )}
@@ -52,7 +52,7 @@ export const PinnedMessagesMenuItem = React.forwardRef<
     <IconPin className="size-4 text-primary" />
     <span className="flex-1">Pinned messages</span>
     {count > 0 && (
-      <span className="text-[11px] tabular-nums text-muted-foreground bg-muted px-1.5 py-0.5 rounded-full">
+      <span className="text-sm tabular-nums text-muted-foreground bg-muted px-1.5 py-0.5 rounded-full">
         {count}
       </span>
     )}
@@ -208,7 +208,7 @@ export function SavedMessagesSheet({
               )}
               <div>
                 <SheetTitle className="text-sm font-semibold">{title}</SheetTitle>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {messages.length} {messages.length === 1 ? "message" : "messages"}
                 </p>
               </div>
@@ -223,7 +223,7 @@ export function SavedMessagesSheet({
                   setIsSelectMode(!isSelectMode)
                   setSelectedIds(new Set())
                 }}
-                className="text-xs h-7 px-2.5 cursor-pointer mr-6"
+                className="text-sm h-7 px-2.5 cursor-pointer mr-6"
               >
                 {isSelectMode ? "Cancel" : "Select"}
               </Button>
@@ -242,7 +242,7 @@ export function SavedMessagesSheet({
                   setVisibleCount(BATCH_SIZE)
                 }}
                 placeholder={`Search ${isStarred ? "starred" : "pinned"} messages...`}
-                className="h-8 w-full rounded-lg bg-background border border-border/70 pl-8 pr-7 text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/60 transition-colors"
+                className="h-8 w-full rounded-lg bg-background border border-border/70 pl-8 pr-7 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/60 transition-colors"
               />
               {filterQuery && (
                 <button
@@ -258,7 +258,7 @@ export function SavedMessagesSheet({
 
           {/* Selection Bar when in select mode */}
           {isSelectMode && (
-            <div className="flex items-center justify-between pt-2 text-xs">
+            <div className="flex items-center justify-between pt-2 text-sm">
               <span className="text-muted-foreground font-medium">
                 {selectedIds.size} of {filteredMessages.length} selected
               </span>
@@ -281,7 +281,7 @@ export function SavedMessagesSheet({
           className="flex-1 overflow-y-auto p-4 space-y-2.5 no-scrollbar"
         >
           {filteredMessages.length === 0 ? (
-            <div className="py-20 text-center text-xs text-muted-foreground">
+            <div className="py-20 text-center text-sm text-muted-foreground">
               {filterQuery
                 ? "No matching messages found."
                 : `No ${isStarred ? "starred" : "pinned"} messages in this conversation.`}
@@ -323,11 +323,11 @@ export function SavedMessagesSheet({
                   )}
 
                   <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-                    <div className="flex items-center justify-between text-xs">
+                    <div className="flex items-center justify-between text-sm">
                       <span className="font-medium text-foreground truncate">
                         {msg.isSentByMe ? "You" : msg.senderName}
                       </span>
-                      <div className="flex items-center gap-1.5 text-muted-foreground text-[11px] shrink-0">
+                      <div className="flex items-center gap-1.5 text-muted-foreground text-sm shrink-0">
                         <IconCalendar className="size-3" />
                         <span>{msg.date}</span>
                         <span>•</span>
@@ -335,12 +335,12 @@ export function SavedMessagesSheet({
                       </div>
                     </div>
 
-                    <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+                    <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
                       {msg.text || (msg.attachment ? `[${msg.attachment.type}]` : "")}
                     </p>
 
                     {!isSelectMode && (
-                      <div className="flex items-center justify-between pt-1 mt-1 border-t border-border/40 text-[11px]">
+                      <div className="flex items-center justify-between pt-1 mt-1 border-t border-border/40 text-sm">
                         <span className="text-primary group-hover:underline inline-flex items-center gap-1 font-medium">
                           Jump to message
                           <IconArrowRight className="size-3 group-hover:translate-x-0.5 transition-transform" />
@@ -352,7 +352,7 @@ export function SavedMessagesSheet({
                             e.stopPropagation()
                             onToggleStatus(msg.id)
                           }}
-                          className="text-muted-foreground hover:text-destructive transition-colors text-[11px] cursor-pointer"
+                          className="text-muted-foreground hover:text-destructive transition-colors text-sm cursor-pointer"
                         >
                           {isStarred ? "Unstar" : "Unpin"}
                         </button>
@@ -366,7 +366,7 @@ export function SavedMessagesSheet({
 
           {/* Progressive batch indicator if more items remain */}
           {visibleCount < filteredMessages.length && (
-            <div className="py-2 text-center text-[11px] text-muted-foreground">
+            <div className="py-2 text-center text-sm text-muted-foreground">
               Showing {visibleCount} of {filteredMessages.length} messages...
             </div>
           )}
@@ -375,7 +375,7 @@ export function SavedMessagesSheet({
         {/* Bulk Action Footer in Select Mode */}
         {isSelectMode && (
           <div className="p-3 border-t bg-muted/30 flex items-center justify-between gap-2 shrink-0 animate-in slide-in-from-bottom-2 duration-150">
-            <span className="text-xs font-medium text-foreground ml-1">
+            <span className="text-sm font-medium text-foreground ml-1">
               {selectedIds.size} selected
             </span>
 
@@ -386,7 +386,7 @@ export function SavedMessagesSheet({
                 size="sm"
                 disabled={selectedIds.size === 0}
                 onClick={handleBulkForward}
-                className="text-xs h-8 gap-1.5 cursor-pointer"
+                className="text-sm h-8 gap-1.5 cursor-pointer"
               >
                 <IconShare className="size-3.5" />
                 <span>Forward</span>
@@ -398,7 +398,7 @@ export function SavedMessagesSheet({
                 size="sm"
                 disabled={selectedIds.size === 0}
                 onClick={handleBulkUnset}
-                className="text-xs h-8 gap-1.5 cursor-pointer"
+                className="text-sm h-8 gap-1.5 cursor-pointer"
               >
                 {isStarred ? <IconStar className="size-3.5" /> : <IconPin className="size-3.5" />}
                 <span>{isStarred ? "Unstar" : "Unpin"}</span>
@@ -410,7 +410,7 @@ export function SavedMessagesSheet({
                 size="sm"
                 disabled={selectedIds.size === 0}
                 onClick={handleBulkDelete}
-                className="text-xs h-8 gap-1.5 cursor-pointer"
+                className="text-sm h-8 gap-1.5 cursor-pointer"
               >
                 <IconTrash className="size-3.5" />
                 <span>Delete</span>

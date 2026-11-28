@@ -163,7 +163,7 @@ export function ForwardMessageDialog({
           />
 
           {/* Quick Context Pill showing message snippet */}
-          <div className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-muted/50 px-2 py-1 text-[11px] text-muted-foreground max-w-[140px] truncate select-none shrink-0">
+          <div className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-muted/50 px-2 py-1 text-xs text-muted-foreground max-w-[140px] truncate select-none shrink-0">
             {message.attachment?.type === "photo" ? (
               <IconPhoto className="size-3 shrink-0 text-primary" />
             ) : message.attachment?.type === "audio" ? (
@@ -180,7 +180,7 @@ export function ForwardMessageDialog({
         {/* Raycast-style List */}
         <div className="max-h-[480px] overflow-y-auto p-2 space-y-1 no-scrollbar select-none">
           <div className="flex items-center justify-between px-3 py-1.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <span className="text-xs font-semibold tracking-wider text-muted-foreground">
               Chats ({filteredContacts.length})
             </span>
             {filteredContacts.length > 0 && (
@@ -268,7 +268,7 @@ export function ForwardMessageDialog({
                         <IconCheck className="size-3 stroke-[3]" />
                       </div>
                     ) : isHighlighted ? (
-                      <span className="text-[10px] text-muted-foreground flex items-center gap-1">
+                      <span className="text-xs text-muted-foreground flex items-center gap-1">
                         Select
                       </span>
                     ) : null}
@@ -280,7 +280,7 @@ export function ForwardMessageDialog({
         </div>
 
         {/* Command Palette Keyboard Bar */}
-        <div className="flex items-center justify-between px-3.5 py-2 border-t border-border/60 bg-muted/20 text-[11px] text-muted-foreground select-none">
+        <div className="flex items-center justify-between px-3.5 py-2 border-t border-border/60 bg-muted/20 text-xs text-muted-foreground select-none">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
               <Kbd>↑</Kbd>

@@ -32,7 +32,7 @@ export function PendingAttachmentPreview({
           <p className="font-semibold text-foreground text-xs truncate max-w-[180px] leading-tight">
             {attachment.fileName || "Attachment"}
           </p>
-          <p className="text-[10px] text-muted-foreground mt-0.5">{attachment.fileSize}</p>
+          <p className="text-xs text-muted-foreground mt-0.5">{attachment.fileSize}</p>
         </div>
 
         {onRemove && (

@@ -107,7 +107,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "chat-sidebar",
-    name: "Chat Sidebar",
+    name: "Sidebar",
     category: "Sidebar & Navigation",
     description: "Conversation sidebar with search, dynamic filter tabs, archived drawer, and context menu actions.",
     render: () => (
@@ -118,7 +118,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "chat-main",
-    name: "Chat Main Panel",
+    name: "Chat Panel",
     category: "Layouts",
     description: "Active chat panel combining header, search, pinned messages, feed, and input bar.",
     render: () => (
@@ -142,7 +142,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   // Inputs & Attachments
   {
     id: "chat-input-bar",
-    name: "Chat Input Bar",
+    name: "Input Bar",
     category: "Inputs & Attachments",
     description: "Composed chat input with attachment menu, voice note recorder, emoji picker, and send action.",
     render: () => (
@@ -209,7 +209,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "message-reply-bar",
-    name: "Message Reply Bar",
+    name: "Reply Bar",
     category: "Inputs & Attachments",
     description: "Quoted message preview bar shown above the text input when replying.",
     render: () => (
@@ -226,7 +226,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "pending-attachment-preview",
-    name: "Pending Attachment Preview",
+    name: "Attachment Preview",
     category: "Inputs & Attachments",
     description: "Compact chip preview of media or document attachments pending send.",
     render: () => (
@@ -253,7 +253,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "camera-modal",
-    name: "Camera Modal",
+    name: "Camera",
     category: "Inputs & Attachments",
     description: "Live camera capture modal with real-time video stream and snapshot shutter.",
     render: () => (
@@ -266,7 +266,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "create-poll-modal",
-    name: "Create Poll Modal",
+    name: "Create Poll",
     category: "Inputs & Attachments",
     description: "Interactive dialog for composing multi-choice polls with multiple vote toggling.",
     render: () => (
@@ -279,7 +279,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "share-contact-modal",
-    name: "Share Contact Modal",
+    name: "Share Contact",
     category: "Inputs & Attachments",
     description: "Modal dialog to select and share a contact profile card with direct search.",
     render: () => (
@@ -333,7 +333,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "voice-note-bubble",
-    name: "Voice Note Bubble",
+    name: "Voice Note",
     category: "Message Feed",
     description: "Audio voice note player with scrubbing waveform bars, duration ticker, and play/pause controls.",
     render: () => (
@@ -355,7 +355,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "photo-attachment-bubble",
-    name: "Photo Attachment Bubble",
+    name: "Photo Bubble",
     category: "Message Feed",
     description: "Photo and media bubble with thumbnail, image preview, timestamp overlay, and caption.",
     render: () => (
@@ -374,7 +374,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "file-attachment-bubble",
-    name: "File Attachment Bubble",
+    name: "File Bubble",
     category: "Message Feed",
     description: "Document and file attachment card with extension icon, file size, and download action.",
     render: () => (
@@ -437,7 +437,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "contact-bubble",
-    name: "Contact Card Bubble",
+    name: "Contact Bubble",
     category: "Message Feed",
     description: "VCard profile contact card with direct message shortcut button.",
     render: () => (
@@ -455,7 +455,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "link-attachment-bubble",
-    name: "Link Attachment Bubble",
+    name: "Link Bubble",
     category: "Message Feed",
     description: "Rich OpenGraph link card with image banner, domain badge, and preview text.",
     render: () => (
@@ -474,7 +474,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "message-reactions",
-    name: "Message Reactions",
+    name: "Reactions",
     category: "Message Feed",
     description: "Interactive emoji reaction badges with count and active user reaction highlight.",
     render: () => {
@@ -519,7 +519,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "message-reply-preview",
-    name: "Message Reply Preview",
+    name: "Reply Preview",
     category: "Message Feed",
     description: "Quoted parent message chip embedded inside a reply message bubble.",
     render: () => (
@@ -537,7 +537,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "delivery-status-icon",
-    name: "Delivery Status Icon",
+    name: "Delivery Status",
     category: "Message Feed",
     description: "Visual message status indicator: sending (clock), sent, delivered, read (blue ticks), failed.",
     render: () => (
@@ -567,7 +567,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "message-date-separator",
-    name: "Message Date Separator",
+    name: "Date Separator",
     category: "Message Feed",
     description: "Sticky date divider pill grouping messages by day.",
     render: () => (
@@ -580,7 +580,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   // Sidebar & Navigation
   {
     id: "chat-avatar",
-    name: "Chat Avatar",
+    name: "Avatar",
     category: "Sidebar & Navigation",
     description: "Universal avatar with size variants, online status dot, and fallback badges.",
     render: () => (
@@ -632,7 +632,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "sidebar-main-item",
-    name: "Sidebar Main Item",
+    name: "Chat Item",
     category: "Sidebar & Navigation",
     description: "Conversation row with avatar, last message preview, unread count badge, and context menu.",
     render: () => (
@@ -705,7 +705,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "user-settings-sheet",
-    name: "User Settings Sheet",
+    name: "User Settings",
     category: "Sidebar & Navigation",
     description: "Comprehensive settings sheet covering Profile, Appearance (Dark/Light mode), and Privacy.",
     render: () => (
@@ -718,7 +718,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "archived-chats-sheet",
-    name: "Archived Chats Sheet",
+    name: "Archived Chats",
     category: "Sidebar & Navigation",
     description: "Slide-out sheet listing archived conversations with quick restore and delete actions.",
     render: () => (
@@ -750,7 +750,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "chat-header-search",
-    name: "Chat Header Search",
+    name: "Header Search",
     category: "Header & Details",
     description: "Animated expanding search bar with match counter (`x/y`) and previous/next navigation.",
     render: () => {
@@ -817,7 +817,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "chat-header-options-menu",
-    name: "Chat Header Options Menu",
+    name: "Header Menu",
     category: "Header & Details",
     description: "Dropdown menu for muting notifications, viewing starred/pinned messages, exporting, clearing, or blocking.",
     render: () => (
@@ -840,7 +840,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "pinned-message-bar",
-    name: "Pinned Message Bar",
+    name: "Pinned Bar",
     category: "Header & Details",
     description: "Header notification strip for pinned messages with jump-to-message navigation.",
     render: () => (
@@ -867,7 +867,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "forward-message-dialog",
-    name: "Forward Message Dialog",
+    name: "Forward Dialog",
     category: "Header & Details",
     description: "Multi-select modal dialog to forward messages to multiple direct or group chats.",
     render: () => (
@@ -885,7 +885,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "saved-messages-sheet",
-    name: "Saved Messages Sheet",
+    name: "Saved Messages",
     category: "Header & Details",
     description: "Slide-out browser for all starred and pinned messages with bulk unpin and delete.",
     render: () => (
@@ -903,7 +903,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "details-hero",
-    name: "Details Hero Card",
+    name: "Details Hero",
     category: "Header & Details",
     description: "Prominent contact profile hero banner with avatar, status text, and quick call/mute actions.",
     render: () => (
@@ -918,7 +918,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "contact-info-card",
-    name: "Contact Info Card",
+    name: "Contact Info",
     category: "Header & Details",
     description: "Direct contact info card with mutual groups, block button, and clear chat actions.",
     render: () => (
@@ -935,7 +935,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "group-info-card",
-    name: "Group Info Card",
+    name: "Group Info",
     category: "Header & Details",
     description: "Group profile card showing members list, admin badges, and online indicators.",
     render: () => (
@@ -949,7 +949,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "announcement-info-card",
-    name: "Announcement Info Card",
+    name: "Announcement Info",
     category: "Header & Details",
     description: "Broadcast channel card with subscriber count, channel description, and mute toggle.",
     render: () => (
@@ -960,7 +960,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "details-tabs",
-    name: "Details Tabs (Media, Files, Links)",
+    name: "Media Tabs",
     category: "Header & Details",
     description: "Categorized media browser tabs grouping Photos, Documents, and Extracted Links.",
     render: () => (
@@ -976,7 +976,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
   },
   {
     id: "media-lightbox-modal",
-    name: "Media Lightbox Modal",
+    name: "Media Lightbox",
     category: "Header & Details",
     description: "Full-screen media lightbox modal with zoom, rotation, forwarding, and download tools.",
     render: () => (

@@ -26,7 +26,7 @@ export function PollBubble({ poll, isSentByMe, onVote }: PollBubbleProps) {
 
       <p
         className={cn(
-          "text-[11px]",
+          "text-xs",
           isSentByMe ? "text-chat-bubble-sent-foreground/75" : "text-muted-foreground"
         )}
       >
@@ -93,7 +93,7 @@ export function PollBubble({ poll, isSentByMe, onVote }: PollBubbleProps) {
 
                 <span
                   className={cn(
-                    "text-[11px] tabular-nums ml-2 shrink-0 font-medium",
+                    "text-xs tabular-nums ml-2 shrink-0 font-medium",
                     isSentByMe ? "text-chat-bubble-sent-foreground/80" : "text-muted-foreground"
                   )}
                 >

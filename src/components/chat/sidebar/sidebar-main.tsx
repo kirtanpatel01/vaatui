@@ -96,7 +96,7 @@ function SidebarMain({
           </div>
 
           <div className="flex items-center gap-1.5 text-muted-foreground">
-            <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
+            <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold text-muted-foreground">
               {archivedCount}
             </span>
             <IconChevronRight className="size-4 text-muted-foreground/70" />

@@ -298,7 +298,7 @@ export function SidebarItemBadges({ contact }: { contact: UserProfile }) {
       {contact.hasMention && (
         <span
           title="Mentioned"
-          className="flex size-4 items-center justify-center rounded-full bg-primary/20 text-primary text-[10px] font-bold"
+          className="flex size-4 items-center justify-center rounded-full bg-primary/20 text-primary text-xs font-bold"
         >
           <IconAt className="size-2.5 stroke-[3]" />
         </span>
@@ -315,7 +315,7 @@ export function SidebarItemBadges({ contact }: { contact: UserProfile }) {
       {contact.unreadCount && contact.unreadCount > 0 ? (
         <span
           className={cn(
-            "flex h-4 min-w-4 px-1 items-center justify-center rounded-full text-[10px] font-bold leading-none select-none",
+            "flex h-4 min-w-4 px-1 items-center justify-center rounded-full text-xs font-bold leading-none select-none",
             contact.isMuted
               ? "bg-muted-foreground/30 text-muted-foreground"
               : "bg-primary text-primary-foreground"
