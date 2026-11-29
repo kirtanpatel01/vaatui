@@ -138,6 +138,22 @@ export function ChatMain({ className, showScrollbar = false }: ChatMainProps) {
     setReplyingTo(null)
   }
 
+  if (!activeContact) {
+    return (
+      <main
+        className={cn(
+          "relative flex h-full w-full min-w-0 flex-col items-center justify-center rounded-xl border bg-background text-center p-6",
+          className
+        )}
+      >
+        <p className="text-sm font-medium text-foreground">No conversation selected</p>
+        <p className="text-xs text-muted-foreground mt-1">
+          Select a chat or start a new conversation.
+        </p>
+      </main>
+    )
+  }
+
   return (
     <main
       className={cn(

@@ -526,6 +526,10 @@ export const useActiveContact = () => {
   })
 }
 
+const EMPTY_MESSAGES: ChatMessage[] = []
+
 export const useActiveMessages = () => {
-  return useChatStore((state) => state.allMessages[state.activeContactId] ?? [])
+  return useChatStore(
+    (state) => state.allMessages[state.activeContactId] ?? EMPTY_MESSAGES
+  )
 }

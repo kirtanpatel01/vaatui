@@ -193,7 +193,7 @@ export function SidebarMainItem({
   return (
     <Popover open={isMenuOpen} onOpenChange={setMenuOpen}>
       <PopoverTrigger
-        nativeButton={false}
+        nativeButton={true}
         render={
           <button
             type="button"

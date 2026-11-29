@@ -25,8 +25,10 @@ export function ChatDetails({ className }: ChatDetailsProps) {
   const toggleMute = useChatStore((s) => s.toggleMute)
   const toggleBlock = useChatStore((s) => s.toggleBlock)
   const clearMessages = useChatStore((s) => s.clearMessages)
-  const isBlocked = useChatStore((s) => s.blockedContactIds.has(activeContact.id))
-  const isMuted = Boolean(activeContact.isMuted)
+  const isBlocked = useChatStore((s) =>
+    activeContact ? s.blockedContactIds.has(activeContact.id) : false
+  )
+  const isMuted = Boolean(activeContact?.isMuted)
 
   const [view, setView] = useState<"overview" | "media">("overview")
   const [activeMediaTab, setActiveMediaTab] = useState<"photos" | "files" | "links">("photos")
@@ -36,7 +38,7 @@ export function ChatDetails({ className }: ChatDetailsProps) {
   useEffect(() => {
     setView("overview")
     setActiveMediaTab("photos")
-  }, [activeContact.id])
+  }, [activeContact?.id])
 
   // Esc key closes details or goes back from media view
   useEffect(() => {
@@ -51,7 +53,9 @@ export function ChatDetails({ className }: ChatDetailsProps) {
       }
     }
     window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
+    if (!activeContact) return null
+
+  return () => window.removeEventListener("keydown", handleKeyDown)
   }, [view, selectedMedia, setChatDetailsOpen])
 
   // 1. Photos and videos in this chat
@@ -129,6 +133,8 @@ export function ChatDetails({ className }: ChatDetailsProps) {
         )
     )
   }, [contacts, activeContact])
+
+  if (!activeContact) return null
 
   return (
     <aside
