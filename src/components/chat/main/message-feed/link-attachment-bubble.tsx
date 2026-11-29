@@ -1,6 +1,5 @@
-import { IconExternalLink, IconCopy, IconCheck, IconLink } from "@tabler/icons-react"
+import { IconExternalLink, IconLink } from "@tabler/icons-react"
 import { type LinkPreviewData } from "@/data/mock-messages"
-import { toast } from "@/components/ui/toast"
 import { useState } from "react"
 import { cn } from "cn"
 
@@ -17,7 +16,6 @@ export function LinkAttachmentBubble({
   isSentByMe,
   className,
 }: LinkAttachmentBubbleProps) {
-  const [copied, setCopied] = useState(false)
   const [imgError, setImgError] = useState(false)
   const targetUrl = link?.url || url || ""
   const domain =
@@ -26,7 +24,7 @@ export function LinkAttachmentBubble({
       ? targetUrl.replace(/^(?:https?:\/\/)?(?:www\.)?([^/]+).*/, "$1")
       : "link")
   const iconSrc =
-    link?.imageUrl ||
+    link?.image ||
     (domain && domain !== "link"
       ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`
       : "")
@@ -36,20 +34,6 @@ export function LinkAttachmentBubble({
     if (!targetUrl) return
     const href = targetUrl.startsWith("http") ? targetUrl : `https://${targetUrl}`
     window.open(href, "_blank", "noopener,noreferrer")
-  }
-
-  const handleCopy = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    if (!targetUrl) return
-    const href = targetUrl.startsWith("http") ? targetUrl : `https://${targetUrl}`
-    navigator.clipboard?.writeText(href)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-    toast.add({
-      title: "Link copied",
-      description: "URL copied to clipboard",
-      type: "success",
-    })
   }
 
   return (

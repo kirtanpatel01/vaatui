@@ -469,6 +469,20 @@ export const useChatStore = create<ChatStore>((set, get) => ({
       }
     }),
 
+  editMessage: (messageId, newText) =>
+    set((state) => {
+      const activeId = state.activeContactId
+      const chatList = state.allMessages[activeId] ?? []
+      return {
+        allMessages: {
+          ...state.allMessages,
+          [activeId]: chatList.map((m) =>
+            m.id === messageId ? { ...m, text: newText, isEdited: true } : m
+          ),
+        },
+      }
+    }),
+
   clearMessages: (targetId) =>
     set((state) => {
       const contactId = targetId ?? state.activeContactId

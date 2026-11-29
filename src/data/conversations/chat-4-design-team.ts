@@ -236,9 +236,10 @@ export const chat4Messages: ChatMessage[] = [
     isSentByMe: false,
     attachment: {
       type: "video",
-      thumbnailUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80",
-      fileName: "tabs_interaction_recording.mp4",
-      fileSize: "12.4 MB",
+      thumbnailUrl: "/media/flower.png",
+      url: "/media/cat-on-lap.mp4",
+      fileName: "cat-on-lap.mp4",
+      fileSize: "5.2 MB",
       duration: "0:45",
     },
   },

@@ -35,6 +35,19 @@ import { ScrollToBottomButton } from "@/components/chat/main/message-feed/scroll
 import { UnreadDivider } from "@/components/chat/main/message-feed/unread-divider"
 import { DropzoneOverlay } from "@/components/chat/main/attachments/dropzone-overlay"
 import { CallModal } from "@/components/chat/main/call-modal"
+import { DetailsHeader } from "@/components/chat/details/details-header"
+import { MediaPreviewCard } from "@/components/chat/details/media-preview-card"
+import { FilesTabContent } from "@/components/chat/details/tabs/files-tab-content"
+import { LinksTabContent } from "@/components/chat/details/tabs/links-tab-content"
+import { MediaTabContent } from "@/components/chat/details/tabs/media-tab-content"
+import { MentionAutocomplete } from "@/components/chat/main/attachments/mention-autocomplete"
+import { MessageActionsPopover } from "@/components/chat/main/message-feed/message-actions-popover"
+import { SidebarItemContextMenu } from "@/components/chat/sidebar/sidebar-item-context-menu"
+import { CreateTabSheet } from "@/components/chat/sidebar/header/create-tab-sheet"
+import { AppearanceSettingsView } from "@/components/chat/sidebar/settings/appearance-settings-view"
+import { PrivacySettingsView } from "@/components/chat/sidebar/settings/privacy-settings-view"
+import { ProfileSettingsView } from "@/components/chat/sidebar/settings/profile-settings-view"
+import { Popover, PopoverTrigger } from "@/components/ui/popover"
 
 // Attachments & Modals
 import { VoiceRecorder } from "@/components/chat/main/attachments/voice-recorder"
@@ -365,9 +378,9 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     render: () => (
       <div className="w-full max-w-xs">
         <PhotoAttachmentBubble
-          thumbnailUrl="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=80"
-          fileName="workspace_preview.jpg"
-          fileSize="1.4 MB"
+          thumbnailUrl="/media/goku.png"
+          fileName="goku.png"
+          fileSize="1.8 MB"
           caption="Current UI development preview"
           timestamp="11:32 am"
           isSentByMe={true}
@@ -1047,6 +1060,191 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
           />
         )}
       </ModalPreviewTrigger>
+    ),
+  },
+  {
+    id: "details-header",
+    name: "Details Header",
+    category: "Header & Details",
+    description: "Top header bar for the chat details panel with close action.",
+    render: () => (
+      <div className="w-full max-w-sm rounded-xl border border-border/60 bg-background overflow-hidden">
+        <DetailsHeader contact={MOCK_CONTACTS[0]} onClose={() => {}} />
+      </div>
+    ),
+  },
+  {
+    id: "media-preview-card",
+    name: "Media Preview",
+    category: "Header & Details",
+    description: "Compact media thumbnail grid preview in the details panel.",
+    render: () => (
+      <div className="w-full max-w-sm">
+        <MediaPreviewCard
+          mediaMessages={mockMessages.filter((m) => m.attachment?.type === "photo")}
+          onOpenAll={() => {}}
+          onSelectMedia={() => {}}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "media-tab-content",
+    name: "Media Grid",
+    category: "Header & Details",
+    description: "Grid of shared photos and videos inside the details media tab.",
+    render: () => (
+      <div className="w-full max-w-sm h-72 rounded-xl border border-border/60 bg-background overflow-y-auto p-3">
+        <MediaTabContent
+          mediaMessages={mockMessages.filter((m) => m.attachment?.type === "photo")}
+          onSelectMedia={() => {}}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "files-tab-content",
+    name: "Files List",
+    category: "Header & Details",
+    description: "List of shared documents and files inside the details files tab.",
+    render: () => (
+      <div className="w-full max-w-sm h-72 rounded-xl border border-border/60 bg-background overflow-y-auto p-3">
+        <FilesTabContent
+          fileMessages={mockMessages.filter((m) => m.attachment?.type === "file")}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "links-tab-content",
+    name: "Links List",
+    category: "Header & Details",
+    description: "List of shared URLs and link previews inside the details links tab.",
+    render: () => (
+      <div className="w-full max-w-sm h-72 rounded-xl border border-border/60 bg-background overflow-y-auto p-3">
+        <LinksTabContent
+          links={[
+            {
+              id: "link_1",
+              url: "https://react.dev/blog/2024/12/05/react-19",
+              title: "React v19 – React Blog",
+              domain: "react.dev",
+              senderName: "Shreya Solanki",
+              timestamp: "11:30 am",
+            },
+          ]}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "mention-autocomplete",
+    name: "Mention Menu",
+    category: "Inputs & Attachments",
+    description: "Floating autocomplete menu for mentioning group members or @all.",
+    render: () => (
+      <div className="relative w-full max-w-sm h-64 flex items-end justify-center">
+        <MentionAutocomplete
+          open={true}
+          members={MOCK_CONTACTS[3].members ?? []}
+          onSelectMember={() => {}}
+          onClose={() => {}}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "message-actions-popover",
+    name: "Message Actions",
+    category: "Message Feed",
+    description: "Quick reaction and action popover (reply, copy, forward, star, pin, delete).",
+    render: () => (
+      <div className="flex items-center justify-center p-4">
+        <MessageActionsPopover
+          isSentByMe={false}
+          isStarred={false}
+          isPinned={false}
+          onQuickReaction={() => {}}
+          onReply={() => {}}
+          onCopy={() => {}}
+          onForward={() => {}}
+          onStar={() => {}}
+          onPin={() => {}}
+          onDelete={() => {}}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "sidebar-item-context-menu",
+    name: "Chat Context Menu",
+    category: "Sidebar & Navigation",
+    description: "Context menu for pinning, muting, marking unread, archiving, or deleting a chat.",
+    render: () => (
+      <Popover defaultOpen>
+        <PopoverTrigger render={<Button variant="secondary">Open Chat Menu</Button>} />
+        <SidebarItemContextMenu
+          contact={MOCK_CONTACTS[0]}
+          onTogglePin={() => {}}
+          onToggleMute={() => {}}
+          onToggleUnread={() => {}}
+          onToggleArchive={() => {}}
+          onDelete={() => {}}
+        />
+      </Popover>
+    ),
+  },
+  {
+    id: "create-tab-sheet",
+    name: "Create Tab",
+    category: "Sidebar & Navigation",
+    description: "Slide-out sheet to create custom filter tabs with selected conversations.",
+    render: () => (
+      <div className="relative w-full max-w-[420px] h-[580px] rounded-xl border border-border/60 overflow-hidden bg-background flex items-center justify-center">
+        <ModalPreviewTrigger label="Open Create Tab">
+          {(open, setOpen) => (
+            <CreateTabSheet
+              open={open}
+              onOpenChange={setOpen}
+              contacts={MOCK_CONTACTS}
+              onCreateTab={() => {}}
+            />
+          )}
+        </ModalPreviewTrigger>
+      </div>
+    ),
+  },
+  {
+    id: "profile-settings-view",
+    name: "Profile Settings",
+    category: "Sidebar & Navigation",
+    description: "Profile editor view for name, username, about bio, and avatar.",
+    render: () => (
+      <div className="w-full max-w-sm rounded-xl border border-border/60 bg-background p-4">
+        <ProfileSettingsView onBack={() => {}} />
+      </div>
+    ),
+  },
+  {
+    id: "appearance-settings-view",
+    name: "Appearance Settings",
+    category: "Sidebar & Navigation",
+    description: "Theme mode and Enter-to-send preference controls.",
+    render: () => (
+      <div className="w-full max-w-sm rounded-xl border border-border/60 bg-background p-4">
+        <AppearanceSettingsView onBack={() => {}} />
+      </div>
+    ),
+  },
+  {
+    id: "privacy-settings-view",
+    name: "Privacy Settings",
+    category: "Sidebar & Navigation",
+    description: "Blocked contacts management view.",
+    render: () => (
+      <div className="w-full max-w-sm rounded-xl border border-border/60 bg-background p-4">
+        <PrivacySettingsView onBack={() => {}} />
+      </div>
     ),
   },
 ]

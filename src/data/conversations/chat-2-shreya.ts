@@ -287,10 +287,9 @@ export const chat2Messages: ChatMessage[] = [
     isSentByMe: false,
     attachment: {
       type: "photo",
-      thumbnailUrl:
-        "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80",
-      fileName: "IMG_20261111_1014.jpg",
-      fileSize: "2.4 MB",
+      thumbnailUrl: "/media/naruto.png",
+      fileName: "naruto.png",
+      fileSize: "2.1 MB",
     },
     reactions: [
       { emoji: "✨", count: 2 },

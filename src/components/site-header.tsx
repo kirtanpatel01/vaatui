@@ -1,4 +1,3 @@
-import * as React from "react"
 import { Link, useRouterState } from "@tanstack/react-router"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"

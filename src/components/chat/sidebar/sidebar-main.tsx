@@ -77,35 +77,6 @@ function SidebarMain({
     onSelectContact?.(contact)
   }
 
-  // WhatsApp / Telegram style compact single-row entry for Archived Chats
-  const renderArchivedRow = () => {
-    if (archivedCount === 0) return null
-
-    return (
-      <div className="pb-1">
-        <button
-          type="button"
-          onClick={onOpenArchived}
-          className="group flex w-full items-center justify-between rounded-2xl px-3 py-2 text-xs font-medium text-foreground hover:bg-muted/70 transition-colors select-none cursor-pointer"
-        >
-          <div className="flex items-center gap-3">
-            <div className="flex size-7 items-center justify-center rounded-full bg-muted text-muted-foreground group-hover:text-foreground transition-colors">
-              <IconArchive className="size-4" />
-            </div>
-            <span className="font-semibold text-sm">Archived</span>
-          </div>
-
-          <div className="flex items-center gap-1.5 text-muted-foreground">
-            <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold text-muted-foreground">
-              {archivedCount}
-            </span>
-            <IconChevronRight className="size-4 text-muted-foreground/70" />
-          </div>
-        </button>
-      </div>
-    )
-  }
-
   return (
     <div className={cn("relative flex-1 min-h-0 flex flex-col", className)}>
       {showScrollbar ? (
