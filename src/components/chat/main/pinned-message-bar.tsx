@@ -1,4 +1,5 @@
 import * as React from "react"
+import { motion } from "motion/react"
 import { type ChatMessage } from "@/data/mock-messages"
 import { IconPin, IconX, IconChevronRight } from "@tabler/icons-react"
 import { cn } from "cn"
@@ -44,7 +45,10 @@ export function PinnedMessageBar({
   }
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.15, ease: "easeOut" }}
       onClick={() => onJumpToMessage(currentMsg.id)}
       className={cn(
         "relative z-20 flex h-9 w-full items-center justify-between border-b border-border/50 bg-background/95 px-3.5 text-xs backdrop-blur-md transition-all cursor-pointer select-none hover:bg-muted/40",
@@ -95,7 +99,7 @@ export function PinnedMessageBar({
           </button>
         )}
       </div>
-    </div>
+    </motion.div>
   )
 }
 

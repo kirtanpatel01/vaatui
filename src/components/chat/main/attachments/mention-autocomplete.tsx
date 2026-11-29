@@ -77,7 +77,7 @@ export function MentionAutocomplete({
   return (
     <div
       ref={containerRef}
-      className="absolute bottom-full left-12 mb-2 w-64 rounded-2xl border border-border/80 bg-popover p-1.5 shadow-xl z-50 animate-in fade-in-0 slide-in-from-bottom-2 duration-100"
+      className="absolute bottom-full left-12 mb-2 w-64 rounded-2xl border border-border/80 bg-popover p-1.5 shadow-xl z-50"
     >
       <div className="px-2 py-1 text-sm font-semibold tracking-wider text-muted-foreground flex items-center gap-1 border-b border-border/40 mb-1">
         <IconAt className="size-3 text-primary" />

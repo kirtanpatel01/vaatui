@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from "motion/react"
 import { cn } from "cn"
 import ChatSidebar from "./sidebar/chat-sidebar"
 import ChatMain from "./chat-main"
@@ -36,11 +37,19 @@ export function ChatLayout({ className }: ChatLayoutProps) {
               <ChatMain />
             </div>
 
-            {chatDetailsOpen && (
-              <div className="min-h-0 w-[320px] 2xl:w-[350px] shrink-0">
-                <ChatDetails />
-              </div>
-            )}
+            <AnimatePresence>
+              {chatDetailsOpen && (
+                <motion.div
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 16 }}
+                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  className="min-h-0 w-[320px] 2xl:w-[350px] shrink-0"
+                >
+                  <ChatDetails />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </ResizablePanel>
       </ResizablePanelGroup>

@@ -203,7 +203,7 @@ function FilterTabs({
                   type="button"
                   onClick={() => handleSelectTab(tab.id)}
                   className={cn(
-                    "relative z-10 inline-flex h-9 items-center justify-center rounded-4xl px-3 text-sm font-medium transition-colors select-none",
+                    "relative z-10 inline-flex h-9 items-center justify-center rounded-4xl px-3 text-sm font-medium transition-all duration-100 active:scale-[0.97] select-none",
                     isActive
                       ? "text-primary-foreground font-semibold"
                       : "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]"
@@ -319,7 +319,7 @@ export function FilterTab({ tab, isActive, onSelect }: FilterTabProps) {
         type="button"
         onClick={() => onSelect(tab.id)}
         className={cn(
-          "relative z-10 inline-flex h-9 items-center justify-center rounded-4xl px-3 text-sm font-medium transition-colors select-none",
+          "relative z-10 inline-flex h-9 items-center justify-center rounded-4xl px-3 text-sm font-medium transition-all duration-100 active:scale-[0.97] select-none",
           isActive
             ? "text-primary-foreground font-semibold"
             : "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]"

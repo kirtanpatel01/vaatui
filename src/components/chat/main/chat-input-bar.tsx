@@ -1,4 +1,5 @@
 import * as React from "react"
+import { AnimatePresence, motion } from "motion/react"
 import { Button } from "@/components/ui/button"
 import {
   IconGif,
@@ -546,12 +547,21 @@ export function ChatInputBar({
       )}
 
       {/* Replying Banner Preview */}
-      {replyingTo && (
-        <MessageReplyBar
-          replyingTo={replyingTo}
-          onCancel={onCancelReply}
-        />
-      )}
+      <AnimatePresence>
+        {replyingTo && (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+          >
+            <MessageReplyBar
+              replyingTo={replyingTo}
+              onCancel={onCancelReply}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Pending Attachment Compact Chip Preview */}
       {pendingAttachment && (

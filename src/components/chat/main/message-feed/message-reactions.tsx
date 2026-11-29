@@ -1,4 +1,5 @@
 import * as React from "react"
+import { motion } from "motion/react"
 import data from "@emoji-mart/data"
 import Picker from "@emoji-mart/react"
 import { IconMoodPlus } from "@tabler/icons-react"
@@ -57,7 +58,10 @@ export function MessageReactions({
   const isSingle = totalCount <= 1 && reactions.length === 1
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, scale: 0.85 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ type: "spring", stiffness: 500, damping: 32 }}
       className={cn(
         "absolute -bottom-3 z-10 flex items-center select-none",
         isSentByMe ? "right-2" : "left-2",
@@ -70,7 +74,7 @@ export function MessageReactions({
             <button
               type="button"
               className={cn(
-                "flex items-center justify-center rounded-full bg-background shadow-sm cursor-pointer hover:bg-accent transition-colors select-none",
+                "flex items-center justify-center rounded-full bg-background shadow-sm cursor-pointer hover:bg-accent active:scale-[0.97] transition-all duration-100 select-none",
                 isSingle ? "size-6" : "h-6 px-2 gap-1"
               )}
               aria-label="View reactions"
@@ -211,7 +215,7 @@ export function MessageReactions({
           )}
         </PopoverContent>
       </Popover>
-    </div>
+    </motion.div>
   )
 }
 

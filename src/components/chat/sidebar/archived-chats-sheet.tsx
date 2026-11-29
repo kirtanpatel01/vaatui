@@ -1,4 +1,5 @@
 import * as React from "react"
+import { motion } from "motion/react"
 import { Button } from "@/components/ui/button"
 import { IconArchive, IconArrowLeft, IconChevronRight } from "@tabler/icons-react"
 import { type UserProfile } from "@/data/mock-contacts"

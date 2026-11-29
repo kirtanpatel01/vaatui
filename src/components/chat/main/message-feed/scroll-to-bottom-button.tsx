@@ -25,7 +25,7 @@ export function ScrollToBottomButton({
       onClick={onClick}
       aria-label="Scroll to bottom"
       className={cn(
-        "relative rounded-full shadow-md border border-border/60 bg-background hover:bg-accent transition-all cursor-pointer",
+        "relative rounded-full shadow-md border border-border/60 bg-background hover:bg-accent active:scale-[0.97] transition-all duration-100 cursor-pointer",
         className
       )}
     >

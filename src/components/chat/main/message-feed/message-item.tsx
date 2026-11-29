@@ -1,4 +1,5 @@
 import * as React from "react"
+import { motion } from "motion/react"
 import { type ChatMessage } from "@/data/mock-messages"
 import { type UserProfile } from "@/data/mock-contacts"
 import { VoiceNoteBubble } from "./voice-note-bubble"
@@ -210,7 +211,19 @@ export function MessageItem({
             />
           </div>
         ) : (
-          <div className="flex flex-col gap-1">
+          <motion.div
+            drag="x"
+            dragConstraints={isMe ? { left: -64, right: 0 } : { left: 0, right: 64 }}
+            dragElastic={0.2}
+            dragSnapToOrigin
+            style={{ touchAction: "pan-y" }}
+            onDragEnd={(_, info) => {
+              if (Math.abs(info.offset.x) >= 48) {
+                onReply?.(message)
+              }
+            }}
+            className="flex flex-col gap-1"
+          >
             {message.attachment?.type === "link" && (
               <LinkAttachmentBubble
                 link={message.attachment.link}
@@ -314,7 +327,7 @@ export function MessageItem({
               onReactionClick={(emoji) => onReact?.(message.id, emoji)}
             />
           </div>
-          </div>
+          </motion.div>
         )}
       </div>
     </div>

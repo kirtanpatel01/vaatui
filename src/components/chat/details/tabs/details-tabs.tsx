@@ -1,4 +1,5 @@
 import { IconPhoto, IconFile, IconLink } from "@tabler/icons-react"
+import { motion } from "motion/react"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { type ChatMessage } from "@/data/mock-messages"
 import { MediaTabContent } from "./media-tab-content"
@@ -68,18 +69,36 @@ export function DetailsTabs({
 
         <div className="flex-1 overflow-y-auto min-h-0 pt-3 [scrollbar-width:thin]">
           <TabsContent value="photos" className="mt-0">
-            <MediaTabContent
-              mediaMessages={mediaMessages}
-              onSelectMedia={onSelectMedia}
-            />
+            <motion.div
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.14, ease: "easeOut" }}
+            >
+              <MediaTabContent
+                mediaMessages={mediaMessages}
+                onSelectMedia={onSelectMedia}
+              />
+            </motion.div>
           </TabsContent>
 
           <TabsContent value="files" className="mt-0">
-            <FilesTabContent fileMessages={fileMessages} />
+            <motion.div
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.14, ease: "easeOut" }}
+            >
+              <FilesTabContent fileMessages={fileMessages} />
+            </motion.div>
           </TabsContent>
 
           <TabsContent value="links" className="mt-0">
-            <LinksTabContent links={links} />
+            <motion.div
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.14, ease: "easeOut" }}
+            >
+              <LinksTabContent links={links} />
+            </motion.div>
           </TabsContent>
         </div>
       </Tabs>
