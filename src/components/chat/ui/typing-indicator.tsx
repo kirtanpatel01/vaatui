@@ -7,10 +7,29 @@ export interface TypingIndicatorProps extends React.HTMLAttributes<HTMLDivElemen
 }
 
 export function TypingIndicator({
-  text = "Typing...",
+  variant = "text",
+  text = "Typing",
   className,
   ...props
 }: TypingIndicatorProps) {
+  if (variant === "dots") {
+    return (
+      <div
+        role="status"
+        aria-label={text}
+        className={cn(
+          "inline-flex items-center gap-1 rounded-2xl rounded-tl-xs bg-secondary px-3 py-2.5",
+          className
+        )}
+        {...props}
+      >
+        <span className="size-1.5 rounded-full bg-muted-foreground/70 animate-bounce [animation-delay:-0.3s]" />
+        <span className="size-1.5 rounded-full bg-muted-foreground/70 animate-bounce [animation-delay:-0.15s]" />
+        <span className="size-1.5 rounded-full bg-muted-foreground/70 animate-bounce" />
+      </div>
+    )
+  }
+
   return (
     <span
       role="status"

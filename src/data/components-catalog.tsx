@@ -31,6 +31,10 @@ import { MessageReactions } from "@/components/chat/main/message-feed/message-re
 import { MessageReplyPreview } from "@/components/chat/main/message-feed/message-reply-preview"
 import { DeliveryStatusIcon } from "@/components/chat/main/message-feed/delivery-status-icon"
 import { MessageDateSeparator } from "@/components/chat/main/message-feed/message-date-separator"
+import { ScrollToBottomButton } from "@/components/chat/main/message-feed/scroll-to-bottom-button"
+import { UnreadDivider } from "@/components/chat/main/message-feed/unread-divider"
+import { DropzoneOverlay } from "@/components/chat/main/attachments/dropzone-overlay"
+import { CallModal } from "@/components/chat/main/call-modal"
 
 // Attachments & Modals
 import { VoiceRecorder } from "@/components/chat/main/attachments/voice-recorder"
@@ -997,6 +1001,53 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     category: "Sidebar & Navigation",
     description: "Circular plus icon button that opens a contact search and new chat dialog.",
     render: () => <QuickCompose />,
+  },
+  {
+    id: "scroll-to-bottom",
+    name: "Scroll Bottom",
+    category: "Message Feed",
+    description: "Floating button to jump back to the latest message with an optional unread count badge.",
+    render: () => <ScrollToBottomButton visible={true} unreadCount={3} />,
+  },
+  {
+    id: "unread-divider",
+    name: "Unread Divider",
+    category: "Message Feed",
+    description: "Horizontal divider marking where unread messages begin in a conversation.",
+    render: () => (
+      <div className="w-full max-w-md">
+        <UnreadDivider count={4} />
+      </div>
+    ),
+  },
+  {
+    id: "dropzone-overlay",
+    name: "Dropzone Overlay",
+    category: "Inputs & Attachments",
+    description: "Drag-and-drop overlay shown over the chat panel when dragging files to send.",
+    render: () => (
+      <div className="relative w-full max-w-md h-64 rounded-xl border border-border/60 overflow-hidden bg-background">
+        <DropzoneOverlay visible={true} />
+      </div>
+    ),
+  },
+  {
+    id: "call-modal",
+    name: "Call Modal",
+    category: "Header & Details",
+    description: "Voice and video call dialog with mute, camera, speaker, and end-call controls.",
+    render: () => (
+      <ModalPreviewTrigger label="Open Call Modal">
+        {(open, setOpen) => (
+          <CallModal
+            open={open}
+            onOpenChange={setOpen}
+            contact={MOCK_CONTACTS[1]}
+            mode="video"
+          />
+        )}
+      </ModalPreviewTrigger>
+    ),
   },
 ]
 

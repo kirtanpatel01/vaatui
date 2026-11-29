@@ -45,6 +45,7 @@ export interface ChatActions {
   toggleStar: (messageId: string) => void
   togglePin: (messageId: string) => void
   deleteMessage: (messageId: string) => void
+  editMessage: (messageId: string, newText: string) => void
   clearMessages: (contactId?: string) => void
 
   // User & Settings

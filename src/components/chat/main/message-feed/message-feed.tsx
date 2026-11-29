@@ -4,6 +4,8 @@ import { type UserProfile } from "@/data/mock-contacts"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { MessageItem } from "./message-item"
 import { MessageDateSeparator, type MessageDateSeparatorVariant } from "./message-date-separator"
+import { ScrollToBottomButton } from "./scroll-to-bottom-button"
+import { TypingIndicator } from "@/components/chat/ui/typing-indicator"
 import { cn } from "cn"
 
 export interface MessageFeedProps
@@ -45,6 +47,7 @@ export function MessageFeed({
   ...props
 }: MessageFeedProps) {
   const bottomRef = React.useRef<HTMLDivElement>(null)
+  const [isScrolledUp, setIsScrolledUp] = React.useState(false)
   const prevMessagesLengthRef = React.useRef<number>(messages.length)
   const prevChatIdRef = React.useRef<string | undefined>(contact?.id)
 
@@ -118,6 +121,12 @@ export function MessageFeed({
         </div>
       ))}
 
+      {contact?.lastMessage?.isTyping && (
+        <div className="px-2 pb-1">
+          <TypingIndicator variant="dots" />
+        </div>
+      )}
+
       {/* Auto-scroll target */}
       <div ref={bottomRef} />
     </div>
@@ -133,10 +142,23 @@ export function MessageFeed({
           {renderContent()}
         </ScrollArea>
       ) : (
-        <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar scroll-smooth">
+        <div
+          onScroll={(e) => {
+            const el = e.currentTarget
+            const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight
+            setIsScrolledUp(distanceFromBottom > 120)
+          }}
+          className="flex-1 min-h-0 overflow-y-auto no-scrollbar scroll-smooth"
+        >
           {renderContent()}
         </div>
       )}
+
+      <ScrollToBottomButton
+        visible={isScrolledUp}
+        onClick={() => bottomRef.current?.scrollIntoView({ behavior: "smooth" })}
+        className="absolute bottom-4 right-4 z-20"
+      />
     </div>
   )
 }
