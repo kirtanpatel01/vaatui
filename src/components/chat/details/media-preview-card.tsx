@@ -33,7 +33,7 @@ export function MediaPreviewCard({
           Media, links and docs
         </span>
         <div className="flex items-center gap-1 text-muted-foreground group-hover:text-foreground transition-colors">
-          <span className="text-sm tabular-nums font-medium">{totalCount}</span>
+          <span className="text-xs tabular-nums font-medium">{totalCount}</span>
           <IconChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </div>
       </button>
@@ -109,7 +109,7 @@ export function MediaPreviewCard({
               <span className="text-sm font-medium text-foreground block truncate">
                 {fileMessages[0].attachment?.fileName || "Document"}
               </span>
-              <span className="text-sm text-muted-foreground block">
+              <span className="text-xs text-muted-foreground block">
                 {fileMessages[0].attachment?.fileSize || "File"} • Tap to view all files
               </span>
             </div>
@@ -128,13 +128,13 @@ export function MediaPreviewCard({
               <span className="text-sm font-medium text-foreground block truncate">
                 {links[0].title || links[0].domain}
               </span>
-              <span className="text-sm text-muted-foreground block truncate">
+              <span className="text-xs text-muted-foreground block truncate">
                 {links[0].url}
               </span>
             </div>
           </button>
         ) : (
-          <p className="text-sm text-muted-foreground/70 py-1">
+          <p className="text-xs text-muted-foreground/70 py-1">
             No media, links, or docs shared yet
           </p>
         )}

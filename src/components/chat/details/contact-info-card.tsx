@@ -75,7 +75,7 @@ export function ContactInfoCard({
         {contact.phone && (
           <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-muted/40 border border-border/50">
             <div className="min-w-0">
-              <span className="text-sm text-muted-foreground block leading-none">Phone</span>
+              <span className="text-xs text-muted-foreground block leading-none">Phone</span>
               <span className="font-medium text-foreground text-sm mt-0.5 block truncate">
                 {contact.phone}
               </span>
@@ -98,7 +98,7 @@ export function ContactInfoCard({
         {contact.username && (
           <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-muted/40 border border-border/50">
             <div className="min-w-0">
-              <span className="text-sm text-muted-foreground block leading-none">Username</span>
+              <span className="text-xs text-muted-foreground block leading-none">Username</span>
               <span className="font-medium text-foreground text-sm mt-0.5 block truncate">
                 {contact.username}
               </span>
@@ -148,7 +148,7 @@ export function ContactInfoCard({
                       <span className="font-medium text-sm text-foreground block truncate">
                         {group.name}
                       </span>
-                      <span className="text-sm text-muted-foreground block truncate">
+                      <span className="text-xs text-muted-foreground block truncate">
                         {group.members?.length || 0} members
                       </span>
                     </div>

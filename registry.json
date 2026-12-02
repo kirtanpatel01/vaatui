@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "vaatui",
+  "homepage": "https://github.com/kirtanpatel01/vaatui",
+  "items": [
+    {
+      "name": "typing-indicator",
+      "type": "registry:component",
+      "title": "Typing Indicator",
+      "description": "Animated typing indicator with dots and text variants for chat interfaces.",
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/components/chat/ui/typing-indicator.tsx",
+          "type": "registry:component",
+          "target": "components/chat/ui/typing-indicator.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -51,6 +51,17 @@ export function SiteHeader() {
             >
               Components
             </Link>
+            <Link
+              to="/typing-indicator"
+              className={cn(
+                "transition-colors hover:text-foreground",
+                pathname === "/typing-indicator"
+                  ? "text-foreground font-semibold"
+                  : "text-muted-foreground"
+              )}
+            >
+              Typing Indicator
+            </Link>
           </nav>
         </div>
 

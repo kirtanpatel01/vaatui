@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typing-indicator",
+  "title": "Typing Indicator",
+  "description": "Animated typing indicator with dots and text variants for chat interfaces.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/ui/typing-indicator.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nexport interface TypingIndicatorProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: \"dots\" | \"text\" | \"full\"\n  text?: string\n}\n\nexport function TypingIndicator({\n  variant = \"text\",\n  text = \"Typing\",\n  className,\n  ...props\n}: TypingIndicatorProps) {\n  if (variant === \"dots\") {\n    return (\n      <div\n        role=\"status\"\n        aria-label={text}\n        className={cn(\n          \"inline-flex items-center gap-1 rounded-2xl rounded-tl-xs bg-secondary px-3 py-2.5\",\n          className\n        )}\n        {...props}\n      >\n        <span className=\"size-1.5 rounded-full bg-muted-foreground/70 animate-bounce [animation-delay:-0.3s]\" />\n        <span className=\"size-1.5 rounded-full bg-muted-foreground/70 animate-bounce [animation-delay:-0.15s]\" />\n        <span className=\"size-1.5 rounded-full bg-muted-foreground/70 animate-bounce\" />\n      </div>\n    )\n  }\n\n  return (\n    <span\n      role=\"status\"\n      aria-label={text}\n      className={cn(\"text-xs text-online font-medium\", className)}\n      {...props}\n    >\n      {text}\n    </span>\n  )\n}\n\nexport default TypingIndicator\n",
+      "type": "registry:component",
+      "target": "components/chat/ui/typing-indicator.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

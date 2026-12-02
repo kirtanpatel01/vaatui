@@ -47,7 +47,7 @@ export function GroupInfoCard({
             "Welcome to the group! Keep conversations polite and productive."}
         </p>
         {contact.createdAt && (
-          <p className="text-sm text-muted-foreground mt-1.5 flex items-center gap-1">
+          <p className="text-xs text-muted-foreground mt-1.5 flex items-center gap-1">
             <span>Created by {contact.createdBy || "Admin"} on {contact.createdAt}</span>
           </p>
         )}
@@ -112,7 +112,7 @@ export function GroupInfoCard({
                   </div>
                   <div className="min-w-0">
                     <span className="font-medium text-sm text-foreground truncate block">
-                      {member.name} {isCurrentUser && <span className="text-sm text-muted-foreground font-normal">(You)</span>}
+                      {member.name} {isCurrentUser && <span className="text-xs text-muted-foreground font-normal">(You)</span>}
                     </span>
                   </div>
                 </div>

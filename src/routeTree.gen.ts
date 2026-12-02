@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PreviewRouteImport } from './routes/preview'
+import { Route as TypingIndicatorRouteImport } from './routes/typing-indicator'
 import { Route as ComponentsIndexRouteImport } from './routes/components/index'
 import { Route as ComponentsComponentIdRouteImport } from './routes/components/$componentId'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const PreviewRoute = PreviewRouteImport.update({
   id: '/preview',
   path: '/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TypingIndicatorRoute = TypingIndicatorRouteImport.update({
+  id: '/typing-indicator',
+  path: '/typing-indicator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComponentsIndexRoute = ComponentsIndexRouteImport.update({
@@ -38,12 +44,14 @@ const ComponentsComponentIdRoute = ComponentsComponentIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/preview': typeof PreviewRoute
+  '/typing-indicator': typeof TypingIndicatorRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/components/': typeof ComponentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/preview': typeof PreviewRoute
+  '/typing-indicator': typeof TypingIndicatorRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/components': typeof ComponentsIndexRoute
 }
@@ -51,21 +59,38 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/preview': typeof PreviewRoute
+  '/typing-indicator': typeof TypingIndicatorRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/components/': typeof ComponentsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/preview' | '/components/$componentId' | '/components/'
+  fullPaths:
+    | '/'
+    | '/preview'
+    | '/typing-indicator'
+    | '/components/$componentId'
+    | '/components/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/preview' | '/components/$componentId' | '/components'
+  to:
+    | '/'
+    | '/preview'
+    | '/typing-indicator'
+    | '/components/$componentId'
+    | '/components'
   id:
-    '__root__' | '/' | '/preview' | '/components/$componentId' | '/components/'
+    | '__root__'
+    | '/'
+    | '/preview'
+    | '/typing-indicator'
+    | '/components/$componentId'
+    | '/components/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PreviewRoute: typeof PreviewRoute
+  TypingIndicatorRoute: typeof TypingIndicatorRoute
   ComponentsComponentIdRoute: typeof ComponentsComponentIdRoute
   ComponentsIndexRoute: typeof ComponentsIndexRoute
 }
@@ -84,6 +109,13 @@ declare module '@tanstack/react-router' {
       path: '/preview'
       fullPath: '/preview'
       preLoaderRoute: typeof PreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/typing-indicator': {
+      id: '/typing-indicator'
+      path: '/typing-indicator'
+      fullPath: '/typing-indicator'
+      preLoaderRoute: typeof TypingIndicatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/components/': {
@@ -106,6 +138,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PreviewRoute: PreviewRoute,
+  TypingIndicatorRoute: TypingIndicatorRoute,
   ComponentsComponentIdRoute: ComponentsComponentIdRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,
 }

@@ -6,9 +6,11 @@ Strict rules for all agents working on VaatUI. Read and adhere to these before t
 
 ## 1. NEVER Override Component Styling with `className`
 - **Use built-in variants only:** Always use component props (`variant="outline"`, `size="lg"`, etc.).
-- **DO NOT pass custom styling classes into shadcn components:**
+- **NEVER pass custom styling classes into any shadcn component** (`Button`, `CardContent`, `Card`, `Badge`, etc.):
   - ❌ `<Button className="h-12 px-6 font-semibold shadow-sm cursor-pointer text-muted-foreground">`
+  - ❌ `<CardContent className="flex items-center gap-4 rounded-lg border bg-muted/40 p-3">`
   - ✅ `<Button variant="outline" size="lg">`
+  - ✅ `<CardContent><div className="flex items-center gap-4 ...">...</div></CardContent>` (wrap inner layout/styling in a `<div>` instead of styling the shadcn component directly)
 - **`className` is strictly for layout placement:** Only use `className` on a component when needed for positioning in a parent grid or flex container (e.g. `col-span-2`, `w-full`). Never for colors, typography, borders, heights, padding, or cursors.
 
 ---

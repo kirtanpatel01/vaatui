@@ -58,7 +58,7 @@ export function DetailsHero({
         {contact.name}
       </h2>
 
-      <p className="text-sm text-muted-foreground mt-0.5 truncate max-w-[95%]">
+      <p className="text-xs text-muted-foreground mt-0.5 truncate max-w-[95%]">
         {isDirect ? (
           contact.isOnline ? (
             <span className="text-online font-medium">Online</span>
