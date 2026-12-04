@@ -1,8 +1,7 @@
 import * as React from "react"
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { codeToHtml } from "shiki"
-import { IconCheck, IconCopy } from "@tabler/icons-react"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Button } from "@/components/ui/button"
+import { CopyButton } from "@/components/copy-button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { useTheme } from "@/components/theme-provider"
 
@@ -19,7 +18,6 @@ export function CodePreview({
 }: CodePreviewProps) {
   const { theme } = useTheme()
   const [highlightedHtml, setHighlightedHtml] = React.useState<string>("")
-  const [copied, setCopied] = React.useState(false)
 
   React.useEffect(() => {
     let active = true
@@ -45,60 +43,53 @@ export function CodePreview({
     }
   }, [code, language, theme])
 
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(code)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
-
   return (
-    <Tabs defaultValue="preview">
-      <div className="w-fit">
-        <TabsList>
-          <TabsTrigger value="preview">Preview</TabsTrigger>
-          <TabsTrigger value="code">Code</TabsTrigger>
-        </TabsList>
-      </div>
-
-      <TabsContent value="preview">
-        <div className="h-120 rounded-lg border border-border bg-card">
-          <div className="flex size-full [scrollbar-width:none] items-center justify-center overflow-auto p-6 [&::-webkit-scrollbar]:hidden">
-            {children}
-          </div>
-        </div>
-      </TabsContent>
-
-      <TabsContent value="code">
-        <div className="relative flex h-120 flex-col overflow-hidden rounded-lg border border-border bg-card">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={handleCopy}
-            className={"absolute top-2 right-2 z-100"}
+    <div className="rounded-xl border border-border bg-muted/40 p-2 pt-0">
+      <TabsPrimitive.Root defaultValue="preview" className="flex flex-col">
+        <TabsPrimitive.List className="relative flex w-fit items-center gap-5 px-3">
+          <TabsPrimitive.Tab
+            value="preview"
+            className="cursor-pointer py-2.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground data-active:text-foreground"
           >
-            {copied ? (
-              <IconCheck data-icon="inline-start" />
-            ) : (
-              <IconCopy data-icon="inline-start" />
-            )}
-          </Button>
-          <div className="min-h-0 flex-1">
+            Preview
+          </TabsPrimitive.Tab>
+          <TabsPrimitive.Tab
+            value="code"
+            className="cursor-pointer py-2.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground data-active:text-foreground"
+          >
+            Code
+          </TabsPrimitive.Tab>
+          <TabsPrimitive.Indicator className="absolute bottom-0 left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) bg-foreground transition-[width,translate] duration-200 ease-in-out" />
+        </TabsPrimitive.List>
+
+        <TabsPrimitive.Panel value="preview" className="outline-none">
+          <div className="h-96 rounded-lg border border-border bg-background">
+            <div className="flex size-full items-center justify-center overflow-auto p-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {children}
+            </div>
+          </div>
+        </TabsPrimitive.Panel>
+
+        <TabsPrimitive.Panel value="code" className="outline-none">
+          <div className="relative h-96 overflow-hidden rounded-lg border border-border bg-background">
+            <div className="absolute top-2.5 right-2.5 z-10">
+              <CopyButton text={code} />
+            </div>
             <ScrollArea className="size-full">
               {highlightedHtml ? (
                 <div
-                  className="p-4 text-sm [&_code]:font-mono [&_pre]:m-0 [&_pre]:bg-transparent! [&_pre]:p-0"
+                  className="p-4 pr-12 text-sm [&_pre]:m-0 [&_pre]:bg-transparent! [&_pre]:p-0 [&_code]:font-mono"
                   dangerouslySetInnerHTML={{ __html: highlightedHtml }}
                 />
               ) : (
-                <pre className="p-4 font-mono text-sm text-foreground">
+                <pre className="p-4 pr-12 font-mono text-sm text-foreground">
                   <code>{code}</code>
                 </pre>
               )}
             </ScrollArea>
           </div>
-        </div>
-      </TabsContent>
-    </Tabs>
+        </TabsPrimitive.Panel>
+      </TabsPrimitive.Root>
+    </div>
   )
 }

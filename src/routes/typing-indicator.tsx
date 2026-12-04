@@ -1,13 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { Container } from "@/components/ui/container"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { CodeBlock } from "@/components/code-block"
+import { CodeBlockCommand } from "@/components/code-block-command"
 import { CodePreview } from "@/components/code-preview"
 import { TypingIndicator } from "@/components/chat/ui/typing-indicator"
 
@@ -68,14 +61,9 @@ function TypingIndicatorPage() {
   return (
     <Container className="flex flex-col gap-8 py-10">
       <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2">
-          <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
-            Typing Indicator
-          </h1>
-          <span className="inline-flex items-center rounded-md border border-border bg-secondary px-2 py-0.5 text-sm font-medium text-secondary-foreground">
-            Registry
-          </span>
-        </div>
+        <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
+          Typing Indicator
+        </h1>
         <p className="text-base text-muted-foreground">
           Animated typing indicator with dots and text variants for chat interfaces.
         </p>
@@ -98,17 +86,17 @@ function TypingIndicatorPage() {
         </div>
       </CodePreview>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Installation</CardTitle>
-          <CardDescription>
-            Install this component directly from the VaatUI registry using the shadcn CLI.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <CodeBlock code={INSTALL_COMMAND} language="bash" />
-        </CardContent>
-      </Card>
+      <div className="flex flex-col gap-3">
+        <h2 className="font-heading text-xl font-semibold tracking-tight text-foreground">
+          Installation
+        </h2>
+        <CodeBlockCommand
+          pnpm="pnpm dlx shadcn@latest add kirtanpatel01/vaatui/typing-indicator"
+          npm="npx shadcn@latest add kirtanpatel01/vaatui/typing-indicator"
+          yarn="yarn dlx shadcn@latest add kirtanpatel01/vaatui/typing-indicator"
+          bun="bunx --bun shadcn@latest add kirtanpatel01/vaatui/typing-indicator"
+        />
+      </div>
     </Container>
   )
 }

@@ -2,6 +2,7 @@ import * as React from "react"
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
+import { Agentation } from "agentation"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Toaster } from "@/components/ui/toast"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -78,6 +79,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             </div>
           </QueryClientProvider>
           <Toaster />
+          {import.meta.env.DEV && <Agentation />}
           <TanStackDevtools
             config={{
               position: "bottom-right",
