@@ -25,13 +25,12 @@ function ComponentsIndexPage() {
 
   return (
     <main className="py-6">
-      <Container>
+      <Container className="typeset typeset-docs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <h1 className="font-heading font-semibold text-2xl sm:text-3xl tracking-tight text-foreground">
-            All Components
-          </h1>
+          <h1>All Components</h1>
 
-          <InputGroup className="w-full sm:w-72">
+          <div className="not-typeset w-full sm:w-72">
+            <InputGroup className="w-full">
             <InputGroupAddon>
               <IconSearch className="size-4" />
             </InputGroupAddon>
@@ -52,7 +51,8 @@ function ComponentsIndexPage() {
                 </button>
               </InputGroupAddon>
             )}
-          </InputGroup>
+            </InputGroup>
+          </div>
         </div>
 
         <div className="space-y-10">

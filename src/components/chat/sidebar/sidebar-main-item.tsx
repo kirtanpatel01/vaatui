@@ -268,7 +268,7 @@ export function SidebarItemPreview({
       )}
 
       {lastMessage.isTyping ? (
-        <TypingIndicator variant="full" />
+        <TypingIndicator variant="text" />
       ) : lastMessage.isDraft ? (
         <span className="text-starred font-medium truncate">
           Draft:{" "}

@@ -62,13 +62,9 @@ function ComponentDetailPage() {
       </Breadcrumb>
 
       {/* 2. Component Name */}
-      <div className="mb-8">
-        <h1 className="font-heading font-normal text-2xl sm:text-3xl tracking-tight text-foreground mb-1.5">
-          {component.name}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {component.description}
-        </p>
+      <div className="typeset typeset-docs mb-8">
+        <h1>{component.name}</h1>
+        <p>{component.description}</p>
       </div>
 
       {/* 3. Centered Component Preview Workspace */}

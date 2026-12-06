@@ -1,8 +1,12 @@
 import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { codeToHtml } from "shiki"
-import { CopyButton } from "@/components/copy-button"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+} from "@/components/ui/code-block"
 import { useTheme } from "@/components/theme-provider"
 
 export interface CodePreviewProps {
@@ -71,23 +75,23 @@ export function CodePreview({
         </TabsPrimitive.Panel>
 
         <TabsPrimitive.Panel value="code" className="outline-none">
-          <div className="relative h-96 overflow-hidden rounded-lg border border-border bg-background">
-            <div className="absolute top-2.5 right-2.5 z-10">
-              <CopyButton text={code} />
-            </div>
-            <ScrollArea className="size-full">
+          <CodeBlock className="h-96 rounded-lg border border-border bg-background ring-0">
+            <CodeBlockActions>
+              <CodeBlockCopyButton value={code} />
+            </CodeBlockActions>
+            <CodeBlockContent className="h-full overflow-auto">
               {highlightedHtml ? (
                 <div
-                  className="p-4 pr-12 text-sm [&_pre]:m-0 [&_pre]:bg-transparent! [&_pre]:p-0 [&_code]:font-mono"
+                  className="[&_pre]:m-0 [&_pre]:bg-transparent! [&_pre]:p-0 [&_code]:font-mono"
                   dangerouslySetInnerHTML={{ __html: highlightedHtml }}
                 />
               ) : (
-                <pre className="p-4 pr-12 font-mono text-sm text-foreground">
+                <pre className="font-mono text-foreground">
                   <code>{code}</code>
                 </pre>
               )}
-            </ScrollArea>
-          </div>
+            </CodeBlockContent>
+          </CodeBlock>
         </TabsPrimitive.Panel>
       </TabsPrimitive.Root>
     </div>
