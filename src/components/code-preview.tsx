@@ -75,11 +75,11 @@ export function CodePreview({
         </TabsPrimitive.Panel>
 
         <TabsPrimitive.Panel value="code" className="outline-none">
-          <CodeBlock className="h-96 rounded-lg border border-border bg-background ring-0">
+          <CodeBlock>
             <CodeBlockActions>
               <CodeBlockCopyButton value={code} />
             </CodeBlockActions>
-            <CodeBlockContent className="h-full overflow-auto">
+            <CodeBlockContent className="no-scrollbar h-96 overflow-auto">
               {highlightedHtml ? (
                 <div
                   className="[&_pre]:m-0 [&_pre]:bg-transparent! [&_pre]:p-0 [&_code]:font-mono"

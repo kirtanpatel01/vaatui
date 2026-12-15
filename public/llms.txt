@@ -1,0 +1,11 @@
+# VaatUI
+
+> Animated chat UI components built with React, Tailwind CSS, Base UI, and Motion.
+
+## Components
+
+- [Typing Indicator](/typing-indicator.md): Animated typing indicator with dots and text variants for chat interfaces.
+
+## Registry
+
+- [typing-indicator.json](/r/typing-indicator.json): shadcn registry item for Typing Indicator.

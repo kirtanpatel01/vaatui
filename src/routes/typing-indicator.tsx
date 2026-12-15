@@ -1,94 +1,40 @@
+import * as React from "react"
 import { createFileRoute } from "@tanstack/react-router"
+import {
+  IconBrandReact,
+  IconBrandTypescript,
+  IconFileText,
+} from "@tabler/icons-react"
 import { Container } from "@/components/ui/container"
-import { CodeBlockCommand } from "@/components/code-block-command"
+import {
+  CodeBlockCommand,
+  convertNpmCommand,
+} from "@/components/code-block-command"
+import { CodeFileBlock } from "@/components/code-file-block"
 import { CodePreview } from "@/components/code-preview"
+import { CopyPageButton } from "@/components/copy-page-button"
+import { Step, Steps } from "@/components/steps"
+import {
+  Tabs,
+  TabsContent,
+  TabsIndicator,
+  TabsList,
+  TabsTrigger,
+} from "@/components/tabs"
 import { TypingIndicator } from "@/components/chat/ui/typing-indicator"
 import { SidebarMainItem } from "@/components/chat/sidebar/sidebar-main-item"
 import { TextBubble } from "@/components/chat/main/message-feed/text-bubble"
 import { TOCMinimap, type TOCItemType } from "@/components/toc-minimap"
+import { PropsTable, type PropItem } from "@/components/props-table"
+import {
+  TYPING_INDICATOR_MARKDOWN,
+  TYPING_INDICATOR_SOURCE,
+  getTypingIndicatorPrompt,
+} from "@/data/typing-indicator-doc"
 
 export const Route = createFileRoute("/typing-indicator")({
   component: TypingIndicatorPage,
 })
-
-const TYPING_INDICATOR_SOURCE = `import * as React from "react"
-import { motion, useReducedMotion } from "motion/react"
-import { cn } from "cn"
-
-export interface TypingIndicatorProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: "dots" | "text"
-  text?: string
-}
-
-function AnimatedDots({ shouldReduceMotion }: { shouldReduceMotion: boolean | null }) {
-  return (
-    <span className="inline-flex items-center gap-1" aria-hidden="true">
-      {[0, 1, 2].map((index) => (
-        <motion.span
-          key={index}
-          className="size-1.5 rounded-full bg-muted-foreground/70"
-          animate={
-            shouldReduceMotion
-              ? undefined
-              : {
-                  y: [0, -4, 0],
-                  opacity: [0.4, 1, 0.4],
-                }
-          }
-          transition={{
-            duration: 0.9,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: index * 0.15,
-          }}
-        />
-      ))}
-    </span>
-  )
-}
-
-export function TypingIndicator({
-  variant = "text",
-  text = "Typing",
-  className,
-  ...props
-}: TypingIndicatorProps) {
-  const shouldReduceMotion = useReducedMotion()
-
-  if (variant === "dots") {
-    return (
-      <div
-        role="status"
-        aria-label={text}
-        className={cn(
-          "inline-flex w-fit items-center rounded-2xl rounded-tl-xs bg-secondary px-3 py-2.5",
-          className
-        )}
-        {...props}
-      >
-        <AnimatedDots shouldReduceMotion={shouldReduceMotion} />
-      </div>
-    )
-  }
-
-  return (
-    <span
-      role="status"
-      aria-label={text}
-      className={cn("inline-flex text-sm font-medium text-online", className)}
-      {...props}
-    >
-      <motion.span
-        animate={shouldReduceMotion ? undefined : { opacity: [0.6, 1, 0.6] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-      >
-        {text}
-      </motion.span>
-    </span>
-  )
-}
-
-export default TypingIndicator`
 
 const DOTS_EXAMPLE_CODE = `import { TypingIndicator } from "@/components/chat/ui/typing-indicator"
 import { TextBubble } from "@/components/chat/main/message-feed/text-bubble"
@@ -116,15 +62,15 @@ export function TypingIndicatorText() {
         contact={{
           id: "1",
           name: "Alex Kim",
+          type: "direct",
           avatar: "",
           isOnline: true,
           tabs: [],
           lastMessage: {
             text: "Yeah, looking at it right now!",
-            timestamp: "10:42 AM",
+            time: "10:42 AM",
             isSentByMe: false,
             status: "read",
-            unreadCount: 0,
             isTyping: true,
           },
         }}
@@ -133,14 +79,57 @@ export function TypingIndicatorText() {
   )
 }`
 
+const USAGE_CODE = `import { TypingIndicator } from "@/components/chat/ui/typing-indicator"
+
+export function ChatFeed() {
+  return (
+    <div className="flex flex-col gap-3">
+      <TypingIndicator variant="dots" />
+    </div>
+  )
+}`
+
 const TOC_ITEMS: TOCItemType[] = [
   { title: "Installation", url: "#installation", depth: 2 },
+  { title: "Usage", url: "#usage", depth: 2 },
   { title: "Examples", url: "#examples", depth: 2 },
   { title: "Dots", url: "#dots", depth: 3 },
   { title: "Text", url: "#text", depth: 3 },
+  { title: "API reference", url: "#api-reference", depth: 2 },
+]
+
+const TYPING_INDICATOR_PROPS: PropItem[] = [
+  {
+    name: "variant",
+    type: '"dots" | "text"',
+    typeDetail: '"dots" | "text" | undefined',
+    defaultValue: '"text"',
+    description:
+      'Controls the visual style. "dots" renders three staggered-wave dots inside a chat bubble; "text" renders a pulsing text label.',
+  },
+  {
+    name: "text",
+    type: "string",
+    typeDetail: "string | undefined",
+    defaultValue: '"Typing"',
+    description:
+      'Text displayed when variant is "text", and used as the aria-label for screen readers in both variants.',
+  },
+  {
+    name: "className",
+    type: "string",
+    typeDetail: "string | undefined",
+    description: "Optional additional CSS classes merged onto the root element.",
+  },
 ]
 
 function TypingIndicatorPage() {
+  const [origin, setOrigin] = React.useState("")
+
+  React.useEffect(() => {
+    setOrigin(window.location.origin)
+  }, [])
+
   return (
     <Container className="py-10">
       <TOCMinimap
@@ -148,7 +137,15 @@ function TypingIndicatorPage() {
         className="fixed right-6 top-1/2 hidden -translate-y-1/2 xl:block"
       />
       <div className="typeset typeset-docs">
-        <h1>Typing Indicator</h1>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h1>Typing Indicator</h1>
+          <div className="not-typeset">
+            <CopyPageButton
+              markdown={TYPING_INDICATOR_MARKDOWN}
+              markdownPath="/typing-indicator.md"
+            />
+          </div>
+        </div>
         <p>
           Animated typing indicator with dots and text variants for chat
           interfaces.
@@ -162,11 +159,85 @@ function TypingIndicatorPage() {
 
         <h2 id="installation">Installation</h2>
         <div className="not-typeset my-4">
-          <CodeBlockCommand
-            pnpm="pnpm dlx shadcn@latest add kirtanpatel01/vaatui/typing-indicator"
-            npm="npx shadcn@latest add kirtanpatel01/vaatui/typing-indicator"
-            yarn="yarn dlx shadcn@latest add kirtanpatel01/vaatui/typing-indicator"
-            bun="bunx --bun shadcn@latest add kirtanpatel01/vaatui/typing-indicator"
+          <Tabs defaultValue="cli">
+            <TabsList>
+              <TabsTrigger value="cli">CLI</TabsTrigger>
+              <TabsTrigger value="prompt">Prompt</TabsTrigger>
+              <TabsTrigger value="manual">Manual</TabsTrigger>
+              <TabsIndicator />
+            </TabsList>
+
+            <TabsContent value="cli">
+              <CodeBlockCommand
+                {...convertNpmCommand(
+                  "npx shadcn@latest add kirtanpatel01/vaatui/typing-indicator"
+                )}
+              />
+            </TabsContent>
+
+            <TabsContent value="prompt">
+              <CodeFileBlock
+                filename="Prompt"
+                language="md"
+                icon={<IconFileText />}
+                code={getTypingIndicatorPrompt(origin)}
+                wrap
+              />
+            </TabsContent>
+
+            <TabsContent value="manual">
+              <div className="pt-4">
+                <Steps>
+                  <Step number={1} title="Install the following dependencies">
+                    <CodeBlockCommand
+                      {...convertNpmCommand("npm install motion cn")}
+                    />
+                  </Step>
+
+                  <Step number={2} title="Add a cn helper">
+                    <CodeFileBlock
+                      filename="lib/utils.ts"
+                      language="ts"
+                      icon={<IconBrandTypescript />}
+                      code={`export { cn } from "cn"`}
+                    />
+                  </Step>
+
+                  <Step
+                    number={3}
+                    title="Copy and paste the following code into your project"
+                  >
+                    <CodeFileBlock
+                      filename="components/chat/ui/typing-indicator.tsx"
+                      language="tsx"
+                      icon={<IconBrandReact />}
+                      code={TYPING_INDICATOR_SOURCE}
+                      collapsible
+                    />
+                  </Step>
+
+                  <Step
+                    number={4}
+                    title="Update the import paths to match your project setup"
+                  />
+                </Steps>
+              </div>
+            </TabsContent>
+          </Tabs>
+        </div>
+
+        <h2 id="usage">Usage</h2>
+        <p>
+          Import and render the <code>TypingIndicator</code> component in your
+          chat interface:
+        </p>
+        <div className="not-typeset my-4">
+          <CodeFileBlock
+            filename="components/chat/message-feed.tsx"
+            language="tsx"
+            icon={<IconBrandReact />}
+            code={USAGE_CODE}
+            highlightLines={[1, 6]}
           />
         </div>
 
@@ -194,10 +265,23 @@ function TypingIndicatorPage() {
         <h3 id="text">Text</h3>
         <p>
           Use the text variant in compact surfaces like chat list items or
-          headers. <code>SidebarMainItem</code> renders{" "}
-          <code>TypingIndicator</code> automatically when{" "}
-          <code>lastMessage.isTyping</code> is true.
+          headers.
         </p>
+        <div className="not-typeset my-3 rounded-lg border border-border bg-muted/50 px-3.5 py-2.5 text-sm text-muted-foreground">
+          <strong className="font-medium text-foreground">Note:</strong>{" "}
+          <code className="font-mono text-xs text-foreground">
+            SidebarMainItem
+          </code>{" "}
+          renders{" "}
+          <code className="font-mono text-xs text-foreground">
+            TypingIndicator
+          </code>{" "}
+          automatically when{" "}
+          <code className="font-mono text-xs text-foreground">
+            lastMessage.isTyping
+          </code>{" "}
+          is true.
+        </div>
         <div className="not-typeset my-4">
           <CodePreview code={TEXT_EXAMPLE_CODE} language="tsx">
             <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-2">
@@ -205,15 +289,15 @@ function TypingIndicatorPage() {
                 contact={{
                   id: "1",
                   name: "Alex Kim",
+                  type: "direct",
                   avatar: "",
                   isOnline: true,
                   tabs: [],
                   lastMessage: {
                     text: "Yeah, looking at it right now!",
-                    timestamp: "10:42 AM",
+                    time: "10:42 AM",
                     isSentByMe: false,
                     status: "read",
-                    unreadCount: 0,
                     isTyping: true,
                   },
                 }}
@@ -221,6 +305,10 @@ function TypingIndicatorPage() {
             </div>
           </CodePreview>
         </div>
+
+        <h2 id="api-reference">API reference</h2>
+        <h3>TypingIndicator</h3>
+        <PropsTable items={TYPING_INDICATOR_PROPS} className="my-4" />
       </div>
     </Container>
   )
