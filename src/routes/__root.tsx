@@ -37,6 +37,11 @@ export const Route = createRootRoute({
     ],
     links: [
       {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/favicon.svg",
+      },
+      {
         rel: "preload",
         href: "/fonts/satoshi-variable.woff2",
         as: "font",
