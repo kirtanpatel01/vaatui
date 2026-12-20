@@ -32,7 +32,7 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1, viewport-fit=cover",
       },
       {
-        title: "VaatUI — Modern Chat UI Library",
+        title: "VaatUI - Modern Chat UI Library",
       },
     ],
     links: [

@@ -6,8 +6,6 @@ export interface LogoProps extends React.SVGProps<SVGSVGElement> {
 }
 
 export function Logo({ className, size = 26, ...props }: LogoProps) {
-  const maskId = React.useId()
-
   return (
     <svg
       width={size}
@@ -18,26 +16,18 @@ export function Logo({ className, size = 26, ...props }: LogoProps) {
       className={cn("shrink-0 select-none", className)}
       {...props}
     >
-      <defs>
-        <mask id={maskId}>
-          {/* Solid white preserves the outer dialogue shape */}
-          <rect width="32" height="32" fill="white" />
-          {/* Black cuts out the letter 'V' completely into negative space */}
-          <path
-            d="M10 10.5L16 20.5L22 10.5"
-            stroke="black"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </mask>
-      </defs>
-
-      {/* Outer Dialogue Bubble with bottom center apex tail */}
+      {/* Clean geometric rounded chat bubble with subtle bottom-left tail */}
       <path
-        mask={`url(#${maskId})`}
-        d="M6 5C4.34315 5 3 6.34315 3 8V20C3 21.6569 4.34315 23 6 23H10.5L14.7 27.8C15.4 28.5 16.6 28.5 17.3 27.8L21.5 23H26C27.6569 23 29 21.6569 29 20V8C29 6.34315 27.6569 5 26 5H6Z"
+        d="M8 5C5.23858 5 3 7.23858 3 10V20C3 22.7614 5.23858 25 8 25H9.5L6.5 28.5C6.1 29 6.45 29.75 7.1 29.75H7.25C7.6 29.75 7.92 29.6 8.15 29.35L12.5 25H24C26.7614 25 29 22.7614 29 20V10C29 7.23858 26.7614 5 24 5H8Z"
         fill="currentColor"
+      />
+      {/* Crisp geometric V mark in background contrast */}
+      <path
+        d="M11 11.5L16 19.5L21 11.5"
+        stroke="var(--background, #ffffff)"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   )
