@@ -5,7 +5,7 @@ const mockMessages = MOCK_MESSAGES["chat_2"] ?? []
 
 export default function DetailsTabsExample() {
   return (
-    <div className="h-[480px] w-[360px] overflow-hidden rounded-xl border border-border/60 shadow-xs">
+    <div className="h-[480px] w-[360px] overflow-hidden rounded-xl border border-border/60">
       <DetailsTabs
         mediaMessages={mockMessages.filter(
           (m) => m.attachment?.type === "photo"

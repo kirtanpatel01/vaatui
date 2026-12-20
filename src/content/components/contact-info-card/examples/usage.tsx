@@ -5,7 +5,7 @@ const mockContact = MOCK_CONTACTS[1]
 
 export default function ContactInfoCardExample() {
   return (
-    <div className="w-full max-w-xs overflow-hidden rounded-xl border border-border/60 shadow-xs">
+    <div className="w-full max-w-xs overflow-hidden rounded-xl border border-border/60">
       <ContactInfoCard
         contact={mockContact}
         mutualGroups={[MOCK_CONTACTS[3], MOCK_CONTACTS[4]]}

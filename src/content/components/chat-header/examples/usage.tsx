@@ -7,7 +7,7 @@ const mockMessages = MOCK_MESSAGES["chat_2"] ?? []
 
 export default function ChatHeaderExample() {
   return (
-    <div className="w-full max-w-2xl overflow-hidden rounded-xl border border-border/60 shadow-xs">
+    <div className="w-full max-w-2xl overflow-hidden rounded-xl border border-border/60">
       <ChatHeader contact={mockContact} messages={mockMessages} />
     </div>
   )

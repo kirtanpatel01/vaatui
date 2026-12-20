@@ -67,8 +67,8 @@ export function CodePreview({
         </TabsPrimitive.List>
 
         <TabsPrimitive.Panel value="preview" className="outline-none">
-          <div className="h-96 rounded-lg border border-border bg-background">
-            <div className="flex size-full [scrollbar-width:none] items-center justify-center overflow-auto p-6 [&::-webkit-scrollbar]:hidden">
+          <div className="h-96 [scrollbar-width:none] overflow-auto rounded-lg border border-border bg-background [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-h-full w-full items-center justify-center p-6">
               {children}
             </div>
           </div>
