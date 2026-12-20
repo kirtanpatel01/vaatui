@@ -1,0 +1,72 @@
+---
+title: "Create Poll"
+description: "Interactive dialog for composing multi-choice polls with multiple vote toggling."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/attachments/create-poll-modal.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Create Poll"
+  registryName="create-poll-modal"
+  targetPath="components/chat/main/attachments/create-poll-modal.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/create-poll-modal.md"
+/>
+
+## Usage
+
+Import and render `CreatePollModal` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2,27]}
+/>
+
+## API reference
+
+### CreatePollModal
+
+<PropsTable
+  items={[
+  {
+    "name": "open",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required open prop."
+  },
+  {
+    "name": "onOpenChange",
+    "type": "(open: boolean) => void",
+    "typeDetail": "(open: boolean) => void",
+    "description": "Required onOpenChange prop."
+  },
+  {
+    "name": "onCreatePoll",
+    "type": "(question: string, options: string[], allowMu...",
+    "typeDetail": "(question: string, options: string[], allowMultiple: boolean) => void",
+    "description": "Required onCreatePoll prop."
+  }
+]}
+/>

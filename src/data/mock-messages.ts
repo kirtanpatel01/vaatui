@@ -1,4 +1,7 @@
-import { type MessageContentType, type MessageDeliveryStatus } from "./mock-contacts"
+import {
+  type MessageContentType,
+  type MessageDeliveryStatus,
+} from "./mock-contacts"
 import { CONVERSATIONS } from "./conversations"
 
 export interface MessageReaction {
@@ -91,4 +94,3 @@ export function extractDomain(url: string): string {
     return url.replace(/^(?:https?:\/\/)?(?:www\.)?([^/]+).*/, "$1")
   }
 }
-

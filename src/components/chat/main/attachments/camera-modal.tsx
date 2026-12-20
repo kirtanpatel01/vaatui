@@ -5,7 +5,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { IconCamera, IconRefresh, IconCheck, IconAlertCircle } from "@tabler/icons-react"
+import {
+  IconCamera,
+  IconRefresh,
+  IconCheck,
+  IconAlertCircle,
+} from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "cn"
 
@@ -35,7 +40,7 @@ export const CameraModalMenuItem = React.forwardRef<
     ref={ref}
     type="button"
     className={cn(
-      "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-foreground hover:bg-muted transition-colors cursor-pointer select-none",
+      "flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-foreground transition-colors select-none hover:bg-muted",
       className
     )}
     {...props}
@@ -52,7 +57,11 @@ export interface CameraModalProps {
   onCapture: (imageDataUrl: string) => void
 }
 
-export function CameraModal({ open, onOpenChange, onCapture }: CameraModalProps) {
+export function CameraModal({
+  open,
+  onOpenChange,
+  onCapture,
+}: CameraModalProps) {
   const videoRef = React.useRef<HTMLVideoElement>(null)
   const [stream, setStream] = React.useState<MediaStream | null>(null)
   const [capturedImage, setCapturedImage] = React.useState<string | null>(null)
@@ -85,7 +94,9 @@ export function CameraModal({ open, onOpenChange, onCapture }: CameraModalProps)
           })
           .catch((err) => {
             console.warn("Camera access denied or unavailable", err)
-            setCameraError("Camera unavailable or permission denied. Please allow camera access.")
+            setCameraError(
+              "Camera unavailable or permission denied. Please allow camera access."
+            )
           })
       } else {
         setCameraError("Camera API is not supported in this browser.")
@@ -144,21 +155,23 @@ export function CameraModal({ open, onOpenChange, onCapture }: CameraModalProps)
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="p-0 overflow-hidden sm:max-w-md gap-0">
+      <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-md">
         {/* Header */}
-        <DialogHeader className="p-4 border-b">
+        <DialogHeader className="border-b p-4">
           <div className="flex items-center gap-2.5">
             <div className="flex size-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <IconCamera className="size-4" />
             </div>
-            <DialogTitle className="text-sm font-semibold text-foreground">Take a photo</DialogTitle>
+            <DialogTitle className="text-sm font-semibold text-foreground">
+              Take a photo
+            </DialogTitle>
           </div>
         </DialogHeader>
 
         {/* Viewfinder Area */}
-        <div className="relative bg-muted aspect-4/3 flex items-center justify-center overflow-hidden">
+        <div className="relative flex aspect-4/3 items-center justify-center overflow-hidden bg-muted">
           {cameraError ? (
-            <div className="flex flex-col items-center gap-2 p-6 text-center text-sm text-muted-foreground max-w-xs">
+            <div className="flex max-w-xs flex-col items-center gap-2 p-6 text-center text-sm text-muted-foreground">
               <IconAlertCircle className="size-8 text-destructive" />
               <p>{cameraError}</p>
             </div>
@@ -166,7 +179,7 @@ export function CameraModal({ open, onOpenChange, onCapture }: CameraModalProps)
             <img
               src={capturedImage}
               alt="Snapshot"
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover"
             />
           ) : (
             <video
@@ -174,20 +187,20 @@ export function CameraModal({ open, onOpenChange, onCapture }: CameraModalProps)
               autoPlay
               playsInline
               muted
-              className="w-full h-full object-cover -scale-x-100"
+              className="h-full w-full -scale-x-100 object-cover"
             />
           )}
         </div>
 
         {/* Action Controls Footer */}
-        <div className="flex items-center justify-between p-4 bg-muted/30 border-t">
+        <div className="flex items-center justify-between border-t bg-muted/30 p-4">
           {capturedImage ? (
             <>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={handleRetake}
-                className="gap-1.5 cursor-pointer"
+                className="cursor-pointer gap-1.5"
               >
                 <IconRefresh className="size-4" />
                 <span>Retake</span>
@@ -196,22 +209,22 @@ export function CameraModal({ open, onOpenChange, onCapture }: CameraModalProps)
               <Button
                 size="sm"
                 onClick={handleSend}
-                className="gap-1.5 cursor-pointer"
+                className="cursor-pointer gap-1.5"
               >
                 <IconCheck className="size-4" />
                 <span>Use Photo</span>
               </Button>
             </>
           ) : (
-            <div className="w-full flex items-center justify-center">
+            <div className="flex w-full items-center justify-center">
               <button
                 type="button"
                 disabled={Boolean(cameraError)}
                 onClick={handleTakePhoto}
-                className="size-14 rounded-full border-4 border-foreground/80 bg-destructive hover:bg-destructive/90 transition-all shadow-lg disabled:opacity-50 cursor-pointer flex items-center justify-center"
+                className="flex size-14 cursor-pointer items-center justify-center rounded-full border-4 border-foreground/80 bg-destructive shadow-lg transition-all hover:bg-destructive/90 disabled:opacity-50"
                 aria-label="Take picture"
               >
-                <div className="size-5 rounded-full bg-destructive-foreground/40" />
+                <div className="bg-destructive-foreground/40 size-5 rounded-full" />
               </button>
             </div>
           )}

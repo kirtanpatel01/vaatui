@@ -1,0 +1,60 @@
+---
+title: "Saved Messages"
+description: "Slide-out browser for all starred and pinned messages with bulk unpin and delete."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/saved-messages-sheet.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Saved Messages"
+  registryName="saved-messages-sheet"
+  targetPath="components/chat/main/saved-messages-sheet.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/saved-messages-sheet.md"
+/>
+
+## Usage
+
+Import and render `SavedMessagesSheet` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2,30]}
+/>
+
+## API reference
+
+### SavedMessagesSheet
+
+<PropsTable
+  items={[
+  {
+    "name": "count",
+    "type": "number",
+    "typeDetail": "number | undefined",
+    "description": "Optional count prop."
+  }
+]}
+/>

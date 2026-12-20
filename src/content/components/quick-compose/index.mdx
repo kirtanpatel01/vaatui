@@ -1,0 +1,72 @@
+---
+title: "Quick Compose"
+description: "Circular plus icon button that opens a contact search and new chat dialog."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/header/quick-compose.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Quick Compose"
+  registryName="quick-compose"
+  targetPath="components/chat/sidebar/header/quick-compose.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/quick-compose.md"
+/>
+
+## Usage
+
+Import and render `QuickCompose` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,5]}
+/>
+
+## API reference
+
+### QuickCompose
+
+<PropsTable
+  items={[
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  },
+  {
+    "name": "onOpen",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onOpen prop."
+  },
+  {
+    "name": "onSelectContact",
+    "type": "(contact: QuickComposeContact) => void",
+    "typeDetail": "(contact: QuickComposeContact) => void | undefined",
+    "description": "Optional onSelectContact prop."
+  }
+]}
+/>

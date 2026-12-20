@@ -1,0 +1,74 @@
+---
+title: "Date Separator"
+description: "Sticky date divider pill grouping messages by day."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/message-feed/message-date-separator.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Date Separator"
+  registryName="message-date-separator"
+  targetPath="components/chat/main/message-feed/message-date-separator.tsx"
+  sourceCode={sourceCode}
+  dependencies={["cn"]}
+  includeCnHelper={true}
+  docPath="/components/message-date-separator.md"
+/>
+
+## Usage
+
+Import and render `MessageDateSeparator` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### MessageDateSeparator
+
+<PropsTable
+  items={[
+  {
+    "name": "date",
+    "type": "string",
+    "typeDetail": "string",
+    "description": "Required date prop."
+  },
+  {
+    "name": "variant",
+    "type": "MessageDateSeparatorVariant",
+    "typeDetail": "MessageDateSeparatorVariant | undefined",
+    "defaultValue": "\"divider\"",
+    "description": "Optional variant prop."
+  },
+  {
+    "name": "sticky",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "defaultValue": "false",
+    "description": "Optional sticky prop."
+  }
+]}
+/>

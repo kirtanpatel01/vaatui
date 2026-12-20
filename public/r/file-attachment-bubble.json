@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-attachment-bubble",
+  "title": "File Bubble",
+  "description": "Document and file attachment card with extension icon, file size, and download action.",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/message-feed/file-attachment-bubble.tsx",
+      "content": "import { IconFile, IconDownload } from \"@tabler/icons-react\"\nimport { cn } from \"cn\"\n\nexport interface FileAttachmentBubbleProps {\n  fileName?: string\n  fileSize?: string\n  url?: string\n  isSentByMe: boolean\n}\n\nexport function FileAttachmentBubble({\n  fileName = \"document.pdf\",\n  fileSize = \"2.4 MB\",\n  url,\n  isSentByMe,\n}: FileAttachmentBubbleProps) {\n  const extension = fileName.split(\".\").pop()?.toUpperCase() || \"FILE\"\n\n  const handleDownload = () => {\n    if (url) {\n      window.open(url, \"_blank\")\n    }\n  }\n\n  return (\n    <div\n      onClick={handleDownload}\n      className={cn(\n        \"flex items-center gap-3 p-2.5 rounded-xl border transition-colors cursor-pointer select-none min-w-[220px] max-w-[280px]\",\n        isSentByMe\n          ? \"bg-chat-bubble-sent-foreground/10 border-chat-bubble-sent-foreground/20 hover:bg-chat-bubble-sent-foreground/15 text-chat-bubble-sent-foreground\"\n          : \"bg-muted/50 border-border/70 hover:bg-muted text-card-foreground\"\n      )}\n    >\n      <div\n        className={cn(\n          \"flex size-10 shrink-0 flex-col items-center justify-center rounded-lg font-bold text-xs tracking-tight\",\n          isSentByMe\n            ? \"bg-chat-bubble-sent-foreground/15 text-chat-bubble-sent-foreground\"\n            : \"bg-primary/10 text-primary\"\n        )}\n      >\n        <IconFile className=\"size-4 mb-0.5\" />\n        <span>{extension.slice(0, 4)}</span>\n      </div>\n\n      <div className=\"min-w-0 flex-1\">\n        <p\n          className={cn(\n            \"text-xs font-semibold truncate leading-tight\",\n            isSentByMe ? \"text-chat-bubble-sent-foreground\" : \"text-foreground\"\n          )}\n        >\n          {fileName}\n        </p>\n        <p\n          className={cn(\n            \"text-xs mt-0.5\",\n            isSentByMe ? \"text-chat-bubble-sent-foreground/75\" : \"text-muted-foreground\"\n          )}\n        >\n          {fileSize}\n        </p>\n      </div>\n\n      <div\n        className={cn(\n          \"flex size-7 shrink-0 items-center justify-center rounded-full transition-colors\",\n          isSentByMe\n            ? \"bg-chat-bubble-sent-foreground/20 text-chat-bubble-sent-foreground hover:bg-chat-bubble-sent-foreground/30\"\n            : \"bg-muted text-muted-foreground hover:text-foreground\"\n        )}\n      >\n        <IconDownload className=\"size-3.5\" />\n      </div>\n    </div>\n  )\n}\n\nexport default FileAttachmentBubble\n\n",
+      "type": "registry:component",
+      "target": "components/chat/main/message-feed/file-attachment-bubble.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

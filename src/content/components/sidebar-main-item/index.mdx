@@ -1,0 +1,91 @@
+---
+title: "Chat Item"
+description: "Conversation row with avatar, last message preview, unread count badge, and context menu."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/sidebar-main-item.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Chat Item"
+  registryName="sidebar-main-item"
+  targetPath="components/chat/sidebar/sidebar-main-item.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","class-variance-authority","cn"]}
+  includeCnHelper={true}
+  docPath="/components/sidebar-main-item.md"
+/>
+
+## Usage
+
+Import and render `SidebarMainItem` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,7]}
+/>
+
+## API reference
+
+### SidebarMainItem
+
+<PropsTable
+  items={[
+  {
+    "name": "contact",
+    "type": "UserProfile",
+    "typeDetail": "UserProfile",
+    "description": "Required contact prop."
+  },
+  {
+    "name": "isActive",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "defaultValue": "false",
+    "description": "Optional isActive prop."
+  },
+  {
+    "name": "isMenuOpen",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "description": "Optional isMenuOpen prop."
+  },
+  {
+    "name": "onMenuOpenChange",
+    "type": "(open: boolean) => void",
+    "typeDetail": "(open: boolean) => void | undefined",
+    "description": "Optional onMenuOpenChange prop."
+  },
+  {
+    "name": "onUpdateContact",
+    "type": "(updated: UserProfile) => void",
+    "typeDetail": "(updated: UserProfile) => void | undefined",
+    "description": "Optional onUpdateContact prop."
+  },
+  {
+    "name": "onDeleteChat",
+    "type": "(contactId: string) => void",
+    "typeDetail": "(contactId: string) => void | undefined",
+    "description": "Optional onDeleteChat prop."
+  }
+]}
+/>

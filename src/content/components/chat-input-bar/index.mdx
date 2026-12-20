@@ -1,0 +1,85 @@
+---
+title: "Input Bar"
+description: "Composed chat input with attachment menu, voice note recorder, emoji picker, and send action."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/chat-input-bar.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Input Bar"
+  registryName="chat-input-bar"
+  targetPath="components/chat/main/chat-input-bar.tsx"
+  sourceCode={sourceCode}
+  dependencies={["motion","@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/chat-input-bar.md"
+/>
+
+## Usage
+
+Import and render `ChatInputBar` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### ChatInputBar
+
+<PropsTable
+  items={[
+  {
+    "name": "placeholder",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "defaultValue": "\"Type a message...\"",
+    "description": "Optional placeholder prop."
+  },
+  {
+    "name": "replyingTo",
+    "type": "{ id: string senderName: string text: string ...",
+    "typeDetail": "{ id: string senderName: string text: string } | null | undefined",
+    "description": "Optional replyingTo prop."
+  },
+  {
+    "name": "onCancelReply",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onCancelReply prop."
+  },
+  {
+    "name": "onSendMessage",
+    "type": "(text: string, attachment?: MessageAttachment...",
+    "typeDetail": "(text: string, attachment?: MessageAttachment) => void | undefined",
+    "description": "Optional onSendMessage prop."
+  },
+  {
+    "name": "onRecordVoice",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onRecordVoice prop."
+  }
+]}
+/>

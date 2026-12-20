@@ -1,0 +1,78 @@
+---
+title: "Reply Preview"
+description: "Quoted parent message chip embedded inside a reply message bubble."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/message-feed/message-reply-preview.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Reply Preview"
+  registryName="message-reply-preview"
+  targetPath="components/chat/main/message-feed/message-reply-preview.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/message-reply-preview.md"
+/>
+
+## Usage
+
+Import and render `MessageReplyPreview` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### MessageReplyPreview
+
+<PropsTable
+  items={[
+  {
+    "name": "replyTo",
+    "type": "MessageReply",
+    "typeDetail": "MessageReply",
+    "description": "Required replyTo prop."
+  },
+  {
+    "name": "isSentByMe",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required isSentByMe prop."
+  },
+  {
+    "name": "onClick",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onClick prop."
+  },
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  }
+]}
+/>

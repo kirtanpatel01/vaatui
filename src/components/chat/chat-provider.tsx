@@ -1,14 +1,18 @@
-import * as React from 'react'
+import * as React from "react"
 import {
   useChatStore,
   useActiveContact,
   useActiveMessages,
   type CurrentUserProfile,
   type ChatStore,
-} from '@/stores/chat-store'
-import { type UserProfile } from '@/data/mock-contacts'
-import { type ChatMessage, type MessageReply, type MessageAttachment } from '@/data/mock-messages'
-import { cn } from 'cn'
+} from "@/stores/chat-store"
+import { type UserProfile } from "@/data/mock-contacts"
+import {
+  type ChatMessage,
+  type MessageReply,
+  type MessageAttachment,
+} from "@/data/mock-messages"
+import { cn } from "cn"
 
 export { type CurrentUserProfile }
 
@@ -79,7 +83,7 @@ export function ChatProvider({
     }
   }, [defaultChatDetailsOpen, defaultContactId])
 
-  return <div className={cn("w-full h-full flex", className)}>{children}</div>
+  return <div className={cn("flex h-full w-full", className)}>{children}</div>
 }
 
 export default ChatProvider

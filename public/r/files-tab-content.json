@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "files-tab-content",
+  "title": "Files List",
+  "description": "List of shared documents and files inside the details files tab.",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "toast"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/details/tabs/files-tab-content.tsx",
+      "content": "import {\n  IconFileX,\n  IconDownload,\n  IconFileTypePdf,\n  IconArchive,\n  IconFileText,\n} from \"@tabler/icons-react\"\nimport { toast } from \"@/components/ui/toast\"\nimport { type ChatMessage } from \"@/data/mock-messages\"\n\nexport interface FilesTabContentProps {\n  fileMessages: ChatMessage[]\n}\n\nfunction renderFileIcon(fileName?: string) {\n  const ext = fileName?.split(\".\").pop()?.toLowerCase() || \"\"\n  if (ext === \"pdf\") {\n    return (\n      <div className=\"flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive font-bold text-sm\">\n        <IconFileTypePdf className=\"size-5\" />\n      </div>\n    )\n  }\n  if (ext === \"zip\" || ext === \"fig\" || ext === \"tar\") {\n    return (\n      <div className=\"flex size-9 shrink-0 items-center justify-center rounded-lg bg-starred/10 text-starred font-bold text-sm\">\n        <IconArchive className=\"size-5\" />\n      </div>\n    )\n  }\n  return (\n    <div className=\"flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary font-bold text-sm\">\n      <IconFileText className=\"size-5\" />\n    </div>\n  )\n}\n\nexport function FilesTabContent({ fileMessages }: FilesTabContentProps) {\n  if (fileMessages.length === 0) {\n    return (\n      <div className=\"flex flex-col items-center justify-center py-8 text-center text-muted-foreground\">\n        <IconFileX className=\"size-8 opacity-40 mb-1.5 stroke-[1.5]\" />\n        <p className=\"text-sm font-medium text-foreground\">No documents or files</p>\n        <p className=\"text-sm opacity-75 max-w-[200px]\">\n          Files and attachments will appear here.\n        </p>\n      </div>\n    )\n  }\n\n  return (\n    <div className=\"space-y-2\">\n      {fileMessages.map((msg) => {\n        const fileName = msg.attachment?.fileName || \"document.pdf\"\n        const fileSize = msg.attachment?.fileSize || \"1.2 MB\"\n        const fileUrl = msg.attachment?.url\n\n        const handleDownload = (e: React.MouseEvent) => {\n          e.stopPropagation()\n          if (fileUrl) window.open(fileUrl, \"_blank\")\n          else {\n            toast.add({\n              title: \"Downloading file\",\n              description: `${fileName} (${fileSize})`,\n              type: \"success\",\n            })\n          }\n        }\n\n        return (\n          <div\n            key={msg.id}\n            onClick={handleDownload}\n            className=\"group/file flex items-center justify-between gap-2.5 p-2 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/70 transition-colors cursor-pointer\"\n          >\n            <div className=\"flex items-center gap-2.5 min-w-0\">\n              {renderFileIcon(fileName)}\n              <div className=\"min-w-0\">\n                <span className=\"text-sm font-semibold text-foreground truncate block leading-snug group-hover/file:text-primary transition-colors\">\n                  {fileName}\n                </span>\n                <span className=\"text-sm text-muted-foreground block mt-0.5\">\n                  {fileSize} • {msg.timestamp}\n                </span>\n              </div>\n            </div>\n\n            <button\n              type=\"button\"\n              onClick={handleDownload}\n              className=\"flex size-7 shrink-0 items-center justify-center rounded-md bg-background border border-border/70 text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors cursor-pointer\"\n              title=\"Download file\"\n            >\n              <IconDownload className=\"size-3.5\" />\n            </button>\n          </div>\n        )\n      })}\n    </div>\n  )\n}\n\nexport default FilesTabContent\n",
+      "type": "registry:component",
+      "target": "components/chat/details/tabs/files-tab-content.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

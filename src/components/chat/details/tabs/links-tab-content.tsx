@@ -27,8 +27,10 @@ export interface LinksTabContentProps {
 
 function renderDomainIcon(domain: string) {
   const d = domain.toLowerCase()
-  if (d.includes("github")) return <IconBrandGithub className="size-4 text-foreground" />
-  if (d.includes("figma")) return <IconBrandFigma className="size-4 text-primary" />
+  if (d.includes("github"))
+    return <IconBrandGithub className="size-4 text-foreground" />
+  if (d.includes("figma"))
+    return <IconBrandFigma className="size-4 text-primary" />
   return <IconWorld className="size-4 text-muted-foreground" />
 }
 
@@ -49,9 +51,9 @@ export function LinksTabContent({ links }: LinksTabContentProps) {
   if (links.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-8 text-center text-muted-foreground">
-        <IconLinkOff className="size-8 opacity-40 mb-1.5 stroke-[1.5]" />
+        <IconLinkOff className="mb-1.5 size-8 stroke-[1.5] opacity-40" />
         <p className="text-sm font-medium text-foreground">No links shared</p>
-        <p className="text-sm opacity-75 max-w-[200px]">
+        <p className="max-w-[200px] text-sm opacity-75">
           Web links shared in this chat will appear here.
         </p>
       </div>
@@ -70,24 +72,24 @@ export function LinksTabContent({ links }: LinksTabContentProps) {
           <div
             key={linkItem.id}
             onClick={handleOpenLink}
-            className="group/link flex flex-col gap-1.5 p-2.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/70 transition-colors cursor-pointer"
+            className="group/link flex cursor-pointer flex-col gap-1.5 rounded-lg border border-border/60 bg-muted/30 p-2.5 transition-colors hover:bg-muted/70"
           >
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 min-w-0">
+              <div className="flex min-w-0 items-center gap-1.5">
                 {renderDomainIcon(linkItem.domain)}
-                <span className="text-sm font-semibold text-primary truncate tracking-wider">
+                <span className="truncate text-sm font-semibold tracking-wider text-primary">
                   {linkItem.domain}
                 </span>
               </div>
 
-              <div className="flex items-center gap-1 shrink-0">
+              <div className="flex shrink-0 items-center gap-1">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation()
                     handleCopy(linkItem.url, linkItem.id)
                   }}
-                  className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-background transition-colors"
+                  className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
                   title="Copy URL"
                 >
                   {copiedKey === linkItem.id ? (
@@ -99,7 +101,7 @@ export function LinksTabContent({ links }: LinksTabContentProps) {
                 <button
                   type="button"
                   onClick={handleOpenLink}
-                  className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-background transition-colors"
+                  className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
                   title="Open link"
                 >
                   <IconExternalLink className="size-3" />
@@ -108,18 +110,18 @@ export function LinksTabContent({ links }: LinksTabContentProps) {
             </div>
 
             {linkItem.title && linkItem.title !== linkItem.domain && (
-              <h4 className="text-sm font-semibold text-foreground line-clamp-1 leading-snug group-hover/link:underline">
+              <h4 className="line-clamp-1 text-sm leading-snug font-semibold text-foreground group-hover/link:underline">
                 {linkItem.title}
               </h4>
             )}
 
             {linkItem.description && (
-              <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+              <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                 {linkItem.description}
               </p>
             )}
 
-            <span className="text-sm text-muted-foreground/80 truncate block">
+            <span className="block truncate text-sm text-muted-foreground/80">
               {linkItem.url}
             </span>
           </div>

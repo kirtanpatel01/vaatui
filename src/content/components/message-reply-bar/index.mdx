@@ -1,0 +1,66 @@
+---
+title: "Reply Bar"
+description: "Quoted message preview bar shown above the text input when replying."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/message-reply-bar.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Reply Bar"
+  registryName="message-reply-bar"
+  targetPath="components/chat/main/message-reply-bar.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/message-reply-bar.md"
+/>
+
+## Usage
+
+Import and render `MessageReplyBar` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### MessageReplyBar
+
+<PropsTable
+  items={[
+  {
+    "name": "replyingTo",
+    "type": "{ id?: string senderName: string text: string }",
+    "typeDetail": "{ id?: string senderName: string text: string }",
+    "description": "Required replyingTo prop."
+  },
+  {
+    "name": "onCancel",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onCancel prop."
+  }
+]}
+/>

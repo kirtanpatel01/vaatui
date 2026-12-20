@@ -1,0 +1,91 @@
+---
+title: "Attachment Menu"
+description: "Plus button popover menu for photo, file, camera, contact, and poll attachments."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/attachments/attachment-menu.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Attachment Menu"
+  registryName="attachment-menu"
+  targetPath="components/chat/main/attachments/attachment-menu.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/attachment-menu.md"
+/>
+
+## Usage
+
+Import and render `AttachmentMenu` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2,8]}
+/>
+
+## API reference
+
+### AttachmentMenu
+
+<PropsTable
+  items={[
+  {
+    "name": "open",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required open prop."
+  },
+  {
+    "name": "onOpenChange",
+    "type": "(open: boolean) => void",
+    "typeDetail": "(open: boolean) => void",
+    "description": "Required onOpenChange prop."
+  },
+  {
+    "name": "onSelectOption",
+    "type": "(id: string) => void",
+    "typeDetail": "(id: string) => void",
+    "description": "Required onSelectOption prop."
+  },
+  {
+    "name": "options",
+    "type": "AttachmentOption[]",
+    "typeDetail": "AttachmentOption[] | undefined",
+    "defaultValue": "DEFAULT_ATTACHMENT_OPTIONS",
+    "description": "Optional options prop."
+  },
+  {
+    "name": "children",
+    "type": "React.ReactNode",
+    "typeDetail": "React.ReactNode | undefined",
+    "description": "Optional children prop."
+  },
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  }
+]}
+/>

@@ -1,5 +1,9 @@
 import { useState, useMemo, useEffect } from "react"
-import { useChatStore, useActiveContact, useActiveMessages } from "@/stores/chat-store"
+import {
+  useChatStore,
+  useActiveContact,
+  useActiveMessages,
+} from "@/stores/chat-store"
 import { DetailsHeader } from "./details/details-header"
 import { DetailsHero } from "./details/details-hero"
 import { MediaPreviewCard } from "./details/media-preview-card"
@@ -9,7 +13,11 @@ import { AnnouncementInfoCard } from "./details/announcement-info-card"
 import { DetailsTabs } from "./details/tabs/details-tabs"
 import { MediaLightboxModal } from "./details/tabs/media-lightbox-modal"
 import { type ExtractedLinkItem } from "./details/tabs/links-tab-content"
-import { extractUrls, extractDomain, type ChatMessage } from "@/data/mock-messages"
+import {
+  extractUrls,
+  extractDomain,
+  type ChatMessage,
+} from "@/data/mock-messages"
 import { cn } from "cn"
 
 export interface ChatDetailsProps {
@@ -31,7 +39,9 @@ export function ChatDetails({ className }: ChatDetailsProps) {
   const isMuted = Boolean(activeContact?.isMuted)
 
   const [view, setView] = useState<"overview" | "media">("overview")
-  const [activeMediaTab, setActiveMediaTab] = useState<"photos" | "files" | "links">("photos")
+  const [activeMediaTab, setActiveMediaTab] = useState<
+    "photos" | "files" | "links"
+  >("photos")
   const [selectedMedia, setSelectedMedia] = useState<ChatMessage | null>(null)
 
   // Reset view to overview whenever contact changes
@@ -55,7 +65,7 @@ export function ChatDetails({ className }: ChatDetailsProps) {
     window.addEventListener("keydown", handleKeyDown)
     if (!activeContact) return null
 
-  return () => window.removeEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
   }, [view, selectedMedia, setChatDetailsOpen])
 
   // 1. Photos and videos in this chat
@@ -153,7 +163,7 @@ export function ChatDetails({ className }: ChatDetailsProps) {
 
       {/* 2. Main Content Area */}
       {view === "overview" ? (
-        <div className="flex-1 overflow-y-auto overflow-x-hidden min-h-0 [scrollbar-width:thin] divide-y divide-border/60">
+        <div className="min-h-0 flex-1 [scrollbar-width:thin] divide-y divide-border/60 overflow-x-hidden overflow-y-auto">
           {/* Hero Section */}
           <DetailsHero
             contact={activeContact}
@@ -199,7 +209,7 @@ export function ChatDetails({ className }: ChatDetailsProps) {
         </div>
       ) : (
         /* Full-Height Media, Links & Docs View */
-        <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <DetailsTabs
             key={activeMediaTab}
             mediaMessages={sharedMedia}

@@ -1,0 +1,78 @@
+---
+title: "Pinned Bar"
+description: "Header notification strip for pinned messages with jump-to-message navigation."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/pinned-message-bar.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Pinned Bar"
+  registryName="pinned-message-bar"
+  targetPath="components/chat/main/pinned-message-bar.tsx"
+  sourceCode={sourceCode}
+  dependencies={["motion","@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/pinned-message-bar.md"
+/>
+
+## Usage
+
+Import and render `PinnedMessageBar` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### PinnedMessageBar
+
+<PropsTable
+  items={[
+  {
+    "name": "pinnedMessages",
+    "type": "ChatMessage[]",
+    "typeDetail": "ChatMessage[]",
+    "description": "Required pinnedMessages prop."
+  },
+  {
+    "name": "onJumpToMessage",
+    "type": "(messageId: string) => void",
+    "typeDetail": "(messageId: string) => void",
+    "description": "Required onJumpToMessage prop."
+  },
+  {
+    "name": "onUnpin",
+    "type": "(messageId: string) => void",
+    "typeDetail": "(messageId: string) => void | undefined",
+    "description": "Optional onUnpin prop."
+  },
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  }
+]}
+/>

@@ -16,20 +16,20 @@ function renderFileIcon(fileName?: string) {
   const ext = fileName?.split(".").pop()?.toLowerCase() || ""
   if (ext === "pdf") {
     return (
-      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive font-bold text-sm">
+      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-sm font-bold text-destructive">
         <IconFileTypePdf className="size-5" />
       </div>
     )
   }
   if (ext === "zip" || ext === "fig" || ext === "tar") {
     return (
-      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-starred/10 text-starred font-bold text-sm">
+      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-starred/10 text-sm font-bold text-starred">
         <IconArchive className="size-5" />
       </div>
     )
   }
   return (
-    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary font-bold text-sm">
+    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold text-primary">
       <IconFileText className="size-5" />
     </div>
   )
@@ -39,9 +39,11 @@ export function FilesTabContent({ fileMessages }: FilesTabContentProps) {
   if (fileMessages.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-8 text-center text-muted-foreground">
-        <IconFileX className="size-8 opacity-40 mb-1.5 stroke-[1.5]" />
-        <p className="text-sm font-medium text-foreground">No documents or files</p>
-        <p className="text-sm opacity-75 max-w-[200px]">
+        <IconFileX className="mb-1.5 size-8 stroke-[1.5] opacity-40" />
+        <p className="text-sm font-medium text-foreground">
+          No documents or files
+        </p>
+        <p className="max-w-[200px] text-sm opacity-75">
           Files and attachments will appear here.
         </p>
       </div>
@@ -71,15 +73,15 @@ export function FilesTabContent({ fileMessages }: FilesTabContentProps) {
           <div
             key={msg.id}
             onClick={handleDownload}
-            className="group/file flex items-center justify-between gap-2.5 p-2 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/70 transition-colors cursor-pointer"
+            className="group/file flex cursor-pointer items-center justify-between gap-2.5 rounded-lg border border-border/60 bg-muted/30 p-2 transition-colors hover:bg-muted/70"
           >
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex min-w-0 items-center gap-2.5">
               {renderFileIcon(fileName)}
               <div className="min-w-0">
-                <span className="text-sm font-semibold text-foreground truncate block leading-snug group-hover/file:text-primary transition-colors">
+                <span className="block truncate text-sm leading-snug font-semibold text-foreground transition-colors group-hover/file:text-primary">
                   {fileName}
                 </span>
-                <span className="text-sm text-muted-foreground block mt-0.5">
+                <span className="mt-0.5 block text-sm text-muted-foreground">
                   {fileSize} • {msg.timestamp}
                 </span>
               </div>
@@ -88,7 +90,7 @@ export function FilesTabContent({ fileMessages }: FilesTabContentProps) {
             <button
               type="button"
               onClick={handleDownload}
-              className="flex size-7 shrink-0 items-center justify-center rounded-md bg-background border border-border/70 text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors cursor-pointer"
+              className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border/70 bg-background text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
               title="Download file"
             >
               <IconDownload className="size-3.5" />

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-avatar",
+  "title": "Avatar",
+  "description": "Universal avatar with size variants, online status dot, and fallback badges.",
+  "dependencies": [
+    "@tabler/icons-react",
+    "class-variance-authority",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/ui/chat-avatar.tsx",
+      "content": "import * as React from \"react\"\nimport { IconUsers, IconSpeakerphone } from \"@tabler/icons-react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { type UserProfile, type ContactType } from \"@/data/mock-contacts\"\nimport { cn } from \"cn\"\n\nexport const chatAvatarVariants = cva(\n  \"relative flex shrink-0 items-center justify-center rounded-full bg-muted text-foreground font-semibold select-none overflow-hidden ring-1 ring-border/40\",\n  {\n    variants: {\n      size: {\n        xs: \"size-6 text-xs\",\n        sm: \"size-8 text-xs\",\n        default: \"size-10 text-sm\",\n        md: \"size-12 text-base\",\n        lg: \"size-16 text-lg\",\n        xl: \"size-20 text-xl font-bold border-2 border-border/80 shadow-xs\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  }\n)\n\nconst statusDotVariants = cva(\n  \"absolute rounded-full bg-online ring-2 ring-background shrink-0\",\n  {\n    variants: {\n      size: {\n        xs: \"size-1.5 -bottom-0.5 -right-0.5\",\n        sm: \"size-2.5 bottom-0 right-0\",\n        default: \"size-3 bottom-0 right-0\",\n        md: \"size-3.5 bottom-0.5 right-0.5\",\n        lg: \"size-4 bottom-1 right-1\",\n        xl: \"size-4.5 bottom-1 right-1\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  }\n)\n\nexport interface ChatAvatarProps\n  extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof chatAvatarVariants> {\n  contact?: Partial<UserProfile>\n  src?: string\n  alt?: string\n  name?: string\n  type?: ContactType\n  isOnline?: boolean\n  showStatus?: boolean\n}\n\nexport function ChatAvatar({\n  contact,\n  src,\n  alt,\n  name,\n  type,\n  isOnline,\n  showStatus = false,\n  size = \"default\",\n  className,\n  ...props\n}: ChatAvatarProps) {\n  const effectiveSrc = src ?? contact?.avatar\n  const effectiveName = name ?? contact?.name ?? \"\"\n  const effectiveType = type ?? contact?.type ?? \"direct\"\n  const effectiveOnline = isOnline ?? contact?.isOnline ?? false\n\n  const initial = effectiveName.trim().charAt(0).toUpperCase() || \"?\"\n\n  return (\n    <div className=\"relative inline-block shrink-0\">\n      <div\n        className={cn(chatAvatarVariants({ size }), className)}\n        {...props}\n      >\n        {effectiveType === \"group\" ? (\n          <IconUsers className={cn(size === \"xl\" ? \"size-9 stroke-[1.5]\" : size === \"xs\" || size === \"sm\" ? \"size-4\" : \"size-5\", \"text-muted-foreground\")} />\n        ) : effectiveType === \"announcement\" ? (\n          <IconSpeakerphone className={cn(size === \"xl\" ? \"size-9 stroke-[1.5]\" : size === \"xs\" || size === \"sm\" ? \"size-4\" : \"size-5\", \"text-muted-foreground\")} />\n        ) : effectiveSrc ? (\n          <img\n            src={effectiveSrc}\n            alt={alt ?? effectiveName}\n            className=\"size-full rounded-full object-cover\"\n          />\n        ) : (\n          <span>{initial}</span>\n        )}\n      </div>\n\n      {showStatus && effectiveType === \"direct\" && effectiveOnline && (\n        <span\n          className={cn(statusDotVariants({ size }))}\n          title=\"Online\"\n          aria-label=\"Online status\"\n        />\n      )}\n    </div>\n  )\n}\n\nexport default ChatAvatar\n",
+      "type": "registry:component",
+      "target": "components/chat/ui/chat-avatar.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

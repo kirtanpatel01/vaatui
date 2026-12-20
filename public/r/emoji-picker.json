@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "emoji-picker",
+  "title": "Emoji Picker",
+  "description": "Emoji Mart popover picker with theme detection and cursor-accurate insertion.",
+  "dependencies": [
+    "@emoji-mart/data",
+    "@emoji-mart/react",
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/attachments/emoji-picker.tsx",
+      "content": "import * as React from \"react\"\nimport data from \"@emoji-mart/data\"\nimport Picker from \"@emoji-mart/react\"\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from \"@/components/ui/popover\"\nimport { IconMoodSmile } from \"@tabler/icons-react\"\nimport { cn } from \"cn\"\n\nexport interface EmojiPickerProps {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  onSelectEmoji: (emoji: { native: string }) => void\n  children?: React.ReactNode\n  isDark?: boolean\n}\n\nexport function EmojiPicker({\n  open,\n  onOpenChange,\n  onSelectEmoji,\n  children,\n  isDark: controlledDark,\n}: EmojiPickerProps) {\n  const [internalDark, setInternalDark] = React.useState(false)\n\n  React.useEffect(() => {\n    if (controlledDark !== undefined) return\n    const checkDark = () => {\n      setInternalDark(document.documentElement.classList.contains(\"dark\"))\n    }\n    checkDark()\n    const observer = new MutationObserver(checkDark)\n    observer.observe(document.documentElement, {\n      attributes: true,\n      attributeFilter: [\"class\"],\n    })\n    return () => observer.disconnect()\n  }, [controlledDark])\n\n  const dark = controlledDark !== undefined ? controlledDark : internalDark\n\n  return (\n    <Popover open={open} onOpenChange={onOpenChange}>\n      <PopoverTrigger\n        render={\n          children ? (\n            (children as React.ReactElement)\n          ) : (\n            <button\n              type=\"button\"\n              className={cn(\n                \"p-1 hover:text-foreground transition-colors cursor-pointer text-muted-foreground\",\n                open && \"text-foreground\"\n              )}\n              aria-label=\"Emoji picker\"\n            >\n              <IconMoodSmile className=\"size-4.5\" />\n            </button>\n          )\n        }\n      />\n\n      <PopoverContent\n        side=\"top\"\n        align=\"end\"\n        sideOffset={14}\n        className=\"w-auto p-0 border-0 shadow-2xl bg-transparent overflow-hidden rounded-2xl duration-75 data-[state=open]:duration-75 data-[state=closed]:duration-50\"\n      >\n        <Picker\n          data={data}\n          onEmojiSelect={onSelectEmoji}\n          set=\"native\"\n          theme={dark ? \"dark\" : \"light\"}\n          navPosition=\"top\"\n          previewPosition=\"none\"\n          searchPosition=\"sticky\"\n          skinTonePosition=\"search\"\n          autoFocus={false}\n          emojiVersion=\"15.0\"\n          locale=\"en\"\n          perLine={9}\n        />\n      </PopoverContent>\n    </Popover>\n  )\n}\n\nexport default EmojiPicker\n",
+      "type": "registry:component",
+      "target": "components/chat/main/attachments/emoji-picker.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

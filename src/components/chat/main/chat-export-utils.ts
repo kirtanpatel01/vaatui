@@ -1,7 +1,10 @@
 import { type ChatMessage } from "@/data/mock-messages"
 import { type UserProfile } from "@/data/mock-contacts"
 
-export function exportChatAsText(contact: UserProfile, messages: ChatMessage[]) {
+export function exportChatAsText(
+  contact: UserProfile,
+  messages: ChatMessage[]
+) {
   const lines: string[] = [
     `========================================`,
     `Chat export: ${contact.name}`,
@@ -12,15 +15,23 @@ export function exportChatAsText(contact: UserProfile, messages: ChatMessage[]) 
   ]
 
   messages.forEach((msg) => {
-    const sender = msg.isSentByMe ? "You" : (msg.senderName || contact.name)
-    const content = msg.text || (msg.attachment ? `[Attachment: ${msg.attachment.type}]` : "")
+    const sender = msg.isSentByMe ? "You" : msg.senderName || contact.name
+    const content =
+      msg.text || (msg.attachment ? `[Attachment: ${msg.attachment.type}]` : "")
     lines.push(`[${msg.date} ${msg.timestamp}] ${sender}: ${content}`)
   })
 
-  downloadBlob(lines.join("\n"), `chat-${sanitizeFileName(contact.name)}.txt`, "text/plain;charset=utf-8")
+  downloadBlob(
+    lines.join("\n"),
+    `chat-${sanitizeFileName(contact.name)}.txt`,
+    "text/plain;charset=utf-8"
+  )
 }
 
-export function exportChatAsJson(contact: UserProfile, messages: ChatMessage[]) {
+export function exportChatAsJson(
+  contact: UserProfile,
+  messages: ChatMessage[]
+) {
   const data = {
     contact: {
       id: contact.id,
@@ -47,10 +58,17 @@ export function exportChatAsJson(contact: UserProfile, messages: ChatMessage[]) 
     })),
   }
 
-  downloadBlob(JSON.stringify(data, null, 2), `chat-${sanitizeFileName(contact.name)}.json`, "application/json;charset=utf-8")
+  downloadBlob(
+    JSON.stringify(data, null, 2),
+    `chat-${sanitizeFileName(contact.name)}.json`,
+    "application/json;charset=utf-8"
+  )
 }
 
-export function exportChatAsMarkdown(contact: UserProfile, messages: ChatMessage[]) {
+export function exportChatAsMarkdown(
+  contact: UserProfile,
+  messages: ChatMessage[]
+) {
   const lines: string[] = [
     `# Chat with ${contact.name}`,
     `*Exported on ${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}*`,
@@ -58,18 +76,28 @@ export function exportChatAsMarkdown(contact: UserProfile, messages: ChatMessage
   ]
 
   messages.forEach((msg) => {
-    const sender = msg.isSentByMe ? "**You**" : `**${msg.senderName || contact.name}**`
+    const sender = msg.isSentByMe
+      ? "**You**"
+      : `**${msg.senderName || contact.name}**`
     const time = `*${msg.date} ${msg.timestamp}*`
-    const content = msg.text || (msg.attachment ? `*[Attachment: ${msg.attachment.type}]*` : "")
+    const content =
+      msg.text ||
+      (msg.attachment ? `*[Attachment: ${msg.attachment.type}]*` : "")
 
     if (msg.replyTo) {
-      lines.push(`> Replying to ${msg.replyTo.senderName}: "${msg.replyTo.text}"\n`)
+      lines.push(
+        `> Replying to ${msg.replyTo.senderName}: "${msg.replyTo.text}"\n`
+      )
     }
 
     lines.push(`${sender} (${time}):  \n${content}\n`)
   })
 
-  downloadBlob(lines.join("\n"), `chat-${sanitizeFileName(contact.name)}.md`, "text/markdown;charset=utf-8")
+  downloadBlob(
+    lines.join("\n"),
+    `chat-${sanitizeFileName(contact.name)}.md`,
+    "text/markdown;charset=utf-8"
+  )
 }
 
 function sanitizeFileName(name: string) {
@@ -87,4 +115,3 @@ function downloadBlob(content: string, filename: string, mimeType: string) {
   document.body.removeChild(a)
   URL.revokeObjectURL(url)
 }
-

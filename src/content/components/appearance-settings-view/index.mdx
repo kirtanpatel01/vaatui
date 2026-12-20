@@ -1,0 +1,60 @@
+---
+title: "Appearance Settings"
+description: "Theme mode and Enter-to-send preference controls."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/settings/appearance-settings-view.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Appearance Settings"
+  registryName="appearance-settings-view"
+  targetPath="components/chat/sidebar/settings/appearance-settings-view.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/appearance-settings-view.md"
+/>
+
+## Usage
+
+Import and render `AppearanceSettingsView` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### AppearanceSettingsView
+
+<PropsTable
+  items={[
+  {
+    "name": "onBack",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onBack prop."
+  }
+]}
+/>

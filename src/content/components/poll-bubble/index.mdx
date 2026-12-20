@@ -1,0 +1,72 @@
+---
+title: "Poll Bubble"
+description: "Interactive poll bubble with voting, option percentages, and voter count indicators."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/message-feed/poll-bubble.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Poll Bubble"
+  registryName="poll-bubble"
+  targetPath="components/chat/main/message-feed/poll-bubble.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/poll-bubble.md"
+/>
+
+## Usage
+
+Import and render `PollBubble` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2,32]}
+/>
+
+## API reference
+
+### PollBubble
+
+<PropsTable
+  items={[
+  {
+    "name": "poll",
+    "type": "PollData",
+    "typeDetail": "PollData",
+    "description": "Required poll prop."
+  },
+  {
+    "name": "isSentByMe",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required isSentByMe prop."
+  },
+  {
+    "name": "onVote",
+    "type": "(optionId: string) => void",
+    "typeDetail": "(optionId: string) => void | undefined",
+    "description": "Optional onVote prop."
+  }
+]}
+/>

@@ -1,0 +1,108 @@
+---
+title: "Sidebar Header"
+description: "Top sidebar header with search input, compose new chat button, and filter tabs."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/header/sidebar-header.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Sidebar Header"
+  registryName="sidebar-header"
+  targetPath="components/chat/sidebar/header/sidebar-header.tsx"
+  sourceCode={sourceCode}
+  dependencies={["cn"]}
+  includeCnHelper={true}
+  docPath="/components/sidebar-header.md"
+/>
+
+## Usage
+
+Import and render `Component` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2]}
+/>
+
+## API reference
+
+### Component
+
+<PropsTable
+  items={[
+  {
+    "name": "searchValue",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional searchValue prop."
+  },
+  {
+    "name": "onSearchChange",
+    "type": "(event: React.ChangeEvent<HTMLInputElement>) ...",
+    "typeDetail": "(event: React.ChangeEvent<HTMLInputElement>) => void | undefined",
+    "description": "Optional onSearchChange prop."
+  },
+  {
+    "name": "onSearch",
+    "type": "(value: string) => void",
+    "typeDetail": "(value: string) => void | undefined",
+    "description": "Optional onSearch prop."
+  },
+  {
+    "name": "onNewChat",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onNewChat prop."
+  },
+  {
+    "name": "onSelectContact",
+    "type": "(contact: { name: string; phone: string }) =>...",
+    "typeDetail": "(contact: { name: string; phone: string }) => void | undefined",
+    "description": "Optional onSelectContact prop."
+  },
+  {
+    "name": "tabs",
+    "type": "FilterTabItem[]",
+    "typeDetail": "FilterTabItem[] | undefined",
+    "description": "Optional tabs prop."
+  },
+  {
+    "name": "activeTab",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional activeTab prop."
+  },
+  {
+    "name": "onTabChange",
+    "type": "(tabId: string) => void",
+    "typeDetail": "(tabId: string) => void | undefined",
+    "description": "Optional onTabChange prop."
+  },
+  {
+    "name": "onAddTab",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onAddTab prop."
+  }
+]}
+/>

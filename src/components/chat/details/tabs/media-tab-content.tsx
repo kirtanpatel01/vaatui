@@ -13,9 +13,11 @@ export function MediaTabContent({
   if (mediaMessages.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-8 text-center text-muted-foreground">
-        <IconPhotoOff className="size-8 opacity-40 mb-1.5 stroke-[1.5]" />
-        <p className="text-sm font-medium text-foreground">No photos or videos</p>
-        <p className="text-sm opacity-75 max-w-[200px]">
+        <IconPhotoOff className="mb-1.5 size-8 stroke-[1.5] opacity-40" />
+        <p className="text-sm font-medium text-foreground">
+          No photos or videos
+        </p>
+        <p className="max-w-[200px] text-sm opacity-75">
           Media shared in this chat will appear here.
         </p>
       </div>
@@ -30,7 +32,7 @@ export function MediaTabContent({
           <div
             key={msg.id}
             onClick={() => onSelectMedia(msg)}
-            className="group/thumb relative aspect-square w-full overflow-hidden rounded-lg bg-muted border border-border/50 cursor-pointer shadow-2xs hover:border-primary/60 transition-all duration-150"
+            className="group/thumb relative aspect-square w-full cursor-pointer overflow-hidden rounded-lg border border-border/50 bg-muted shadow-2xs transition-all duration-150 hover:border-primary/60"
           >
             {msg.attachment?.thumbnailUrl ? (
               <img
@@ -40,7 +42,7 @@ export function MediaTabContent({
                 loading="lazy"
               />
             ) : (
-              <div className="size-full flex items-center justify-center text-muted-foreground text-xl">
+              <div className="flex size-full items-center justify-center text-xl text-muted-foreground">
                 {isVideo ? "🎥" : "🖼️"}
               </div>
             )}
@@ -49,10 +51,10 @@ export function MediaTabContent({
             {isVideo && (
               <div className="absolute inset-0 flex items-center justify-center bg-background/30 text-foreground">
                 <div className="flex size-6 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-xs">
-                  <IconPlayerPlayFilled className="size-3 ml-0.5" />
+                  <IconPlayerPlayFilled className="ml-0.5 size-3" />
                 </div>
                 {msg.attachment?.duration && (
-                  <span className="absolute bottom-1 right-1 px-1 py-0.2 rounded-xs bg-background/90 text-sm tabular-nums font-medium text-foreground">
+                  <span className="py-0.2 absolute right-1 bottom-1 rounded-xs bg-background/90 px-1 text-sm font-medium text-foreground tabular-nums">
                     {msg.attachment.duration}
                   </span>
                 )}
@@ -60,8 +62,8 @@ export function MediaTabContent({
             )}
 
             {/* Hover Overlay */}
-            <div className="absolute inset-0 bg-background/60 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-end p-1 text-foreground">
-              <span className="text-sm truncate drop-shadow-xs font-medium">
+            <div className="absolute inset-0 flex items-end bg-background/60 p-1 text-foreground opacity-0 transition-opacity group-hover/thumb:opacity-100">
+              <span className="truncate text-sm font-medium drop-shadow-xs">
                 {msg.attachment?.fileSize || msg.timestamp}
               </span>
             </div>

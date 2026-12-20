@@ -5,11 +5,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import {
-  IconPlus,
-  IconPhoto,
-  IconFile,
-} from "@tabler/icons-react"
+import { IconPlus, IconPhoto, IconFile } from "@tabler/icons-react"
 import { CameraModalMenuItem } from "./camera-modal"
 import { CreatePollModalMenuItem } from "./create-poll-modal"
 import { ShareContactModalMenuItem } from "./share-contact-modal"
@@ -105,7 +101,7 @@ export function AttachmentMenu({
                 key={item.id}
                 type="button"
                 onClick={handleClick}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-foreground hover:bg-muted transition-colors cursor-pointer select-none"
+                className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-foreground transition-colors select-none hover:bg-muted"
               >
                 {Icon && <Icon className="size-4 text-muted-foreground" />}
                 <span>{item.label}</span>

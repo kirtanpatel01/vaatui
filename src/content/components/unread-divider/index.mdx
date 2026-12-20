@@ -1,0 +1,67 @@
+---
+title: "Unread Divider"
+description: "Horizontal divider marking where unread messages begin in a conversation."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/message-feed/unread-divider.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Unread Divider"
+  registryName="unread-divider"
+  targetPath="components/chat/main/message-feed/unread-divider.tsx"
+  sourceCode={sourceCode}
+  dependencies={["cn"]}
+  includeCnHelper={true}
+  docPath="/components/unread-divider.md"
+/>
+
+## Usage
+
+Import and render `UnreadDivider` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### UnreadDivider
+
+<PropsTable
+  items={[
+  {
+    "name": "count",
+    "type": "number",
+    "typeDetail": "number | undefined",
+    "defaultValue": "1",
+    "description": "Optional count prop."
+  },
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  }
+]}
+/>

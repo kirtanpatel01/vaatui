@@ -32,7 +32,9 @@ export function LinkAttachmentBubble({
   const handleOpen = (e: React.MouseEvent) => {
     e.stopPropagation()
     if (!targetUrl) return
-    const href = targetUrl.startsWith("http") ? targetUrl : `https://${targetUrl}`
+    const href = targetUrl.startsWith("http")
+      ? targetUrl
+      : `https://${targetUrl}`
     window.open(href, "_blank", "noopener,noreferrer")
   }
 
@@ -48,10 +50,10 @@ export function LinkAttachmentBubble({
         }
       }}
       className={cn(
-        "group/link flex items-center gap-2.5 w-full max-w-[280px] rounded-xl px-3 py-2 transition-colors cursor-pointer select-none",
+        "group/link flex w-full max-w-[280px] cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 transition-colors select-none",
         isSentByMe
-          ? "bg-primary-foreground/10 hover:bg-primary-foreground/15 text-primary-foreground"
-          : "bg-background/70 hover:bg-background text-foreground border border-border/50",
+          ? "bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/15"
+          : "border border-border/50 bg-background/70 text-foreground hover:bg-background",
         className
       )}
     >
@@ -60,19 +62,19 @@ export function LinkAttachmentBubble({
           src={iconSrc}
           alt={link?.title || domain}
           onError={() => setImgError(true)}
-          className="size-9 rounded-lg object-cover shrink-0 bg-muted"
+          className="size-9 shrink-0 rounded-lg bg-muted object-cover"
         />
       ) : (
         <IconLink className="size-4 shrink-0 opacity-70" />
       )}
 
-      <div className="flex-1 min-w-0">
-        <p className="text-xs font-medium truncate leading-tight">
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-xs leading-tight font-medium">
           {link?.title || domain}
         </p>
         <p
           className={cn(
-            "text-xs truncate leading-tight mt-0.5",
+            "mt-0.5 truncate text-xs leading-tight",
             isSentByMe ? "text-primary-foreground/65" : "text-muted-foreground"
           )}
         >

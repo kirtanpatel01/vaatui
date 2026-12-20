@@ -52,7 +52,7 @@ export function EmojiPicker({
             <button
               type="button"
               className={cn(
-                "p-1 hover:text-foreground transition-colors cursor-pointer text-muted-foreground",
+                "cursor-pointer p-1 text-muted-foreground transition-colors hover:text-foreground",
                 open && "text-foreground"
               )}
               aria-label="Emoji picker"
@@ -67,7 +67,7 @@ export function EmojiPicker({
         side="top"
         align="end"
         sideOffset={14}
-        className="w-auto p-0 border-0 shadow-2xl bg-transparent overflow-hidden rounded-2xl duration-75 data-[state=open]:duration-75 data-[state=closed]:duration-50"
+        className="w-auto overflow-hidden rounded-2xl border-0 bg-transparent p-0 shadow-2xl duration-75 data-[state=closed]:duration-50 data-[state=open]:duration-75"
       >
         <Picker
           data={data}

@@ -1,0 +1,66 @@
+---
+title: "Dropzone Overlay"
+description: "Drag-and-drop overlay shown over the chat panel when dragging files to send."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/attachments/dropzone-overlay.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Dropzone Overlay"
+  registryName="dropzone-overlay"
+  targetPath="components/chat/main/attachments/dropzone-overlay.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/dropzone-overlay.md"
+/>
+
+## Usage
+
+Import and render `DropzoneOverlay` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### DropzoneOverlay
+
+<PropsTable
+  items={[
+  {
+    "name": "visible",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required visible prop."
+  },
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  }
+]}
+/>

@@ -3,7 +3,14 @@ import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
-import { IconX, IconCircleCheck, IconInfoCircle, IconAlertTriangle, IconAlertOctagon, IconLoader } from "@tabler/icons-react"
+import {
+  IconX,
+  IconCircleCheck,
+  IconInfoCircle,
+  IconAlertTriangle,
+  IconAlertOctagon,
+  IconLoader,
+} from "@tabler/icons-react"
 
 const toast = ToastPrimitive.createToastManager()
 
@@ -20,7 +27,7 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
     <ToastPrimitive.Viewport
       data-slot="toast-viewport"
       className={cn(
-        "pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full",
+        "pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:right-auto sm:left-1/2 sm:w-full sm:-translate-x-1/2",
         className
       )}
       {...props}
@@ -123,9 +130,7 @@ function ToastClose({
       )}
       {...props}
     >
-      {children ?? (
-        <IconX aria-hidden="true" />
-      )}
+      {children ?? <IconX aria-hidden="true" />}
     </ToastPrimitive.Close>
   )
 }
@@ -134,33 +139,23 @@ function ToastIcon({ type }: { type: string | undefined }) {
   let icon: React.ReactNode = null
 
   if (type === "success") {
-    icon = (
-      <IconCircleCheck aria-hidden="true" />
-    )
+    icon = <IconCircleCheck aria-hidden="true" />
   }
 
   if (type === "info") {
-    icon = (
-      <IconInfoCircle aria-hidden="true" />
-    )
+    icon = <IconInfoCircle aria-hidden="true" />
   }
 
   if (type === "warning") {
-    icon = (
-      <IconAlertTriangle aria-hidden="true" />
-    )
+    icon = <IconAlertTriangle aria-hidden="true" />
   }
 
   if (type === "error") {
-    icon = (
-      <IconAlertOctagon className="text-destructive" aria-hidden="true" />
-    )
+    icon = <IconAlertOctagon className="text-destructive" aria-hidden="true" />
   }
 
   if (type === "loading") {
-    icon = (
-      <IconLoader className="animate-spin" aria-hidden="true" />
-    )
+    icon = <IconLoader className="animate-spin" aria-hidden="true" />
   }
 
   if (!icon) {

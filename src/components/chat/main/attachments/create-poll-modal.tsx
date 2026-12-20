@@ -35,7 +35,7 @@ export const CreatePollModalMenuItem = React.forwardRef<
     ref={ref}
     type="button"
     className={cn(
-      "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-foreground hover:bg-muted transition-colors cursor-pointer select-none",
+      "flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-foreground transition-colors select-none hover:bg-muted",
       className
     )}
     {...props}
@@ -49,10 +49,18 @@ CreatePollModalMenuItem.displayName = "CreatePollModalMenuItem"
 export interface CreatePollModalProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  onCreatePoll: (question: string, options: string[], allowMultiple: boolean) => void
+  onCreatePoll: (
+    question: string,
+    options: string[],
+    allowMultiple: boolean
+  ) => void
 }
 
-export function CreatePollModal({ open, onOpenChange, onCreatePoll }: CreatePollModalProps) {
+export function CreatePollModal({
+  open,
+  onOpenChange,
+  onCreatePoll,
+}: CreatePollModalProps) {
   const [question, setQuestion] = React.useState("")
   const [options, setOptions] = React.useState<string[]>(["", ""])
   const [allowMultiple, setAllowMultiple] = React.useState(false)
@@ -96,40 +104,47 @@ export function CreatePollModal({ open, onOpenChange, onCreatePoll }: CreatePoll
     onOpenChange(false)
   }
 
-  const canSubmit = question.trim().length > 0 && options.filter((o) => o.trim()).length >= 2
+  const canSubmit =
+    question.trim().length > 0 && options.filter((o) => o.trim()).length >= 2
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="p-0 overflow-hidden sm:max-w-md gap-0">
+      <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-md">
         <form onSubmit={handleSubmit} className="flex flex-col">
           {/* Header */}
-          <DialogHeader className="p-4 border-b">
+          <DialogHeader className="border-b p-4">
             <div className="flex items-center gap-2.5">
               <div className="flex size-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <IconChartBar className="size-4" />
               </div>
-              <DialogTitle className="text-sm font-semibold text-foreground">Create a poll</DialogTitle>
+              <DialogTitle className="text-sm font-semibold text-foreground">
+                Create a poll
+              </DialogTitle>
             </div>
           </DialogHeader>
 
           {/* Form Body */}
-          <div className="p-5 space-y-4 max-h-[60vh] overflow-y-auto">
+          <div className="max-h-[60vh] space-y-4 overflow-y-auto p-5">
             {/* Question Input */}
             <div className="space-y-1.5">
-              <label className="text-sm font-semibold text-foreground">Question</label>
+              <label className="text-sm font-semibold text-foreground">
+                Question
+              </label>
               <input
                 type="text"
                 required
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="Ask a question..."
-                className="w-full h-9 rounded-xl border border-border/80 bg-muted/30 px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
+                className="h-9 w-full rounded-xl border border-border/80 bg-muted/30 px-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary/80 focus:outline-hidden"
               />
             </div>
 
             {/* Options */}
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-foreground">Options</label>
+              <label className="text-sm font-semibold text-foreground">
+                Options
+              </label>
               <div className="space-y-2">
                 {options.map((opt, idx) => (
                   <div key={idx} className="flex items-center gap-2">
@@ -139,13 +154,13 @@ export function CreatePollModal({ open, onOpenChange, onCreatePoll }: CreatePoll
                       value={opt}
                       onChange={(e) => handleOptionChange(idx, e.target.value)}
                       placeholder={`Option ${idx + 1}`}
-                      className="flex-1 h-8 rounded-xl border border-border/80 bg-muted/20 px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
+                      className="h-8 flex-1 rounded-xl border border-border/80 bg-muted/20 px-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary/80 focus:outline-hidden"
                     />
                     {options.length > 2 && (
                       <button
                         type="button"
                         onClick={() => handleRemoveOption(idx)}
-                        className="p-1.5 text-muted-foreground hover:text-destructive transition-colors rounded-lg cursor-pointer"
+                        className="cursor-pointer rounded-lg p-1.5 text-muted-foreground transition-colors hover:text-destructive"
                         title="Remove option"
                       >
                         <IconTrash className="size-3.5" />
@@ -161,7 +176,7 @@ export function CreatePollModal({ open, onOpenChange, onCreatePoll }: CreatePoll
                   variant="ghost"
                   size="sm"
                   onClick={handleAddOption}
-                  className="w-full h-8 text-sm gap-1.5 text-primary hover:text-primary/90 mt-1 cursor-pointer"
+                  className="mt-1 h-8 w-full cursor-pointer gap-1.5 text-sm text-primary hover:text-primary/90"
                 >
                   <IconPlus className="size-3.5" />
                   <span>Add option</span>
@@ -170,19 +185,21 @@ export function CreatePollModal({ open, onOpenChange, onCreatePoll }: CreatePoll
             </div>
 
             {/* Settings: Allow Multiple */}
-            <label className="flex items-center gap-2.5 pt-2 border-t border-border/50 cursor-pointer select-none">
+            <label className="flex cursor-pointer items-center gap-2.5 border-t border-border/50 pt-2 select-none">
               <input
                 type="checkbox"
                 checked={allowMultiple}
                 onChange={(e) => setAllowMultiple(e.target.checked)}
-                className="size-4 rounded accent-primary cursor-pointer"
+                className="size-4 cursor-pointer rounded accent-primary"
               />
-              <span className="text-sm text-foreground font-medium">Allow multiple answers</span>
+              <span className="text-sm font-medium text-foreground">
+                Allow multiple answers
+              </span>
             </label>
           </div>
 
           {/* Footer */}
-          <div className="flex items-center justify-end gap-2 p-3 bg-muted/30 border-t">
+          <div className="flex items-center justify-end gap-2 border-t bg-muted/30 p-3">
             <Button
               type="button"
               variant="ghost"

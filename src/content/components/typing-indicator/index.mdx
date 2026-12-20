@@ -1,0 +1,113 @@
+---
+title: Typing Indicator
+description: Animated typing indicator with dots and text variants for chat interfaces.
+toc:
+  - title: Installation
+    url: "#installation"
+    depth: 2
+  - title: Usage
+    url: "#usage"
+    depth: 2
+  - title: Examples
+    url: "#examples"
+    depth: 2
+  - title: Dots
+    url: "#dots"
+    depth: 3
+  - title: Text
+    url: "#text"
+    depth: 3
+  - title: API reference
+    url: "#api-reference"
+    depth: 2
+---
+
+import { TypingIndicator } from "@/components/chat/ui/typing-indicator"
+import typingIndicatorSource from "@/components/chat/ui/typing-indicator.tsx?raw"
+import usageCode from "./examples/usage.tsx?raw"
+import DotsExample from "./examples/dots"
+import dotsCode from "./examples/dots.tsx?raw"
+import TextExample from "./examples/text"
+import textCode from "./examples/text.tsx?raw"
+
+<CodePreview code={typingIndicatorSource} language="tsx">
+  <TypingIndicator variant="dots" />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Typing Indicator"
+  registryName="typing-indicator"
+  targetPath="components/chat/ui/typing-indicator.tsx"
+  sourceCode={typingIndicatorSource}
+  dependencies={["motion", "cn"]}
+  docPath="/components/typing-indicator.md"
+/>
+
+## Usage
+
+Import and render the `TypingIndicator` component in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/message-feed.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1, 6]}
+/>
+
+## Examples
+
+### Dots
+
+Use the dots variant inside a message feed to show an active reply in progress.
+
+<CodePreview code={dotsCode} language="tsx">
+  <DotsExample />
+</CodePreview>
+
+### Text
+
+Use the text variant in compact surfaces like chat list items or headers.
+
+<NoteCallout>
+  <strong className="font-medium text-foreground">Note:</strong>{" "}
+  <code>SidebarMainItem</code> renders <code>TypingIndicator</code>{" "}
+  automatically when <code>lastMessage.isTyping</code> is true.
+</NoteCallout>
+
+<CodePreview code={textCode} language="tsx">
+  <TextExample />
+</CodePreview>
+
+## API reference
+
+### TypingIndicator
+
+<PropsTable
+  items={[
+    {
+      name: "variant",
+      type: '"dots" | "text"',
+      typeDetail: '"dots" | "text" | undefined',
+      defaultValue: '"text"',
+      description:
+        'Controls the visual style. "dots" renders three staggered-wave dots inside a chat bubble; "text" renders a pulsing text label.',
+    },
+    {
+      name: "text",
+      type: "string",
+      typeDetail: "string | undefined",
+      defaultValue: '"Typing"',
+      description:
+        'Text displayed when variant is "text", and used as the aria-label for screen readers in both variants.',
+    },
+    {
+      name: "className",
+      type: "string",
+      typeDetail: "string | undefined",
+      description:
+        "Optional additional CSS classes merged onto the root element.",
+    },
+  ]}
+/>

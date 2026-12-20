@@ -83,7 +83,12 @@ import { MediaLightboxModal } from "@/components/chat/details/tabs/media-lightbo
 export interface ComponentEntry {
   id: string
   name: string
-  category: "Inputs & Attachments" | "Message Feed" | "Sidebar & Navigation" | "Header & Details" | "Layouts"
+  category:
+    | "Inputs & Attachments"
+    | "Message Feed"
+    | "Sidebar & Navigation"
+    | "Header & Details"
+    | "Layouts"
   description: string
   render: () => React.ReactNode
 }
@@ -115,9 +120,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "chat-layout",
     name: "Chat Layout",
     category: "Layouts",
-    description: "Full responsive 3-panel chat application layout with resizable sidebar, main feed, and details drawer.",
+    description:
+      "Full responsive 3-panel chat application layout with resizable sidebar, main feed, and details drawer.",
     render: () => (
-      <div className="w-full h-[580px] rounded-2xl border border-border/80 overflow-hidden shadow-sm">
+      <div className="h-[580px] w-full overflow-hidden rounded-2xl border border-border/80 shadow-sm">
         <ChatLayout />
       </div>
     ),
@@ -126,9 +132,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "chat-sidebar",
     name: "Sidebar",
     category: "Sidebar & Navigation",
-    description: "Conversation sidebar with search, dynamic filter tabs, archived drawer, and context menu actions.",
+    description:
+      "Conversation sidebar with search, dynamic filter tabs, archived drawer, and context menu actions.",
     render: () => (
-      <div className="w-[360px] h-[540px] rounded-2xl border border-border/80 overflow-hidden shadow-sm">
+      <div className="h-[540px] w-[360px] overflow-hidden rounded-2xl border border-border/80 shadow-sm">
         <ChatSidebar />
       </div>
     ),
@@ -137,9 +144,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "chat-main",
     name: "Chat Panel",
     category: "Layouts",
-    description: "Active chat panel combining header, search, pinned messages, feed, and input bar.",
+    description:
+      "Active chat panel combining header, search, pinned messages, feed, and input bar.",
     render: () => (
-      <div className="w-full max-w-3xl h-[580px] rounded-2xl border border-border/80 overflow-hidden shadow-sm">
+      <div className="h-[580px] w-full max-w-3xl overflow-hidden rounded-2xl border border-border/80 shadow-sm">
         <ChatMain />
       </div>
     ),
@@ -148,9 +156,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "chat-details",
     name: "Chat Details",
     category: "Header & Details",
-    description: "Side drawer displaying contact profile, media gallery, shared docs, links, and group members.",
+    description:
+      "Side drawer displaying contact profile, media gallery, shared docs, links, and group members.",
     render: () => (
-      <div className="w-[360px] h-[540px] rounded-2xl border border-border/80 overflow-hidden shadow-sm">
+      <div className="h-[540px] w-[360px] overflow-hidden rounded-2xl border border-border/80 shadow-sm">
         <ChatDetails />
       </div>
     ),
@@ -161,9 +170,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "chat-input-bar",
     name: "Input Bar",
     category: "Inputs & Attachments",
-    description: "Composed chat input with attachment menu, voice note recorder, emoji picker, and send action.",
+    description:
+      "Composed chat input with attachment menu, voice note recorder, emoji picker, and send action.",
     render: () => (
-      <div className="w-full max-w-2xl rounded-2xl border border-border/80 overflow-hidden shadow-sm">
+      <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-border/80 shadow-sm">
         <ChatInputBar />
       </div>
     ),
@@ -172,14 +182,19 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "voice-recorder",
     name: "Voice Recorder",
     category: "Inputs & Attachments",
-    description: "Active voice recording overlay with real-time audio waveform frequencies, timer, and playback controls.",
+    description:
+      "Active voice recording overlay with real-time audio waveform frequencies, timer, and playback controls.",
     render: () => (
       <div className="w-full max-w-xl">
         <VoiceRecorder
           isRecording={true}
           isPaused={false}
           recordingSeconds={24}
-          liveFrequencies={[20, 35, 60, 85, 45, 90, 75, 40, 65, 80, 95, 55, 30, 70, 85, 60, 40, 75, 90, 65, 35, 50, 80, 95, 70, 45, 60, 85, 40, 70, 90, 55, 35, 65, 80, 50]}
+          liveFrequencies={[
+            20, 35, 60, 85, 45, 90, 75, 40, 65, 80, 95, 55, 30, 70, 85, 60, 40,
+            75, 90, 65, 35, 50, 80, 95, 70, 45, 60, 85, 40, 70, 90, 55, 35, 65,
+            80, 50,
+          ]}
           onPause={() => {}}
           onResume={() => {}}
           onCancel={() => {}}
@@ -192,7 +207,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "attachment-menu",
     name: "Attachment Menu",
     category: "Inputs & Attachments",
-    description: "Plus button popover menu for photo, file, camera, contact, and poll attachments.",
+    description:
+      "Plus button popover menu for photo, file, camera, contact, and poll attachments.",
     render: () => {
       const [open, setOpen] = React.useState(true)
       return (
@@ -210,7 +226,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "emoji-picker",
     name: "Emoji Picker",
     category: "Inputs & Attachments",
-    description: "Emoji Mart popover picker with theme detection and cursor-accurate insertion.",
+    description:
+      "Emoji Mart popover picker with theme detection and cursor-accurate insertion.",
     render: () => {
       const [open, setOpen] = React.useState(true)
       return (
@@ -228,7 +245,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "message-reply-bar",
     name: "Reply Bar",
     category: "Inputs & Attachments",
-    description: "Quoted message preview bar shown above the text input when replying.",
+    description:
+      "Quoted message preview bar shown above the text input when replying.",
     render: () => (
       <div className="w-full max-w-lg">
         <MessageReplyBar
@@ -245,7 +263,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "pending-attachment-preview",
     name: "Attachment Preview",
     category: "Inputs & Attachments",
-    description: "Compact chip preview of media or document attachments pending send.",
+    description:
+      "Compact chip preview of media or document attachments pending send.",
     render: () => (
       <div className="flex flex-col gap-3">
         <PendingAttachmentPreview
@@ -259,7 +278,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
         <PendingAttachmentPreview
           attachment={{
             type: "photo",
-            thumbnailUrl: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&auto=format&fit=crop&q=80",
+            thumbnailUrl:
+              "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&auto=format&fit=crop&q=80",
             fileName: "Preview.jpg",
             fileSize: "1.2 MB",
           }}
@@ -272,11 +292,16 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "camera-modal",
     name: "Camera",
     category: "Inputs & Attachments",
-    description: "Live camera capture modal with real-time video stream and snapshot shutter.",
+    description:
+      "Live camera capture modal with real-time video stream and snapshot shutter.",
     render: () => (
       <ModalPreviewTrigger label="Open Camera Modal">
         {(open, setOpen) => (
-          <CameraModal open={open} onOpenChange={setOpen} onCapture={() => setOpen(false)} />
+          <CameraModal
+            open={open}
+            onOpenChange={setOpen}
+            onCapture={() => setOpen(false)}
+          />
         )}
       </ModalPreviewTrigger>
     ),
@@ -285,11 +310,16 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "create-poll-modal",
     name: "Create Poll",
     category: "Inputs & Attachments",
-    description: "Interactive dialog for composing multi-choice polls with multiple vote toggling.",
+    description:
+      "Interactive dialog for composing multi-choice polls with multiple vote toggling.",
     render: () => (
       <ModalPreviewTrigger label="Open Create Poll Modal">
         {(open, setOpen) => (
-          <CreatePollModal open={open} onOpenChange={setOpen} onCreatePoll={() => setOpen(false)} />
+          <CreatePollModal
+            open={open}
+            onOpenChange={setOpen}
+            onCreatePoll={() => setOpen(false)}
+          />
         )}
       </ModalPreviewTrigger>
     ),
@@ -298,7 +328,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "share-contact-modal",
     name: "Share Contact",
     category: "Inputs & Attachments",
-    description: "Modal dialog to select and share a contact profile card with direct search.",
+    description:
+      "Modal dialog to select and share a contact profile card with direct search.",
     render: () => (
       <ModalPreviewTrigger label="Open Share Contact Modal">
         {(open, setOpen) => (
@@ -321,7 +352,11 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
       const [open, setOpen] = React.useState(false)
       return (
         <div className="flex flex-col items-center gap-3">
-          <GifPicker open={open} onOpenChange={setOpen} onSelectGif={() => setOpen(false)}>
+          <GifPicker
+            open={open}
+            onOpenChange={setOpen}
+            onSelectGif={() => setOpen(false)}
+          >
             <Button type="button" onClick={() => setOpen(true)}>
               Open GIF Picker
             </Button>
@@ -336,14 +371,21 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "text-bubble",
     name: "Text Bubble",
     category: "Message Feed",
-    description: "Rich text message bubble supporting links, mentions, and search keyword highlighting.",
+    description:
+      "Rich text message bubble supporting links, mentions, and search keyword highlighting.",
     render: () => (
-      <div className="flex flex-col gap-3 w-full max-w-md">
-        <div className="rounded-2xl bg-chat-bubble-received text-chat-bubble-received-foreground border border-border/60 p-3 shadow-xs">
-          <TextBubble text="Heyy Kirtan! Free che thodi vaar? Check out https://github.com/kirtanpatel01/vaatui" isSentByMe={false} />
+      <div className="flex w-full max-w-md flex-col gap-3">
+        <div className="rounded-2xl border border-border/60 bg-chat-bubble-received p-3 text-chat-bubble-received-foreground shadow-xs">
+          <TextBubble
+            text="Heyy Kirtan! Free che thodi vaar? Check out https://github.com/kirtanpatel01/vaatui"
+            isSentByMe={false}
+          />
         </div>
-        <div className="rounded-2xl bg-chat-bubble-sent text-chat-bubble-sent-foreground border border-border/80 p-3 shadow-sm self-end">
-          <TextBubble text="Haa bol ne, su thayu? @Shreya Solanki" isSentByMe={true} />
+        <div className="self-end rounded-2xl border border-border/80 bg-chat-bubble-sent p-3 text-chat-bubble-sent-foreground shadow-sm">
+          <TextBubble
+            text="Haa bol ne, su thayu? @Shreya Solanki"
+            isSentByMe={true}
+          />
         </div>
       </div>
     ),
@@ -352,18 +394,25 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "voice-note-bubble",
     name: "Voice Note",
     category: "Message Feed",
-    description: "Audio voice note player with scrubbing waveform bars, duration ticker, and play/pause controls.",
+    description:
+      "Audio voice note player with scrubbing waveform bars, duration ticker, and play/pause controls.",
     render: () => (
-      <div className="flex flex-col gap-3 w-full max-w-sm">
+      <div className="flex w-full max-w-sm flex-col gap-3">
         <VoiceNoteBubble
           duration="0:42"
-          waveform={[25, 40, 75, 90, 60, 45, 80, 65, 40, 70, 95, 55, 35, 85, 40, 60, 75, 90, 50, 30]}
+          waveform={[
+            25, 40, 75, 90, 60, 45, 80, 65, 40, 70, 95, 55, 35, 85, 40, 60, 75,
+            90, 50, 30,
+          ]}
           isSentByMe={false}
           status="read"
         />
         <VoiceNoteBubble
           duration="1:15"
-          waveform={[30, 55, 80, 95, 70, 50, 85, 60, 45, 75, 90, 60, 40, 90, 50, 70, 85, 95, 60, 40]}
+          waveform={[
+            30, 55, 80, 95, 70, 50, 85, 60, 45, 75, 90, 60, 40, 90, 50, 70, 85,
+            95, 60, 40,
+          ]}
           isSentByMe={true}
           status="read"
         />
@@ -374,7 +423,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "photo-attachment-bubble",
     name: "Photo Bubble",
     category: "Message Feed",
-    description: "Photo and media bubble with thumbnail, image preview, timestamp overlay, and caption.",
+    description:
+      "Photo and media bubble with thumbnail, image preview, timestamp overlay, and caption.",
     render: () => (
       <div className="w-full max-w-xs">
         <PhotoAttachmentBubble
@@ -393,7 +443,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "file-attachment-bubble",
     name: "File Bubble",
     category: "Message Feed",
-    description: "Document and file attachment card with extension icon, file size, and download action.",
+    description:
+      "Document and file attachment card with extension icon, file size, and download action.",
     render: () => (
       <div className="w-full max-w-sm">
         <FileAttachmentBubble
@@ -408,7 +459,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "poll-bubble",
     name: "Poll Bubble",
     category: "Message Feed",
-    description: "Interactive poll bubble with voting, option percentages, and voter count indicators.",
+    description:
+      "Interactive poll bubble with voting, option percentages, and voter count indicators.",
     render: () => {
       const PollBubbleDemo = () => {
         const [options, setOptions] = React.useState([
@@ -456,14 +508,16 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "contact-bubble",
     name: "Contact Bubble",
     category: "Message Feed",
-    description: "VCard profile contact card with direct message shortcut button.",
+    description:
+      "VCard profile contact card with direct message shortcut button.",
     render: () => (
       <div className="w-full max-w-xs">
         <ContactBubble
           contact={{
             name: "Mohit Parmar",
             phone: "+91 98765 43210",
-            avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400&auto=format&fit=crop&q=80",
+            avatar:
+              "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400&auto=format&fit=crop&q=80",
           }}
           isSentByMe={false}
         />
@@ -474,14 +528,16 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "link-attachment-bubble",
     name: "Link Bubble",
     category: "Message Feed",
-    description: "Rich OpenGraph link card with image banner, domain badge, and preview text.",
+    description:
+      "Rich OpenGraph link card with image banner, domain badge, and preview text.",
     render: () => (
       <div className="w-full max-w-sm">
         <LinkAttachmentBubble
           link={{
             url: "https://react.dev/blog/2024/12/05/react-19",
             title: "React v19 – React Blog",
-            description: "Actions, useActionState, useOptimistic, and new Server Components features.",
+            description:
+              "Actions, useActionState, useOptimistic, and new Server Components features.",
             domain: "react.dev",
           }}
           isSentByMe={false}
@@ -493,7 +549,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "message-reactions",
     name: "Reactions",
     category: "Message Feed",
-    description: "Interactive emoji reaction badges with count and active user reaction highlight.",
+    description:
+      "Interactive emoji reaction badges with count and active user reaction highlight.",
     render: () => {
       const MessageReactionsDemo = () => {
         const [reactions, setReactions] = React.useState([
@@ -509,11 +566,15 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
                 return exists.count <= 1
                   ? prev.filter((r) => r.emoji !== emoji)
                   : prev.map((r) =>
-                      r.emoji === emoji ? { ...r, count: r.count - 1, hasReacted: false } : r
+                      r.emoji === emoji
+                        ? { ...r, count: r.count - 1, hasReacted: false }
+                        : r
                     )
               }
               return prev.map((r) =>
-                r.emoji === emoji ? { ...r, count: r.count + 1, hasReacted: true } : r
+                r.emoji === emoji
+                  ? { ...r, count: r.count + 1, hasReacted: true }
+                  : r
               )
             }
             return [...prev, { emoji, count: 1, hasReacted: true }]
@@ -524,7 +585,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
             <MessageReactions
               reactions={reactions}
               isSentByMe={false}
-              contact={MOCK_CONTACTS.find((c) => c.type === "group") ?? MOCK_CONTACTS[1]}
+              contact={
+                MOCK_CONTACTS.find((c) => c.type === "group") ??
+                MOCK_CONTACTS[1]
+              }
               className="static"
               onReactionClick={toggle}
             />
@@ -538,9 +602,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "message-reply-preview",
     name: "Reply Preview",
     category: "Message Feed",
-    description: "Quoted parent message chip embedded inside a reply message bubble.",
+    description:
+      "Quoted parent message chip embedded inside a reply message bubble.",
     render: () => (
-      <div className="w-full max-w-xs rounded-xl bg-muted/70 p-2 border border-border/50">
+      <div className="w-full max-w-xs rounded-xl border border-border/50 bg-muted/70 p-2">
         <MessageReplyPreview
           replyTo={{
             id: "msg_1",
@@ -556,9 +621,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "delivery-status-icon",
     name: "Delivery Status",
     category: "Message Feed",
-    description: "Visual message status indicator: sending (clock), sent, delivered, read (blue ticks), failed.",
+    description:
+      "Visual message status indicator: sending (clock), sent, delivered, read (blue ticks), failed.",
     render: () => (
-      <div className="flex items-center gap-6 p-4 rounded-xl border border-border/60 bg-muted/30">
+      <div className="flex items-center gap-6 rounded-xl border border-border/60 bg-muted/30 p-4">
         <div className="flex flex-col items-center gap-1.5 text-xs text-muted-foreground">
           <DeliveryStatusIcon status="sending" />
           <span>Sending</span>
@@ -573,7 +639,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
         </div>
         <div className="flex flex-col items-center gap-1.5 text-xs text-muted-foreground">
           <DeliveryStatusIcon status="read" />
-          <span className="text-read font-medium">Read</span>
+          <span className="font-medium text-read">Read</span>
         </div>
         <div className="flex flex-col items-center gap-1.5 text-xs text-muted-foreground">
           <DeliveryStatusIcon status="failed" />
@@ -599,9 +665,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "chat-avatar",
     name: "Avatar",
     category: "Sidebar & Navigation",
-    description: "Universal avatar with size variants, online status dot, and fallback badges.",
+    description:
+      "Universal avatar with size variants, online status dot, and fallback badges.",
     render: () => (
-      <div className="flex items-center gap-5 p-4 rounded-xl border border-border/60 bg-muted/20">
+      <div className="flex items-center gap-5 rounded-xl border border-border/60 bg-muted/20 p-4">
         <div className="flex flex-col items-center gap-1 text-xs">
           <ChatAvatar name="Mohit Parmar" size="xs" />
           <span>xs</span>
@@ -629,19 +696,26 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "typing-indicator",
     name: "Typing Indicator",
     category: "Sidebar & Navigation",
-    description: "Animated 3-dot typing wave or text indicator for chat feeds and sidebar rows.",
+    description:
+      "Animated 3-dot typing wave or text indicator for chat feeds and sidebar rows.",
     render: () => (
-      <div className="flex flex-col gap-4 p-5 rounded-xl border border-border/60 bg-muted/20">
+      <div className="flex flex-col gap-4 rounded-xl border border-border/60 bg-muted/20 p-5">
         <div className="flex items-center gap-3">
-          <span className="text-xs text-muted-foreground min-w-[60px]">Dots:</span>
+          <span className="min-w-[60px] text-xs text-muted-foreground">
+            Dots:
+          </span>
           <TypingIndicator variant="dots" />
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-muted-foreground min-w-[60px]">Text:</span>
+          <span className="min-w-[60px] text-xs text-muted-foreground">
+            Text:
+          </span>
           <TypingIndicator variant="text" />
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-muted-foreground min-w-[60px]">Full:</span>
+          <span className="min-w-[60px] text-xs text-muted-foreground">
+            Full:
+          </span>
           <TypingIndicator variant="full" />
         </div>
       </div>
@@ -651,9 +725,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "sidebar-main-item",
     name: "Chat Item",
     category: "Sidebar & Navigation",
-    description: "Conversation row with avatar, last message preview, unread count badge, and context menu.",
+    description:
+      "Conversation row with avatar, last message preview, unread count badge, and context menu.",
     render: () => (
-      <div className="flex flex-col gap-2 w-full max-w-sm p-2 rounded-xl border border-border/60 bg-background">
+      <div className="flex w-full max-w-sm flex-col gap-2 rounded-xl border border-border/60 bg-background p-2">
         <SidebarMainItem contact={MOCK_CONTACTS[0]} />
         <SidebarMainItem contact={MOCK_CONTACTS[1]} isActive />
         <SidebarMainItem contact={MOCK_CONTACTS[3]} />
@@ -664,11 +739,12 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "sidebar-header",
     name: "Sidebar Header",
     category: "Sidebar & Navigation",
-    description: "Top sidebar header with search input, compose new chat button, and filter tabs.",
+    description:
+      "Top sidebar header with search input, compose new chat button, and filter tabs.",
     render: () => {
       const [activeTab, setActiveTab] = React.useState("all")
       return (
-        <div className="w-full max-w-sm rounded-xl border border-border/60 bg-background overflow-hidden">
+        <div className="w-full max-w-sm overflow-hidden rounded-xl border border-border/60 bg-background">
           <SidebarHeader
             tabs={DEFAULT_FILTER_TABS}
             activeTab={activeTab}
@@ -683,11 +759,12 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "filter-tabs",
     name: "Filter Tabs",
     category: "Sidebar & Navigation",
-    description: "Horizontal scrollable filter tabs (All, Unread, Favorites, Groups) with add tab button.",
+    description:
+      "Horizontal scrollable filter tabs (All, Unread, Favorites, Groups) with add tab button.",
     render: () => {
       const [activeTab, setActiveTab] = React.useState("all")
       return (
-        <div className="w-full max-w-sm p-3 rounded-xl border border-border/60 bg-background">
+        <div className="w-full max-w-sm rounded-xl border border-border/60 bg-background p-3">
           <FilterTabs
             tabs={DEFAULT_FILTER_TABS}
             activeTab={activeTab}
@@ -702,7 +779,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "sidebar-search",
     name: "Sidebar Search",
     category: "Sidebar & Navigation",
-    description: "Search bar with focus keyboard shortcut pill (`/`) and instant filter callback.",
+    description:
+      "Search bar with focus keyboard shortcut pill (`/`) and instant filter callback.",
     render: () => (
       <div className="w-full max-w-xs">
         <SidebarSearch value="" onChange={() => {}} />
@@ -713,9 +791,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "sidebar-footer",
     name: "Sidebar Footer",
     category: "Sidebar & Navigation",
-    description: "Bottom profile card with user avatar, status pill, and settings gear launcher.",
+    description:
+      "Bottom profile card with user avatar, status pill, and settings gear launcher.",
     render: () => (
-      <div className="w-full max-w-xs rounded-xl border border-border/60 overflow-hidden">
+      <div className="w-full max-w-xs overflow-hidden rounded-xl border border-border/60">
         <SidebarFooter onOpenSettings={() => {}} />
       </div>
     ),
@@ -724,11 +803,14 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "user-settings-sheet",
     name: "User Settings",
     category: "Sidebar & Navigation",
-    description: "Comprehensive settings sheet covering Profile, Appearance (Dark/Light mode), and Privacy.",
+    description:
+      "Comprehensive settings sheet covering Profile, Appearance (Dark/Light mode), and Privacy.",
     render: () => (
-      <div className="relative w-full max-w-[420px] h-[580px] rounded-xl border border-border/60 overflow-hidden bg-background flex items-center justify-center">
+      <div className="relative flex h-[580px] w-full max-w-[420px] items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-background">
         <ModalPreviewTrigger label="Open User Settings Sheet">
-          {(open, setOpen) => <UserSettingsSheet open={open} onOpenChange={setOpen} />}
+          {(open, setOpen) => (
+            <UserSettingsSheet open={open} onOpenChange={setOpen} />
+          )}
         </ModalPreviewTrigger>
       </div>
     ),
@@ -737,9 +819,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "archived-chats-sheet",
     name: "Archived Chats",
     category: "Sidebar & Navigation",
-    description: "Slide-out sheet listing archived conversations with quick restore and delete actions.",
+    description:
+      "Slide-out sheet listing archived conversations with quick restore and delete actions.",
     render: () => (
-      <div className="relative w-full max-w-[420px] h-[580px] rounded-xl border border-border/60 overflow-hidden bg-background flex items-center justify-center">
+      <div className="relative flex h-[580px] w-full max-w-[420px] items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-background">
         <ModalPreviewTrigger label="Open Archived Chats Sheet">
           {(open, setOpen) => (
             <ArchivedChatsSheet
@@ -758,9 +841,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "chat-header",
     name: "Chat Header",
     category: "Header & Details",
-    description: "Active conversation top bar with participant avatar, online status, search bar, and options menu.",
+    description:
+      "Active conversation top bar with participant avatar, online status, search bar, and options menu.",
     render: () => (
-      <div className="w-full max-w-2xl rounded-xl border border-border/60 overflow-hidden shadow-xs">
+      <div className="w-full max-w-2xl overflow-hidden rounded-xl border border-border/60 shadow-xs">
         <ChatHeader contact={mockContact} messages={mockMessages} />
       </div>
     ),
@@ -769,7 +853,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "chat-header-search",
     name: "Header Search",
     category: "Header & Details",
-    description: "Animated expanding search bar with match counter (`x/y`) and previous/next navigation.",
+    description:
+      "Animated expanding search bar with match counter (`x/y`) and previous/next navigation.",
     render: () => {
       const ChatHeaderSearchDemo = () => {
         const [isOpen, setIsOpen] = React.useState(true)
@@ -784,16 +869,21 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
             .filter((m) => m.text?.toLowerCase().includes(q))
             .map((m) => m.id)
         }, [query, messages])
-        const safeIndex = matchingIds.length > 0 ? matchIndex % matchingIds.length : 0
+        const safeIndex =
+          matchingIds.length > 0 ? matchIndex % matchingIds.length : 0
 
         return (
-          <div className="flex flex-col w-full max-w-2xl h-[480px] rounded-xl border border-border/60 bg-background overflow-hidden">
-            <div className="flex items-center justify-between gap-3 border-b border-border/40 px-4 py-2.5 shrink-0">
-              <div className="flex items-center gap-3 min-w-0">
+          <div className="flex h-[480px] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-border/60 bg-background">
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/40 px-4 py-2.5">
+              <div className="flex min-w-0 items-center gap-3">
                 <ChatAvatar contact={contact} size="sm" />
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold leading-tight truncate">{contact.name}</p>
-                  <p className="text-xs text-muted-foreground truncate">Last seen recently</p>
+                  <p className="truncate text-sm leading-tight font-semibold">
+                    {contact.name}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    Last seen recently
+                  </p>
                 </div>
               </div>
               <ChatHeaderSearch
@@ -836,7 +926,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "chat-header-options-menu",
     name: "Header Menu",
     category: "Header & Details",
-    description: "Dropdown menu for muting notifications, viewing starred/pinned messages, exporting, clearing, or blocking.",
+    description:
+      "Dropdown menu for muting notifications, viewing starred/pinned messages, exporting, clearing, or blocking.",
     render: () => (
       <div className="flex items-center justify-center p-4">
         <ChatHeaderOptionsMenu
@@ -859,7 +950,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "pinned-message-bar",
     name: "Pinned Bar",
     category: "Header & Details",
-    description: "Header notification strip for pinned messages with jump-to-message navigation.",
+    description:
+      "Header notification strip for pinned messages with jump-to-message navigation.",
     render: () => (
       <div className="w-full max-w-xl">
         <PinnedMessageBar
@@ -886,7 +978,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "forward-message-dialog",
     name: "Forward Dialog",
     category: "Header & Details",
-    description: "Multi-select modal dialog to forward messages to multiple direct or group chats.",
+    description:
+      "Multi-select modal dialog to forward messages to multiple direct or group chats.",
     render: () => (
       <ModalPreviewTrigger label="Open Forward Dialog">
         {(open, setOpen) => (
@@ -904,7 +997,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "saved-messages-sheet",
     name: "Saved Messages",
     category: "Header & Details",
-    description: "Slide-out browser for all starred and pinned messages with bulk unpin and delete.",
+    description:
+      "Slide-out browser for all starred and pinned messages with bulk unpin and delete.",
     render: () => (
       <ModalPreviewTrigger label="Open Starred / Pinned Sheet">
         {(open, setOpen) => (
@@ -922,9 +1016,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "details-hero",
     name: "Details Hero",
     category: "Header & Details",
-    description: "Prominent contact profile hero banner with avatar, status text, and quick call/mute actions.",
+    description:
+      "Prominent contact profile hero banner with avatar, status text, and quick call/mute actions.",
     render: () => (
-      <div className="w-full max-w-xs rounded-xl border border-border/60 overflow-hidden shadow-xs">
+      <div className="w-full max-w-xs overflow-hidden rounded-xl border border-border/60 shadow-xs">
         <DetailsHero
           contact={mockContact}
           isMuted={false}
@@ -937,9 +1032,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "contact-info-card",
     name: "Contact Info",
     category: "Header & Details",
-    description: "Direct contact info card with mutual groups, block button, and clear chat actions.",
+    description:
+      "Direct contact info card with mutual groups, block button, and clear chat actions.",
     render: () => (
-      <div className="w-full max-w-xs rounded-xl border border-border/60 overflow-hidden shadow-xs">
+      <div className="w-full max-w-xs overflow-hidden rounded-xl border border-border/60 shadow-xs">
         <ContactInfoCard
           contact={mockContact}
           mutualGroups={[MOCK_CONTACTS[3], MOCK_CONTACTS[4]]}
@@ -954,13 +1050,11 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "group-info-card",
     name: "Group Info",
     category: "Header & Details",
-    description: "Group profile card showing members list, admin badges, and online indicators.",
+    description:
+      "Group profile card showing members list, admin badges, and online indicators.",
     render: () => (
-      <div className="w-full max-w-xs rounded-xl border border-border/60 overflow-hidden shadow-xs">
-        <GroupInfoCard
-          contact={MOCK_CONTACTS[3]}
-          contacts={MOCK_CONTACTS}
-        />
+      <div className="w-full max-w-xs overflow-hidden rounded-xl border border-border/60 shadow-xs">
+        <GroupInfoCard contact={MOCK_CONTACTS[3]} contacts={MOCK_CONTACTS} />
       </div>
     ),
   },
@@ -968,9 +1062,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "announcement-info-card",
     name: "Announcement Info",
     category: "Header & Details",
-    description: "Broadcast channel card with subscriber count, channel description, and mute toggle.",
+    description:
+      "Broadcast channel card with subscriber count, channel description, and mute toggle.",
     render: () => (
-      <div className="w-full max-w-xs rounded-xl border border-border/60 overflow-hidden shadow-xs">
+      <div className="w-full max-w-xs overflow-hidden rounded-xl border border-border/60 shadow-xs">
         <AnnouncementInfoCard contact={MOCK_CONTACTS[6]} />
       </div>
     ),
@@ -979,12 +1074,17 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "details-tabs",
     name: "Media Tabs",
     category: "Header & Details",
-    description: "Categorized media browser tabs grouping Photos, Documents, and Extracted Links.",
+    description:
+      "Categorized media browser tabs grouping Photos, Documents, and Extracted Links.",
     render: () => (
-      <div className="w-[360px] h-[480px] rounded-xl border border-border/60 overflow-hidden shadow-xs">
+      <div className="h-[480px] w-[360px] overflow-hidden rounded-xl border border-border/60 shadow-xs">
         <DetailsTabs
-          mediaMessages={mockMessages.filter((m) => m.attachment?.type === "photo")}
-          fileMessages={mockMessages.filter((m) => m.attachment?.type === "file")}
+          mediaMessages={mockMessages.filter(
+            (m) => m.attachment?.type === "photo"
+          )}
+          fileMessages={mockMessages.filter(
+            (m) => m.attachment?.type === "file"
+          )}
           links={[]}
           onSelectMedia={() => {}}
         />
@@ -995,13 +1095,21 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "media-lightbox-modal",
     name: "Media Lightbox",
     category: "Header & Details",
-    description: "Full-screen media lightbox modal with zoom, rotation, forwarding, and download tools.",
+    description:
+      "Full-screen media lightbox modal with zoom, rotation, forwarding, and download tools.",
     render: () => (
       <ModalPreviewTrigger label="Open Media Lightbox">
         {(open, setOpen) => (
           <MediaLightboxModal
-            media={open ? mockMessages.find((m) => m.attachment?.type === "photo") ?? null : null}
-            allMedia={mockMessages.filter((m) => m.attachment?.type === "photo")}
+            media={
+              open
+                ? (mockMessages.find((m) => m.attachment?.type === "photo") ??
+                  null)
+                : null
+            }
+            allMedia={mockMessages.filter(
+              (m) => m.attachment?.type === "photo"
+            )}
             onClose={() => setOpen(false)}
           />
         )}
@@ -1012,21 +1120,24 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "quick-compose",
     name: "Quick Compose",
     category: "Sidebar & Navigation",
-    description: "Circular plus icon button that opens a contact search and new chat dialog.",
+    description:
+      "Circular plus icon button that opens a contact search and new chat dialog.",
     render: () => <QuickCompose />,
   },
   {
     id: "scroll-to-bottom",
     name: "Scroll Bottom",
     category: "Message Feed",
-    description: "Floating button to jump back to the latest message with an optional unread count badge.",
+    description:
+      "Floating button to jump back to the latest message with an optional unread count badge.",
     render: () => <ScrollToBottomButton visible={true} unreadCount={3} />,
   },
   {
     id: "unread-divider",
     name: "Unread Divider",
     category: "Message Feed",
-    description: "Horizontal divider marking where unread messages begin in a conversation.",
+    description:
+      "Horizontal divider marking where unread messages begin in a conversation.",
     render: () => (
       <div className="w-full max-w-md">
         <UnreadDivider count={4} />
@@ -1037,9 +1148,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "dropzone-overlay",
     name: "Dropzone Overlay",
     category: "Inputs & Attachments",
-    description: "Drag-and-drop overlay shown over the chat panel when dragging files to send.",
+    description:
+      "Drag-and-drop overlay shown over the chat panel when dragging files to send.",
     render: () => (
-      <div className="relative w-full max-w-md h-64 rounded-xl border border-border/60 overflow-hidden bg-background">
+      <div className="relative h-64 w-full max-w-md overflow-hidden rounded-xl border border-border/60 bg-background">
         <DropzoneOverlay visible={true} />
       </div>
     ),
@@ -1048,7 +1160,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "call-modal",
     name: "Call Modal",
     category: "Header & Details",
-    description: "Voice and video call dialog with mute, camera, speaker, and end-call controls.",
+    description:
+      "Voice and video call dialog with mute, camera, speaker, and end-call controls.",
     render: () => (
       <ModalPreviewTrigger label="Open Call Modal">
         {(open, setOpen) => (
@@ -1068,7 +1181,7 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     category: "Header & Details",
     description: "Top header bar for the chat details panel with close action.",
     render: () => (
-      <div className="w-full max-w-sm rounded-xl border border-border/60 bg-background overflow-hidden">
+      <div className="w-full max-w-sm overflow-hidden rounded-xl border border-border/60 bg-background">
         <DetailsHeader contact={MOCK_CONTACTS[0]} onClose={() => {}} />
       </div>
     ),
@@ -1081,7 +1194,9 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     render: () => (
       <div className="w-full max-w-sm">
         <MediaPreviewCard
-          mediaMessages={mockMessages.filter((m) => m.attachment?.type === "photo")}
+          mediaMessages={mockMessages.filter(
+            (m) => m.attachment?.type === "photo"
+          )}
           onOpenAll={() => {}}
           onSelectMedia={() => {}}
         />
@@ -1092,11 +1207,14 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "media-tab-content",
     name: "Media Grid",
     category: "Header & Details",
-    description: "Grid of shared photos and videos inside the details media tab.",
+    description:
+      "Grid of shared photos and videos inside the details media tab.",
     render: () => (
-      <div className="w-full max-w-sm h-72 rounded-xl border border-border/60 bg-background overflow-y-auto p-3">
+      <div className="h-72 w-full max-w-sm overflow-y-auto rounded-xl border border-border/60 bg-background p-3">
         <MediaTabContent
-          mediaMessages={mockMessages.filter((m) => m.attachment?.type === "photo")}
+          mediaMessages={mockMessages.filter(
+            (m) => m.attachment?.type === "photo"
+          )}
           onSelectMedia={() => {}}
         />
       </div>
@@ -1106,11 +1224,14 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "files-tab-content",
     name: "Files List",
     category: "Header & Details",
-    description: "List of shared documents and files inside the details files tab.",
+    description:
+      "List of shared documents and files inside the details files tab.",
     render: () => (
-      <div className="w-full max-w-sm h-72 rounded-xl border border-border/60 bg-background overflow-y-auto p-3">
+      <div className="h-72 w-full max-w-sm overflow-y-auto rounded-xl border border-border/60 bg-background p-3">
         <FilesTabContent
-          fileMessages={mockMessages.filter((m) => m.attachment?.type === "file")}
+          fileMessages={mockMessages.filter(
+            (m) => m.attachment?.type === "file"
+          )}
         />
       </div>
     ),
@@ -1119,9 +1240,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "links-tab-content",
     name: "Links List",
     category: "Header & Details",
-    description: "List of shared URLs and link previews inside the details links tab.",
+    description:
+      "List of shared URLs and link previews inside the details links tab.",
     render: () => (
-      <div className="w-full max-w-sm h-72 rounded-xl border border-border/60 bg-background overflow-y-auto p-3">
+      <div className="h-72 w-full max-w-sm overflow-y-auto rounded-xl border border-border/60 bg-background p-3">
         <LinksTabContent
           links={[
             {
@@ -1141,9 +1263,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "mention-autocomplete",
     name: "Mention Menu",
     category: "Inputs & Attachments",
-    description: "Floating autocomplete menu for mentioning group members or @all.",
+    description:
+      "Floating autocomplete menu for mentioning group members or @all.",
     render: () => (
-      <div className="relative w-full max-w-sm h-64 flex items-end justify-center">
+      <div className="relative flex h-64 w-full max-w-sm items-end justify-center">
         <MentionAutocomplete
           open={true}
           members={MOCK_CONTACTS[3].members ?? []}
@@ -1157,7 +1280,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "message-actions-popover",
     name: "Message Actions",
     category: "Message Feed",
-    description: "Quick reaction and action popover (reply, copy, forward, star, pin, delete).",
+    description:
+      "Quick reaction and action popover (reply, copy, forward, star, pin, delete).",
     render: () => (
       <div className="flex items-center justify-center p-4">
         <MessageActionsPopover
@@ -1179,10 +1303,13 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "sidebar-item-context-menu",
     name: "Chat Context Menu",
     category: "Sidebar & Navigation",
-    description: "Context menu for pinning, muting, marking unread, archiving, or deleting a chat.",
+    description:
+      "Context menu for pinning, muting, marking unread, archiving, or deleting a chat.",
     render: () => (
       <Popover defaultOpen>
-        <PopoverTrigger render={<Button variant="secondary">Open Chat Menu</Button>} />
+        <PopoverTrigger
+          render={<Button variant="secondary">Open Chat Menu</Button>}
+        />
         <SidebarItemContextMenu
           contact={MOCK_CONTACTS[0]}
           onTogglePin={() => {}}
@@ -1198,9 +1325,10 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "create-tab-sheet",
     name: "Create Tab",
     category: "Sidebar & Navigation",
-    description: "Slide-out sheet to create custom filter tabs with selected conversations.",
+    description:
+      "Slide-out sheet to create custom filter tabs with selected conversations.",
     render: () => (
-      <div className="relative w-full max-w-[420px] h-[580px] rounded-xl border border-border/60 overflow-hidden bg-background flex items-center justify-center">
+      <div className="relative flex h-[580px] w-full max-w-[420px] items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-background">
         <ModalPreviewTrigger label="Open Create Tab">
           {(open, setOpen) => (
             <CreateTabSheet
@@ -1218,7 +1346,8 @@ export const COMPONENTS_CATALOG: ComponentEntry[] = [
     id: "profile-settings-view",
     name: "Profile Settings",
     category: "Sidebar & Navigation",
-    description: "Profile editor view for name, username, about bio, and avatar.",
+    description:
+      "Profile editor view for name, username, about bio, and avatar.",
     render: () => (
       <div className="w-full max-w-sm rounded-xl border border-border/60 bg-background p-4">
         <ProfileSettingsView onBack={() => {}} />

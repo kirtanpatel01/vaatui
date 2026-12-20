@@ -42,7 +42,7 @@ export function CallModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-sm text-center">
+      <DialogContent className="text-center sm:max-w-sm">
         <DialogHeader>
           <DialogTitle className="text-center">
             {mode === "video" ? "Video Call" : "Voice Call"}
@@ -55,7 +55,7 @@ export function CallModal({
             <p className="text-base font-semibold text-foreground">
               {contact?.name ?? "Contact"}
             </p>
-            <p className="text-sm text-muted-foreground mt-0.5">Calling...</p>
+            <p className="mt-0.5 text-sm text-muted-foreground">Calling...</p>
           </div>
         </div>
 
@@ -64,11 +64,15 @@ export function CallModal({
             type="button"
             variant={muted ? "default" : "secondary"}
             size="icon"
-            className="rounded-full size-11"
+            className="size-11 rounded-full"
             onClick={() => setMuted((m) => !m)}
             aria-label={muted ? "Unmute" : "Mute"}
           >
-            {muted ? <IconMicrophoneOff className="size-5" /> : <IconMicrophone className="size-5" />}
+            {muted ? (
+              <IconMicrophoneOff className="size-5" />
+            ) : (
+              <IconMicrophone className="size-5" />
+            )}
           </Button>
 
           {mode === "video" && (
@@ -76,11 +80,15 @@ export function CallModal({
               type="button"
               variant={videoOff ? "default" : "secondary"}
               size="icon"
-              className="rounded-full size-11"
+              className="size-11 rounded-full"
               onClick={() => setVideoOff((v) => !v)}
               aria-label={videoOff ? "Turn camera on" : "Turn camera off"}
             >
-              {videoOff ? <IconVideoOff className="size-5" /> : <IconVideo className="size-5" />}
+              {videoOff ? (
+                <IconVideoOff className="size-5" />
+              ) : (
+                <IconVideo className="size-5" />
+              )}
             </Button>
           )}
 
@@ -88,7 +96,7 @@ export function CallModal({
             type="button"
             variant="secondary"
             size="icon"
-            className="rounded-full size-11"
+            className="size-11 rounded-full"
             aria-label="Speaker"
           >
             <IconVolume className="size-5" />
@@ -98,7 +106,7 @@ export function CallModal({
             type="button"
             variant="destructive"
             size="icon"
-            className="rounded-full size-11"
+            className="size-11 rounded-full"
             onClick={() => onOpenChange(false)}
             aria-label="End call"
           >

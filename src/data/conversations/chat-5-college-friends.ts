@@ -55,7 +55,10 @@ export const chat5Messages: ChatMessage[] = [
     timestamp: "8:00 pm",
     date: "2 Nov 2026",
     isSentByMe: false,
-    reactions: [{ emoji: "🏖️", count: 3 }, { emoji: "🏰", count: 2 }],
+    reactions: [
+      { emoji: "🏖️", count: 3 },
+      { emoji: "🏰", count: 2 },
+    ],
   },
   {
     id: "cf_2",
@@ -186,9 +189,11 @@ export const chat5Messages: ChatMessage[] = [
       link: {
         url: "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",
         title: "Road Trip Acoustic & Hits - Spotify Playlist",
-        description: "Best road trip songs, indie anthems, and chill acoustics for long weekend drives.",
+        description:
+          "Best road trip songs, indie anthems, and chill acoustics for long weekend drives.",
         domain: "open.spotify.com",
-        image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&auto=format&fit=crop&q=80",
+        image:
+          "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&auto=format&fit=crop&q=80",
       },
     },
   },
@@ -203,7 +208,8 @@ export const chat5Messages: ChatMessage[] = [
     isSentByMe: false,
     attachment: {
       type: "photo",
-      thumbnailUrl: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&auto=format&fit=crop&q=80",
+      thumbnailUrl:
+        "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&auto=format&fit=crop&q=80",
       fileName: "udaipur_resort_villa.jpg",
       fileSize: "3.1 MB",
     },

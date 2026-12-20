@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "contact-bubble",
+  "title": "Contact Bubble",
+  "description": "VCard profile contact card with direct message shortcut button.",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/message-feed/contact-bubble.tsx",
+      "content": "import { type SharedContactData } from \"@/data/mock-messages\"\nimport { IconMessage, IconPhone } from \"@tabler/icons-react\"\nimport { Button } from \"@/components/ui/button\"\n\nexport interface ContactBubbleProps {\n  contact: SharedContactData\n  isSentByMe?: boolean\n  onMessageClick?: () => void\n}\n\nexport function ContactBubble({ contact, onMessageClick }: ContactBubbleProps) {\n  return (\n    <div className=\"flex flex-col gap-2.5 min-w-[220px] max-w-[280px]\">\n      <div className=\"flex items-center gap-3\">\n        <div className=\"flex size-11 shrink-0 items-center justify-center rounded-full bg-muted font-bold text-sm text-foreground ring-1 ring-border\">\n          {contact.avatar ? (\n            <img src={contact.avatar} alt={contact.name} className=\"size-full rounded-full object-cover\" />\n          ) : (\n            <span>{contact.name[0]}</span>\n          )}\n        </div>\n\n        <div className=\"min-w-0 flex-1\">\n          <h4 className=\"text-sm font-semibold text-foreground truncate leading-tight\">\n            {contact.name}\n          </h4>\n          <p className=\"text-xs text-muted-foreground truncate mt-0.5\">\n            {contact.phone || \"+91 98250 11223\"}\n          </p>\n        </div>\n      </div>\n\n      <div className=\"grid grid-cols-2 gap-1.5 pt-2 border-t border-border/40\">\n        <Button\n          variant=\"outline\"\n          size=\"sm\"\n          onClick={onMessageClick}\n          className=\"h-7 text-xs gap-1 cursor-pointer\"\n        >\n          <IconMessage className=\"size-3.5\" />\n          <span>Message</span>\n        </Button>\n        <Button\n          variant=\"secondary\"\n          size=\"sm\"\n          className=\"h-7 text-xs gap-1 cursor-pointer\"\n        >\n          <IconPhone className=\"size-3.5\" />\n          <span>Call</span>\n        </Button>\n      </div>\n    </div>\n  )\n}\n\nexport default ContactBubble\n\n",
+      "type": "registry:component",
+      "target": "components/chat/main/message-feed/contact-bubble.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

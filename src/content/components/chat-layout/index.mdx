@@ -1,0 +1,60 @@
+---
+title: "Chat Layout"
+description: "Full responsive 3-panel chat application layout with resizable sidebar, main feed, and details drawer."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/chat-layout.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Chat Layout"
+  registryName="chat-layout"
+  targetPath="components/chat/chat-layout.tsx"
+  sourceCode={sourceCode}
+  dependencies={["motion","cn"]}
+  includeCnHelper={true}
+  docPath="/components/chat-layout.md"
+/>
+
+## Usage
+
+Import and render `ChatLayout` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### ChatLayout
+
+<PropsTable
+  items={[
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  }
+]}
+/>

@@ -8,10 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import {
-  CreateTabButton,
-  CreateTabDropdownItem,
-} from "./create-tab-sheet"
+import { CreateTabButton, CreateTabDropdownItem } from "./create-tab-sheet"
 import { motion, AnimatePresence } from "motion/react"
 import { cn } from "cn"
 
@@ -44,7 +41,8 @@ function FilterTabs({
   onAddTab,
   ...props
 }: FilterTabsProps) {
-  const [internalActiveTab, setInternalActiveTab] = React.useState(defaultActiveTab)
+  const [internalActiveTab, setInternalActiveTab] =
+    React.useState(defaultActiveTab)
   const activeTab = controlledActiveTab ?? internalActiveTab
 
   const handleSelectTab = (tabId: string) => {
@@ -83,12 +81,20 @@ function FilterTabs({
         const tabWidth = el?.offsetWidth ?? 70
 
         if (i === tabs.length - 1) {
-          if (accumulatedWidth + tabWidth + gap + actionWidth <= containerWidth) {
+          if (
+            accumulatedWidth + tabWidth + gap + actionWidth <=
+            containerWidth
+          ) {
             fittingCount = tabs.length
           }
         } else {
           if (
-            accumulatedWidth + tabWidth + gap + dropdownWidth + gap + actionWidth <=
+            accumulatedWidth +
+              tabWidth +
+              gap +
+              dropdownWidth +
+              gap +
+              actionWidth <=
             containerWidth
           ) {
             fittingCount = i + 1
@@ -121,7 +127,8 @@ function FilterTabs({
   const naturallyOverflowTabs = tabs.slice(isReady ? visibleCount : 1)
 
   // Is the currently active tab one that was chosen from the overflow dropdown?
-  const isSelectedFromDropdown = isReady && naturallyOverflowTabs.some((t) => t.id === activeTab)
+  const isSelectedFromDropdown =
+    isReady && naturallyOverflowTabs.some((t) => t.id === activeTab)
 
   const allTab = tabs.find((t) => t.id === "all") ?? { id: "all", label: "All" }
   const currentActiveTabItem = tabs.find((t) => t.id === activeTab)
@@ -130,9 +137,10 @@ function FilterTabs({
   // ONLY show: [All, activeTab, three-dots trigger]
   // ALL remaining tabs + add button move into the dropdown!
   // Otherwise, show as many tabs as fit naturally (or just [All] before measurement).
-  const visibleButtons = isSelectedFromDropdown && currentActiveTabItem
-    ? [allTab, currentActiveTabItem]
-    : naturallyVisibleTabs
+  const visibleButtons =
+    isSelectedFromDropdown && currentActiveTabItem
+      ? [allTab, currentActiveTabItem]
+      : naturallyVisibleTabs
 
   const dropdownTabs = isSelectedFromDropdown
     ? tabs.filter((t) => t.id !== "all" && t.id !== activeTab)
@@ -146,7 +154,7 @@ function FilterTabs({
       {/* Hidden container to measure real DOM widths of all dynamic tab buttons */}
       <div
         aria-hidden="true"
-        className="pointer-events-none invisible fixed -left-[9999px] top-0 flex items-center gap-1.5"
+        className="pointer-events-none invisible fixed top-0 -left-[9999px] flex items-center gap-1.5"
       >
         {tabs.map((tab) => (
           <Button
@@ -165,7 +173,10 @@ function FilterTabs({
       {/* Visible Tabs list with layout animation */}
       <div
         ref={containerRef}
-        className={cn("flex min-w-0 items-center gap-1.5 overflow-hidden", className)}
+        className={cn(
+          "flex min-w-0 items-center gap-1.5 overflow-hidden",
+          className
+        )}
         {...props}
       >
         <AnimatePresence initial={false} mode="popLayout">
@@ -203,9 +214,9 @@ function FilterTabs({
                   type="button"
                   onClick={() => handleSelectTab(tab.id)}
                   className={cn(
-                    "relative z-10 inline-flex h-9 items-center justify-center rounded-4xl px-3 text-sm font-medium transition-all duration-100 active:scale-[0.97] select-none",
+                    "relative z-10 inline-flex h-9 items-center justify-center rounded-4xl px-3 text-sm font-medium transition-all duration-100 select-none active:scale-[0.97]",
                     isActive
-                      ? "text-primary-foreground font-semibold"
+                      ? "font-semibold text-primary-foreground"
                       : "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]"
                   )}
                 >
@@ -270,10 +281,7 @@ function FilterTabs({
               transition={{ type: "spring", stiffness: 420, damping: 30 }}
               className="shrink-0"
             >
-              <CreateTabButton
-                ref={actionButtonRef}
-                onClick={onAddTab}
-              />
+              <CreateTabButton ref={actionButtonRef} onClick={onAddTab} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -319,9 +327,9 @@ export function FilterTab({ tab, isActive, onSelect }: FilterTabProps) {
         type="button"
         onClick={() => onSelect(tab.id)}
         className={cn(
-          "relative z-10 inline-flex h-9 items-center justify-center rounded-4xl px-3 text-sm font-medium transition-all duration-100 active:scale-[0.97] select-none",
+          "relative z-10 inline-flex h-9 items-center justify-center rounded-4xl px-3 text-sm font-medium transition-all duration-100 select-none active:scale-[0.97]",
           isActive
-            ? "text-primary-foreground font-semibold"
+            ? "font-semibold text-primary-foreground"
             : "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]"
         )}
       >

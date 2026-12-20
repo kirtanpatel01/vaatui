@@ -1,0 +1,60 @@
+---
+title: "Archived Chats"
+description: "Slide-out sheet listing archived conversations with quick restore and delete actions."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/archived-chats-sheet.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Archived Chats"
+  registryName="archived-chats-sheet"
+  targetPath="components/chat/sidebar/archived-chats-sheet.tsx"
+  sourceCode={sourceCode}
+  dependencies={["motion","@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/archived-chats-sheet.md"
+/>
+
+## Usage
+
+Import and render `ArchivedChatsSheet` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2,29]}
+/>
+
+## API reference
+
+### ArchivedChatsSheet
+
+<PropsTable
+  items={[
+  {
+    "name": "count",
+    "type": "number",
+    "typeDetail": "number",
+    "description": "Required count prop."
+  }
+]}
+/>

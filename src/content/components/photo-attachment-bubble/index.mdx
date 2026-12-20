@@ -1,0 +1,105 @@
+---
+title: "Photo Bubble"
+description: "Photo and media bubble with thumbnail, image preview, timestamp overlay, and caption."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/message-feed/photo-attachment-bubble.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Photo Bubble"
+  registryName="photo-attachment-bubble"
+  targetPath="components/chat/main/message-feed/photo-attachment-bubble.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react"]}
+  includeCnHelper={false}
+  docPath="/components/photo-attachment-bubble.md"
+/>
+
+## Usage
+
+Import and render `PhotoAttachmentBubble` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### PhotoAttachmentBubble
+
+<PropsTable
+  items={[
+  {
+    "name": "thumbnailUrl",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional thumbnailUrl prop."
+  },
+  {
+    "name": "fileName",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "defaultValue": "\"mountains.jpg\"",
+    "description": "Optional fileName prop."
+  },
+  {
+    "name": "fileSize",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "defaultValue": "\"2.4 MB\"",
+    "description": "Optional fileSize prop."
+  },
+  {
+    "name": "timestamp",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "defaultValue": "\"9:12 am\"",
+    "description": "Optional timestamp prop."
+  },
+  {
+    "name": "caption",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional caption prop."
+  },
+  {
+    "name": "status",
+    "type": "MessageDeliveryStatus",
+    "typeDetail": "MessageDeliveryStatus | undefined",
+    "description": "Optional status prop."
+  },
+  {
+    "name": "isSentByMe",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "description": "Optional isSentByMe prop."
+  },
+  {
+    "name": "onDownload",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onDownload prop."
+  }
+]}
+/>

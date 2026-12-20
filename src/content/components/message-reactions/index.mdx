@@ -1,0 +1,84 @@
+---
+title: "Reactions"
+description: "Interactive emoji reaction badges with count and active user reaction highlight."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/message-feed/message-reactions.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Reactions"
+  registryName="message-reactions"
+  targetPath="components/chat/main/message-feed/message-reactions.tsx"
+  sourceCode={sourceCode}
+  dependencies={["motion","@emoji-mart/data","@emoji-mart/react","@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/message-reactions.md"
+/>
+
+## Usage
+
+Import and render `MessageReactions` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2,32]}
+/>
+
+## API reference
+
+### MessageReactions
+
+<PropsTable
+  items={[
+  {
+    "name": "reactions",
+    "type": "MessageReaction[]",
+    "typeDetail": "MessageReaction[] | undefined",
+    "description": "Optional reactions prop."
+  },
+  {
+    "name": "isSentByMe",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required isSentByMe prop."
+  },
+  {
+    "name": "contact",
+    "type": "UserProfile",
+    "typeDetail": "UserProfile | undefined",
+    "description": "Optional contact prop."
+  },
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  },
+  {
+    "name": "onReactionClick",
+    "type": "(emoji: string) => void",
+    "typeDetail": "(emoji: string) => void | undefined",
+    "description": "Optional onReactionClick prop."
+  }
+]}
+/>

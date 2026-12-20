@@ -225,9 +225,11 @@ export const chat1Messages: ChatMessage[] = [
       link: {
         url: "https://www.figma.com/design/vaatui-chat-system",
         title: "VaatUI Design System & Tokens - Figma",
-        description: "Official UI kit with component variants, colors, dark mode tokens and layouts.",
+        description:
+          "Official UI kit with component variants, colors, dark mode tokens and layouts.",
         domain: "figma.com",
-        image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80",
+        image:
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80",
       },
     },
   },
@@ -257,7 +259,8 @@ export const chat1Messages: ChatMessage[] = [
     isSentByMe: false,
     attachment: {
       type: "photo",
-      thumbnailUrl: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80",
+      thumbnailUrl:
+        "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80",
       fileName: "desk_workspace_setup.jpg",
       fileSize: "2.1 MB",
     },

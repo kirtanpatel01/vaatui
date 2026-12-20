@@ -40,36 +40,36 @@ export function VoiceRecorder({
   return (
     <div
       className={cn(
-        "flex items-center gap-3 w-full bg-destructive/10 dark:bg-destructive/20 border border-destructive/30 rounded-2xl px-4 py-2.5 animate-in fade-in-0 duration-150",
+        "flex w-full animate-in items-center gap-3 rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-2.5 duration-150 fade-in-0 dark:bg-destructive/20",
         className
       )}
       {...props}
     >
       {/* Pulsing recording indicator */}
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex shrink-0 items-center gap-2">
         <span className="relative flex size-3">
           {!isPaused && (
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-destructive opacity-75" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75" />
           )}
           <span
             className={cn(
-              "relative inline-flex rounded-full size-3",
+              "relative inline-flex size-3 rounded-full",
               isPaused ? "bg-starred" : "bg-destructive"
             )}
           />
         </span>
-        <span className="text-sm font-semibold tabular-nums text-destructive min-w-[36px]">
+        <span className="min-w-[36px] text-sm font-semibold text-destructive tabular-nums">
           {minutes}:{formattedSeconds}
         </span>
         {isPaused && (
-          <span className="text-sm font-semibold tracking-wider text-starred bg-starred/15 px-1.5 py-0.5 rounded-sm">
+          <span className="rounded-sm bg-starred/15 px-1.5 py-0.5 text-sm font-semibold tracking-wider text-starred">
             Paused
           </span>
         )}
       </div>
 
       {/* Real-time audio waveform reacting dynamically to user's mic voice */}
-      <div className="flex flex-1 items-center justify-center gap-1 h-6 overflow-hidden px-2">
+      <div className="flex h-6 flex-1 items-center justify-center gap-1 overflow-hidden px-2">
         {liveFrequencies.map((pct, i) => (
           <span
             key={i}
@@ -92,7 +92,7 @@ export function VoiceRecorder({
         variant="ghost"
         size="icon"
         onClick={isPaused ? onResume : onPause}
-        className="size-8 rounded-full text-foreground hover:bg-destructive/15 cursor-pointer shrink-0"
+        className="size-8 shrink-0 cursor-pointer rounded-full text-foreground hover:bg-destructive/15"
         title={isPaused ? "Resume recording" : "Pause recording"}
       >
         {isPaused ? (
@@ -108,7 +108,7 @@ export function VoiceRecorder({
         variant="ghost"
         size="icon"
         onClick={onCancel}
-        className="size-8 rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/15 cursor-pointer shrink-0"
+        className="size-8 shrink-0 cursor-pointer rounded-full text-muted-foreground hover:bg-destructive/15 hover:text-destructive"
         title="Cancel recording"
       >
         <IconTrash className="size-4" />

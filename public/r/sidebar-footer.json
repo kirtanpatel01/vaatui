@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-footer",
+  "title": "Sidebar Footer",
+  "description": "Bottom profile card with user avatar, status pill, and settings gear launcher.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/sidebar/sidebar-footer.tsx",
+      "content": "import { useChatStore } from \"@/stores/chat-store\"\nimport { cn } from \"cn\"\n\nexport interface SidebarFooterProps {\n  className?: string\n  onOpenSettings?: () => void\n}\n\nexport function SidebarFooter({ className, onOpenSettings }: SidebarFooterProps) {\n  const currentUser = useChatStore((s) => s.currentUser)\n\n  return (\n    <div\n      className={cn(\n        \"p-2 border-t border-border/40 bg-background/80 backdrop-blur-xs flex items-center justify-between gap-2 shrink-0 select-none\",\n        className\n      )}\n    >\n      {/* Clickable Profile Card */}\n      <button\n        type=\"button\"\n        onClick={onOpenSettings}\n        className=\"flex items-center gap-2.5 min-w-0 flex-1 p-1 rounded-lg hover:bg-muted/60 transition-colors text-left cursor-pointer group\"\n        title=\"Open Settings & Profile\"\n      >\n        {/* User Avatar */}\n        <div className=\"relative flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold text-xs overflow-hidden\">\n          {currentUser.avatar ? (\n            <img\n              src={currentUser.avatar}\n              alt={currentUser.name}\n              className=\"size-full object-cover\"\n            />\n          ) : (\n            <span>\n              {currentUser.name\n                .split(\" \")\n                .map((n) => n[0])\n                .slice(0, 2)\n                .join(\"\")}\n            </span>\n          )}\n          <span className=\"absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-online ring-2 ring-background\" />\n        </div>\n\n        {/* User Info */}\n        <div className=\"flex-1 min-w-0\">\n          <p className=\"text-xs font-semibold leading-tight text-foreground truncate group-hover:text-primary transition-colors\">\n            {currentUser.name}\n          </p>\n          <p className=\"text-xs text-muted-foreground truncate\">\n            {currentUser.thought || currentUser.phone || currentUser.username}\n          </p>\n        </div>\n      </button>\n\n    </div>\n  )\n}\n\nexport default SidebarFooter\n",
+      "type": "registry:component",
+      "target": "components/chat/sidebar/sidebar-footer.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

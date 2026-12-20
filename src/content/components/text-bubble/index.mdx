@@ -1,0 +1,87 @@
+---
+title: "Text Bubble"
+description: "Rich text message bubble supporting links, mentions, and search keyword highlighting."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/message-feed/text-bubble.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Text Bubble"
+  registryName="text-bubble"
+  targetPath="components/chat/main/message-feed/text-bubble.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/text-bubble.md"
+/>
+
+## Usage
+
+Import and render `TextBubble` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,7]}
+/>
+
+## API reference
+
+### TextBubble
+
+<PropsTable
+  items={[
+  {
+    "name": "text",
+    "type": "string",
+    "typeDetail": "string",
+    "description": "Required text prop."
+  },
+  {
+    "name": "searchQuery",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "defaultValue": "\"\"",
+    "description": "Optional searchQuery prop."
+  },
+  {
+    "name": "isSearchActiveMatch",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "defaultValue": "false",
+    "description": "Optional isSearchActiveMatch prop."
+  },
+  {
+    "name": "isSentByMe",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "defaultValue": "false",
+    "description": "Optional isSentByMe prop."
+  },
+  {
+    "name": "onMentionClick",
+    "type": "(mention: string) => void",
+    "typeDetail": "(mention: string) => void | undefined",
+    "description": "Optional onMentionClick prop."
+  }
+]}
+/>

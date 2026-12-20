@@ -86,9 +86,7 @@ export function CopyPageButton({
 
         <DropdownMenuContent align="end">
           <DropdownMenuItem
-            render={
-              <a href={markdownPath} target="_blank" rel="noreferrer" />
-            }
+            render={<a href={markdownPath} target="_blank" rel="noreferrer" />}
           >
             <IconMarkdown />
             View as Markdown

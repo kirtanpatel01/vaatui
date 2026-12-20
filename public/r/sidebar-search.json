@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-search",
+  "title": "Sidebar Search",
+  "description": "Search bar with focus keyboard shortcut pill (`/`) and instant filter callback.",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "input-group",
+    "kbd"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/sidebar/header/sidebar-search.tsx",
+      "content": "import * as React from \"react\"\nimport { IconCornerDownLeft, IconSearch } from \"@tabler/icons-react\"\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupInput,\n} from \"@/components/ui/input-group\"\nimport { Kbd } from \"@/components/ui/kbd\"\nimport { cn } from \"cn\"\n\ninterface SidebarSearchProps extends React.ComponentProps<\"div\"> {\n  value?: string\n  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void\n  onSearch?: (value: string) => void\n  placeholder?: string\n}\n\nfunction SidebarSearch({\n  className,\n  value,\n  onChange,\n  onSearch,\n  placeholder = \"Search...\",\n  ...props\n}: SidebarSearchProps) {\n  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {\n    if (e.key === \"Enter\") {\n      onSearch?.(e.currentTarget.value)\n    }\n  }\n\n  return (\n    <div className={cn(\"min-w-0 flex-1\", className)} {...props}>\n      <InputGroup className=\"w-full\">\n        <InputGroupAddon>\n          <IconSearch />\n        </InputGroupAddon>\n        <InputGroupInput\n          id=\"sidebar-search-input\"\n          value={value}\n          onChange={onChange}\n          onKeyDown={handleKeyDown}\n          placeholder={placeholder}\n        />\n        <InputGroupAddon align=\"inline-end\">\n          <Kbd>\n            <IconCornerDownLeft />\n            Enter\n          </Kbd>\n        </InputGroupAddon>\n      </InputGroup>\n    </div>\n  )\n}\n\nexport { SidebarSearch }\nexport default SidebarSearch\n",
+      "type": "registry:component",
+      "target": "components/chat/sidebar/header/sidebar-search.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

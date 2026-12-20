@@ -1,14 +1,17 @@
 import * as React from "react"
 import { motion } from "motion/react"
 import { Button } from "@/components/ui/button"
-import { IconArchive, IconArrowLeft, IconChevronRight } from "@tabler/icons-react"
+import {
+  IconArchive,
+  IconArrowLeft,
+  IconChevronRight,
+} from "@tabler/icons-react"
 import { type UserProfile } from "@/data/mock-contacts"
 import SidebarMainItem from "./sidebar-main-item"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { cn } from "cn"
 
-export interface ArchivedChatsTriggerProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ArchivedChatsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   count: number
 }
 
@@ -22,13 +25,13 @@ export const ArchivedChatsTrigger = React.forwardRef<
       ref={ref}
       type="button"
       className={cn(
-        "flex w-full items-center justify-between px-2.5 py-1.5 rounded-xl hover:bg-muted/60 transition-colors text-left cursor-pointer group",
+        "group flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-muted/60",
         className
       )}
       {...props}
     >
       <div className="flex items-center gap-2.5">
-        <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+        <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
           <IconArchive className="size-3.5" />
         </div>
         <span className="text-sm font-medium text-foreground">Archived</span>
@@ -64,7 +67,9 @@ export function ArchivedChatsSheet({
   onDeleteChat,
 }: ArchivedChatsSheetProps) {
   const [selectedId, setSelectedId] = React.useState(activeChatId)
-  const [activeMenuContactId, setActiveMenuContactId] = React.useState<string | null>(null)
+  const [activeMenuContactId, setActiveMenuContactId] = React.useState<
+    string | null
+  >(null)
 
   const archivedContacts = contacts.filter((c) => c.tabs.includes("archived"))
 
@@ -96,8 +101,8 @@ export function ArchivedChatsSheet({
       )}
     >
       {/* Header with Back button */}
-      <div className="relative flex items-center justify-between border-b p-3 shrink-0">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="relative flex shrink-0 items-center justify-between border-b p-3">
+        <div className="flex min-w-0 items-center gap-2">
           <Button
             type="button"
             variant="ghost"
@@ -109,8 +114,8 @@ export function ArchivedChatsSheet({
             <IconArrowLeft className="size-4" />
           </Button>
 
-          <div className="flex items-center gap-2 min-w-0">
-            <h3 className="font-heading text-base font-semibold text-foreground leading-none">
+          <div className="flex min-w-0 items-center gap-2">
+            <h3 className="font-heading text-base leading-none font-semibold text-foreground">
               Archived Chats
             </h3>
             <span className="rounded-full bg-secondary px-2 py-0.5 text-sm font-semibold text-muted-foreground">
@@ -121,20 +126,22 @@ export function ArchivedChatsSheet({
       </div>
 
       {/* Archived Chats List */}
-      <div className="flex-1 min-h-0 relative flex flex-col">
+      <div className="relative flex min-h-0 flex-1 flex-col">
         {archivedContacts.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center p-6 text-center text-muted-foreground">
-            <div className="flex size-12 items-center justify-center rounded-2xl bg-muted/60 mb-3 text-muted-foreground">
+            <div className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-muted/60 text-muted-foreground">
               <IconArchive className="size-6" />
             </div>
-            <p className="text-sm font-medium text-foreground">No archived chats</p>
-            <p className="text-sm text-muted-foreground mt-1 max-w-[200px]">
+            <p className="text-sm font-medium text-foreground">
+              No archived chats
+            </p>
+            <p className="mt-1 max-w-[200px] text-sm text-muted-foreground">
               Chats you archive will appear here instead of your main list.
             </p>
           </div>
         ) : showScrollbar ? (
-          <ScrollArea className="flex-1 min-h-0">
-            <div className="px-2 py-1 space-y-0.5 divide-y divide-border/20">
+          <ScrollArea className="min-h-0 flex-1">
+            <div className="space-y-0.5 divide-y divide-border/20 px-2 py-1">
               {archivedContacts.map((contact) => (
                 <SidebarMainItem
                   key={contact.id}
@@ -152,8 +159,8 @@ export function ArchivedChatsSheet({
             </div>
           </ScrollArea>
         ) : (
-          <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar scroll-smooth">
-            <div className="px-2 py-1 space-y-0.5 divide-y divide-border/20">
+          <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto scroll-smooth">
+            <div className="space-y-0.5 divide-y divide-border/20 px-2 py-1">
               {archivedContacts.map((contact) => (
                 <SidebarMainItem
                   key={contact.id}
@@ -177,4 +184,3 @@ export function ArchivedChatsSheet({
 }
 
 export default ArchivedChatsSheet
-

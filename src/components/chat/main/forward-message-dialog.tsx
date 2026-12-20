@@ -32,7 +32,7 @@ export const ForwardMessageAction = React.forwardRef<
     ref={ref}
     type="button"
     className={cn(
-      "flex size-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer",
+      "flex size-7 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-all hover:bg-muted hover:text-foreground",
       className
     )}
     title="Forward"
@@ -48,7 +48,10 @@ export interface ForwardMessageDialogProps {
   message: ChatMessage | null
   open: boolean
   onOpenChange: (open: boolean) => void
-  onForwardConfirm?: (selectedContactIds: string[], message: ChatMessage) => void
+  onForwardConfirm?: (
+    selectedContactIds: string[],
+    message: ChatMessage
+  ) => void
 }
 
 export function ForwardMessageDialog({
@@ -87,7 +90,8 @@ export function ForwardMessageDialog({
   }
 
   const handleSendForward = (overrideIds?: string[]) => {
-    const idsToSend = overrideIds && overrideIds.length > 0 ? overrideIds : selectedIds
+    const idsToSend =
+      overrideIds && overrideIds.length > 0 ? overrideIds : selectedIds
     if (idsToSend.length === 0) return
 
     onForwardConfirm?.(idsToSend, message)
@@ -98,7 +102,8 @@ export function ForwardMessageDialog({
       .slice(0, 2)
       .join(", ")
 
-    const moreCount = idsToSend.length > 2 ? ` +${idsToSend.length - 2} more` : ""
+    const moreCount =
+      idsToSend.length > 2 ? ` +${idsToSend.length - 2} more` : ""
 
     toast.add({
       title: "Forwarded",
@@ -110,7 +115,9 @@ export function ForwardMessageDialog({
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
       e.preventDefault()
-      setActiveIndex((prev) => (prev + 1) % Math.max(1, filteredContacts.length))
+      setActiveIndex(
+        (prev) => (prev + 1) % Math.max(1, filteredContacts.length)
+      )
     } else if (e.key === "ArrowUp") {
       e.preventDefault()
       setActiveIndex((prev) =>
@@ -131,224 +138,242 @@ export function ForwardMessageDialog({
     if (message.text) return message.text
     if (message.attachment?.type === "photo") return "Photo attachment"
     if (message.attachment?.type === "audio") return "Voice note"
-    if (message.attachment?.type === "file") return message.attachment.fileName || "Document file"
+    if (message.attachment?.type === "file")
+      return message.attachment.fileName || "Document file"
     return "Message"
   }
 
-  const selectedNames = MOCK_CONTACTS.filter((c) => selectedIds.includes(c.id)).map(
-    (c) => c.name
-  )
+  const selectedNames = MOCK_CONTACTS.filter((c) =>
+    selectedIds.includes(c.id)
+  ).map((c) => c.name)
 
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent
           showCloseButton={false}
-          className="max-w-lg p-0 gap-0 overflow-hidden"
+          className="max-w-lg gap-0 overflow-hidden p-0"
         >
-        {/* Spotlight Top Bar: Search Input */}
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-border/60">
-          <IconSearch className="size-4.5 text-muted-foreground shrink-0" />
-          <input
-            ref={inputRef}
-            type="text"
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value)
-              setActiveIndex(0)
-            }}
-            onKeyDown={handleKeyDown}
-            placeholder="Search chat or contact to forward..."
-            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none font-sans"
-          />
+          {/* Spotlight Top Bar: Search Input */}
+          <div className="flex items-center gap-3 border-b border-border/60 px-4 py-3">
+            <IconSearch className="size-4.5 shrink-0 text-muted-foreground" />
+            <input
+              ref={inputRef}
+              type="text"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value)
+                setActiveIndex(0)
+              }}
+              onKeyDown={handleKeyDown}
+              placeholder="Search chat or contact to forward..."
+              className="flex-1 bg-transparent font-sans text-sm text-foreground outline-none placeholder:text-muted-foreground"
+            />
 
-          {/* Quick Context Pill showing message snippet */}
-          <div className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-muted/50 px-2 py-1 text-xs text-muted-foreground max-w-[140px] truncate select-none shrink-0">
-            {message.attachment?.type === "photo" ? (
-              <IconPhoto className="size-3 shrink-0 text-primary" />
-            ) : message.attachment?.type === "audio" ? (
-              <IconMicrophone className="size-3 shrink-0 text-primary" />
-            ) : message.attachment?.type === "file" ? (
-              <IconFile className="size-3 shrink-0 text-primary" />
-            ) : (
-              <IconArrowForwardUp className="size-3 shrink-0 text-primary" />
-            )}
-            <span className="truncate">{getPreviewText()}</span>
+            {/* Quick Context Pill showing message snippet */}
+            <div className="flex max-w-[140px] shrink-0 items-center gap-1.5 truncate rounded-lg border border-border/60 bg-muted/50 px-2 py-1 text-xs text-muted-foreground select-none">
+              {message.attachment?.type === "photo" ? (
+                <IconPhoto className="size-3 shrink-0 text-primary" />
+              ) : message.attachment?.type === "audio" ? (
+                <IconMicrophone className="size-3 shrink-0 text-primary" />
+              ) : message.attachment?.type === "file" ? (
+                <IconFile className="size-3 shrink-0 text-primary" />
+              ) : (
+                <IconArrowForwardUp className="size-3 shrink-0 text-primary" />
+              )}
+              <span className="truncate">{getPreviewText()}</span>
+            </div>
           </div>
-        </div>
 
-        {/* Raycast-style List */}
-        <div className="max-h-[480px] overflow-y-auto p-2 space-y-1 no-scrollbar select-none">
-          <div className="flex items-center justify-between px-3 py-1.5">
-            <span className="text-xs font-semibold tracking-wider text-muted-foreground">
-              Chats ({filteredContacts.length})
-            </span>
-            {filteredContacts.length > 0 && (
+          {/* Raycast-style List */}
+          <div className="no-scrollbar max-h-[480px] space-y-1 overflow-y-auto p-2 select-none">
+            <div className="flex items-center justify-between px-3 py-1.5">
+              <span className="text-xs font-semibold tracking-wider text-muted-foreground">
+                Chats ({filteredContacts.length})
+              </span>
+              {filteredContacts.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const allFilteredIds = filteredContacts.map((c) => c.id)
+                    const allSelected = allFilteredIds.every((id) =>
+                      selectedIds.includes(id)
+                    )
+                    setSelectedIds(
+                      allSelected
+                        ? selectedIds.filter(
+                            (id) => !allFilteredIds.includes(id)
+                          )
+                        : Array.from(
+                            new Set([...selectedIds, ...allFilteredIds])
+                          )
+                    )
+                  }}
+                  className="cursor-pointer text-xs font-medium text-primary hover:underline"
+                >
+                  {filteredContacts.every((c) => selectedIds.includes(c.id))
+                    ? "Deselect All"
+                    : "Select All"}
+                </button>
+              )}
+            </div>
+
+            {filteredContacts.length === 0 ? (
+              <div className="py-10 text-center text-sm text-muted-foreground">
+                No matching chats found
+              </div>
+            ) : (
+              filteredContacts.map((contact, index) => {
+                const isSelected = selectedIds.includes(contact.id)
+                const isHighlighted = activeIndex === index
+                const initials = contact.name
+                  .split(" ")
+                  .map((n) => n[0])
+                  .slice(0, 2)
+                  .join("")
+                  .toUpperCase()
+
+                return (
+                  <div
+                    key={contact.id}
+                    onClick={() => toggleContact(contact.id)}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    className={cn(
+                      "flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors",
+                      isHighlighted
+                        ? "bg-muted/80 text-foreground"
+                        : "text-muted-foreground hover:bg-muted/50",
+                      isSelected && "bg-primary/10 font-medium text-primary"
+                    )}
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      {/* Minimal Avatar */}
+                      <div
+                        className={cn(
+                          "flex size-9 shrink-0 items-center justify-center rounded-lg text-xs font-semibold transition-colors",
+                          isSelected
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-secondary text-secondary-foreground"
+                        )}
+                      >
+                        {contact.type === "group" ? (
+                          <IconUsers className="size-4" />
+                        ) : contact.type === "announcement" ? (
+                          <IconSpeakerphone className="size-4" />
+                        ) : (
+                          initials
+                        )}
+                      </div>
+
+                      <div className="min-w-0">
+                        <span
+                          className={cn(
+                            "block truncate text-sm font-medium",
+                            isSelected ? "text-primary" : "text-foreground"
+                          )}
+                        >
+                          {contact.name}
+                        </span>
+                        <span className="block truncate text-xs text-muted-foreground">
+                          {contact.lastMessage?.text || contact.type}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Right side selection / action indicator */}
+                    <div className="flex shrink-0 items-center gap-2">
+                      {isSelected ? (
+                        <div className="flex size-4 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                          <IconCheck className="size-3 stroke-[3]" />
+                        </div>
+                      ) : isHighlighted ? (
+                        <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                          Select
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                )
+              })
+            )}
+          </div>
+
+          {/* Command Palette Keyboard Bar */}
+          <div className="flex items-center justify-between border-t border-border/60 bg-muted/20 px-3.5 py-2 text-xs text-muted-foreground select-none">
+            <div className="flex items-center gap-3">
+              <span className="flex items-center gap-1">
+                <Kbd>↑</Kbd>
+                <Kbd>↓</Kbd>
+                <span>Navigate</span>
+              </span>
+              <span className="flex items-center gap-1">
+                <Kbd>Space</Kbd>
+                <span>Toggle</span>
+              </span>
+              <span className="flex items-center gap-1">
+                <Kbd className="gap-0.5">
+                  <IconCornerDownLeft className="size-3" />
+                </Kbd>
+                <span>
+                  {selectedIds.length > 0
+                    ? `Forward (${selectedIds.length})`
+                    : "Forward"}
+                </span>
+              </span>
+            </div>
+
+            {selectedIds.length > 0 ? (
               <button
                 type="button"
-                onClick={() => {
-                  const allFilteredIds = filteredContacts.map((c) => c.id)
-                  const allSelected = allFilteredIds.every((id) =>
-                    selectedIds.includes(id)
-                  )
-                  setSelectedIds(
-                    allSelected
-                      ? selectedIds.filter((id) => !allFilteredIds.includes(id))
-                      : Array.from(new Set([...selectedIds, ...allFilteredIds]))
-                  )
-                }}
-                className="text-xs font-medium text-primary hover:underline cursor-pointer"
+                onClick={() => setConfirmOpen(true)}
+                className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                {filteredContacts.every((c) => selectedIds.includes(c.id))
-                  ? "Deselect All"
-                  : "Select All"}
+                <span>Send</span>
+                <IconArrowForwardUp className="size-3.5" />
               </button>
+            ) : (
+              <span className="text-xs text-muted-foreground">
+                Esc to cancel
+              </span>
             )}
           </div>
+        </DialogContent>
+      </Dialog>
 
-          {filteredContacts.length === 0 ? (
-            <div className="py-10 text-center text-sm text-muted-foreground">
-              No matching chats found
+      <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Forward Message</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3 py-2">
+            <div className="rounded-xl bg-muted/60 p-3 text-sm text-foreground">
+              {getPreviewText()}
             </div>
-          ) : (
-            filteredContacts.map((contact, index) => {
-              const isSelected = selectedIds.includes(contact.id)
-              const isHighlighted = activeIndex === index
-              const initials = contact.name
-                .split(" ")
-                .map((n) => n[0])
-                .slice(0, 2)
-                .join("")
-                .toUpperCase()
-
-              return (
-                <div
-                  key={contact.id}
-                  onClick={() => toggleContact(contact.id)}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  className={cn(
-                    "flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-sm cursor-pointer transition-colors",
-                    isHighlighted ? "bg-muted/80 text-foreground" : "text-muted-foreground hover:bg-muted/50",
-                    isSelected && "bg-primary/10 text-primary font-medium"
-                  )}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    {/* Minimal Avatar */}
-                    <div
-                      className={cn(
-                        "flex size-9 items-center justify-center rounded-lg text-xs font-semibold shrink-0 transition-colors",
-                        isSelected
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-secondary text-secondary-foreground"
-                      )}
-                    >
-                      {contact.type === "group" ? (
-                        <IconUsers className="size-4" />
-                      ) : contact.type === "announcement" ? (
-                        <IconSpeakerphone className="size-4" />
-                      ) : (
-                        initials
-                      )}
-                    </div>
-
-                    <div className="min-w-0">
-                      <span className={cn("block truncate font-medium text-sm", isSelected ? "text-primary" : "text-foreground")}>
-                        {contact.name}
-                      </span>
-                      <span className="text-xs text-muted-foreground block truncate">
-                        {contact.lastMessage?.text || contact.type}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Right side selection / action indicator */}
-                  <div className="flex items-center gap-2 shrink-0">
-                    {isSelected ? (
-                      <div className="flex size-4 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                        <IconCheck className="size-3 stroke-[3]" />
-                      </div>
-                    ) : isHighlighted ? (
-                      <span className="text-xs text-muted-foreground flex items-center gap-1">
-                        Select
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-              )
-            })
-          )}
-        </div>
-
-        {/* Command Palette Keyboard Bar */}
-        <div className="flex items-center justify-between px-3.5 py-2 border-t border-border/60 bg-muted/20 text-xs text-muted-foreground select-none">
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1">
-              <Kbd>↑</Kbd>
-              <Kbd>↓</Kbd>
-              <span>Navigate</span>
-            </span>
-            <span className="flex items-center gap-1">
-              <Kbd>Space</Kbd>
-              <span>Toggle</span>
-            </span>
-            <span className="flex items-center gap-1">
-              <Kbd className="gap-0.5">
-                <IconCornerDownLeft className="size-3" />
-              </Kbd>
-              <span>{selectedIds.length > 0 ? `Forward (${selectedIds.length})` : "Forward"}</span>
-            </span>
+            <p className="text-sm text-muted-foreground">
+              {selectedNames.join(", ")}
+            </p>
           </div>
-
-          {selectedIds.length > 0 ? (
-            <button
+          <DialogFooter>
+            <Button
               type="button"
-              onClick={() => setConfirmOpen(true)}
-              className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer"
+              variant="secondary"
+              onClick={() => setConfirmOpen(false)}
             >
-              <span>Send</span>
-              <IconArrowForwardUp className="size-3.5" />
-            </button>
-          ) : (
-            <span className="text-xs text-muted-foreground">Esc to cancel</span>
-          )}
-        </div>
-      </DialogContent>
-    </Dialog>
-
-    <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Forward Message</DialogTitle>
-        </DialogHeader>
-        <div className="space-y-3 py-2">
-          <div className="rounded-xl bg-muted/60 p-3 text-sm text-foreground">
-            {getPreviewText()}
-          </div>
-          <p className="text-sm text-muted-foreground">
-            {selectedNames.join(", ")}
-          </p>
-        </div>
-        <DialogFooter>
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => setConfirmOpen(false)}
-          >
-            Back
-          </Button>
-          <Button
-            type="button"
-            onClick={() => {
-              setConfirmOpen(false)
-              handleSendForward()
-            }}
-          >
-            Confirm Send
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  </>
+              Back
+            </Button>
+            <Button
+              type="button"
+              onClick={() => {
+                setConfirmOpen(false)
+                handleSendForward()
+              }}
+            >
+              Confirm Send
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }
 

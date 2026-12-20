@@ -1,0 +1,137 @@
+---
+title: "Chat Header"
+description: "Active conversation top bar with participant avatar, online status, search bar, and options menu."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/chat-header.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Chat Header"
+  registryName="chat-header"
+  targetPath="components/chat/main/chat-header.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/chat-header.md"
+/>
+
+## Usage
+
+Import and render `ChatHeader` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,11]}
+/>
+
+## API reference
+
+### ChatHeader
+
+<PropsTable
+  items={[
+  {
+    "name": "contact",
+    "type": "UserProfile",
+    "typeDetail": "UserProfile | undefined",
+    "description": "Optional contact prop."
+  },
+  {
+    "name": "messages",
+    "type": "ChatMessage[]",
+    "typeDetail": "ChatMessage[] | undefined",
+    "defaultValue": "[]",
+    "description": "Optional messages prop."
+  },
+  {
+    "name": "searchQuery",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "defaultValue": "\"\"",
+    "description": "Optional searchQuery prop."
+  },
+  {
+    "name": "onSearchQueryChange",
+    "type": "(query: string) => void",
+    "typeDetail": "(query: string) => void | undefined",
+    "description": "Optional onSearchQueryChange prop."
+  },
+  {
+    "name": "isSearchOpen",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "defaultValue": "false",
+    "description": "Optional isSearchOpen prop."
+  },
+  {
+    "name": "onToggleSearch",
+    "type": "(open: boolean) => void",
+    "typeDetail": "(open: boolean) => void | undefined",
+    "description": "Optional onToggleSearch prop."
+  },
+  {
+    "name": "searchMatchCount",
+    "type": "number",
+    "typeDetail": "number | undefined",
+    "defaultValue": "0",
+    "description": "Optional searchMatchCount prop."
+  },
+  {
+    "name": "searchMatchIndex",
+    "type": "number",
+    "typeDetail": "number | undefined",
+    "defaultValue": "0",
+    "description": "Optional searchMatchIndex prop."
+  },
+  {
+    "name": "onNextMatch",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onNextMatch prop."
+  },
+  {
+    "name": "onPrevMatch",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onPrevMatch prop."
+  },
+  {
+    "name": "onToggleDetails",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onToggleDetails prop."
+  },
+  {
+    "name": "onOpenStarredModal",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onOpenStarredModal prop."
+  },
+  {
+    "name": "onOpenPinnedModal",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onOpenPinnedModal prop."
+  }
+]}
+/>

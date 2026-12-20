@@ -1,4 +1,9 @@
-import { IconArrowLeft, IconUserCheck, IconShieldCheck, IconLock } from "@tabler/icons-react"
+import {
+  IconArrowLeft,
+  IconUserCheck,
+  IconShieldCheck,
+  IconLock,
+} from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { useChatStore } from "@/stores/chat-store"
@@ -12,7 +17,9 @@ export function PrivacySettingsView({ onBack }: PrivacySettingsViewProps) {
   const blockedContactIds = useChatStore((s) => s.blockedContactIds)
   const unblockContact = useChatStore((s) => s.unblockContact)
 
-  const blockedContactsList = contacts.filter((c) => blockedContactIds.has(c.id))
+  const blockedContactsList = contacts.filter((c) =>
+    blockedContactIds.has(c.id)
+  )
 
   const handleUnblock = (contactId: string, name: string) => {
     unblockContact(contactId)
@@ -24,14 +31,14 @@ export function PrivacySettingsView({ onBack }: PrivacySettingsViewProps) {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background text-foreground select-none">
+    <div className="flex h-full flex-col bg-background text-foreground select-none">
       {/* Header */}
-      <div className="flex h-14 shrink-0 items-center gap-2 px-4 border-b border-border/60 bg-muted/20">
+      <div className="flex h-14 shrink-0 items-center gap-2 border-b border-border/60 bg-muted/20 px-4">
         <Button
           variant="ghost"
           size="icon-xs"
           onClick={onBack}
-          className="text-muted-foreground hover:text-foreground cursor-pointer rounded-lg"
+          className="cursor-pointer rounded-lg text-muted-foreground hover:text-foreground"
           title="Back to Settings"
         >
           <IconArrowLeft className="size-4" />
@@ -42,15 +49,15 @@ export function PrivacySettingsView({ onBack }: PrivacySettingsViewProps) {
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto min-h-0 p-4 space-y-5 [scrollbar-width:thin]">
+      <div className="min-h-0 flex-1 [scrollbar-width:thin] space-y-5 overflow-y-auto p-4">
         {/* Blocked Contacts Card */}
-        <div className="rounded-xl border border-border/60 bg-card p-3 shadow-2xs space-y-3">
+        <div className="space-y-3 rounded-xl border border-border/60 bg-card p-3 shadow-2xs">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5 text-sm font-semibold tracking-wider text-muted-foreground">
               <IconLock className="size-3 text-primary" />
               Blocked Contacts
             </span>
-            <span className="text-sm font-bold px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground">
+            <span className="py-0.2 rounded-full bg-muted px-1.5 text-sm font-bold text-muted-foreground">
               {blockedContactsList.length}
             </span>
           </div>
@@ -60,10 +67,10 @@ export function PrivacySettingsView({ onBack }: PrivacySettingsViewProps) {
               {blockedContactsList.map((contact) => (
                 <div
                   key={contact.id}
-                  className="pt-2 first:pt-0 flex items-center justify-between gap-2"
+                  className="flex items-center justify-between gap-2 pt-2 first:pt-0"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="size-8 rounded-full bg-muted border border-border overflow-hidden shrink-0 flex items-center justify-center text-sm font-semibold">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-muted text-sm font-semibold">
                       {contact.avatar ? (
                         <img
                           src={contact.avatar}
@@ -75,10 +82,10 @@ export function PrivacySettingsView({ onBack }: PrivacySettingsViewProps) {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <span className="text-sm font-medium text-foreground block truncate">
+                      <span className="block truncate text-sm font-medium text-foreground">
                         {contact.name}
                       </span>
-                      <span className="text-sm text-muted-foreground block truncate">
+                      <span className="block truncate text-sm text-muted-foreground">
                         {contact.phone || contact.username || "Contact"}
                       </span>
                     </div>
@@ -88,7 +95,7 @@ export function PrivacySettingsView({ onBack }: PrivacySettingsViewProps) {
                     variant="outline"
                     size="sm"
                     onClick={() => handleUnblock(contact.id, contact.name)}
-                    className="h-7 text-sm text-primary hover:text-primary gap-1 cursor-pointer"
+                    className="h-7 cursor-pointer gap-1 text-sm text-primary hover:text-primary"
                   >
                     <IconUserCheck className="size-3.5" />
                     <span>Unblock</span>
@@ -97,17 +104,18 @@ export function PrivacySettingsView({ onBack }: PrivacySettingsViewProps) {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground/80 py-1">
+            <p className="py-1 text-sm text-muted-foreground/80">
               You haven't blocked any contacts yet.
             </p>
           )}
         </div>
 
         {/* End-to-End Encryption Note */}
-        <div className="rounded-xl p-3 bg-muted/40 border border-border/40 text-muted-foreground text-sm flex items-start gap-2.5">
-          <IconShieldCheck className="size-4 text-primary shrink-0 mt-0.5" />
-          <p className="leading-relaxed text-sm">
-            Your personal messages and calls in VaatUI are secured with client-side state privacy.
+        <div className="flex items-start gap-2.5 rounded-xl border border-border/40 bg-muted/40 p-3 text-sm text-muted-foreground">
+          <IconShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
+          <p className="text-sm leading-relaxed">
+            Your personal messages and calls in VaatUI are secured with
+            client-side state privacy.
           </p>
         </div>
       </div>

@@ -1,0 +1,66 @@
+---
+title: "Sidebar Footer"
+description: "Bottom profile card with user avatar, status pill, and settings gear launcher."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/sidebar-footer.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Sidebar Footer"
+  registryName="sidebar-footer"
+  targetPath="components/chat/sidebar/sidebar-footer.tsx"
+  sourceCode={sourceCode}
+  dependencies={["cn"]}
+  includeCnHelper={true}
+  docPath="/components/sidebar-footer.md"
+/>
+
+## Usage
+
+Import and render `SidebarFooter` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### SidebarFooter
+
+<PropsTable
+  items={[
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  },
+  {
+    "name": "onOpenSettings",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onOpenSettings prop."
+  }
+]}
+/>

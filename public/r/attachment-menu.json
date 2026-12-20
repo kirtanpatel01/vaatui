@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-menu",
+  "title": "Attachment Menu",
+  "description": "Plus button popover menu for photo, file, camera, contact, and poll attachments.",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "button",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/attachments/attachment-menu.tsx",
+      "content": "import * as React from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from \"@/components/ui/popover\"\nimport {\n  IconPlus,\n  IconPhoto,\n  IconFile,\n} from \"@tabler/icons-react\"\nimport { CameraModalMenuItem } from \"./camera-modal\"\nimport { CreatePollModalMenuItem } from \"./create-poll-modal\"\nimport { ShareContactModalMenuItem } from \"./share-contact-modal\"\nimport { cn } from \"cn\"\n\nexport interface AttachmentOption {\n  id: string\n  label: string\n  icon?: React.ComponentType<{ className?: string }>\n}\n\nexport const DEFAULT_ATTACHMENT_OPTIONS: AttachmentOption[] = [\n  { id: \"photo\", icon: IconPhoto, label: \"Photo or Video\" },\n  { id: \"file\", icon: IconFile, label: \"File\" },\n  { id: \"camera\", label: \"Camera\" },\n  { id: \"contact\", label: \"Contact\" },\n  { id: \"poll\", label: \"Poll\" },\n]\n\nexport interface AttachmentMenuProps {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  onSelectOption: (id: string) => void\n  options?: AttachmentOption[]\n  children?: React.ReactNode\n  className?: string\n}\n\nexport function AttachmentMenu({\n  open,\n  onOpenChange,\n  onSelectOption,\n  options = DEFAULT_ATTACHMENT_OPTIONS,\n  children,\n  className,\n}: AttachmentMenuProps) {\n  return (\n    <Popover open={open} onOpenChange={onOpenChange}>\n      <PopoverTrigger\n        render={\n          children ? (\n            (children as React.ReactElement)\n          ) : (\n            <Button\n              type=\"button\"\n              variant=\"secondary\"\n              size=\"icon\"\n              className={cn(\"shrink-0\", className)}\n              aria-label=\"More attachments\"\n            >\n              <IconPlus className=\"size-5\" />\n            </Button>\n          )\n        }\n      />\n\n      <PopoverContent\n        side=\"top\"\n        align=\"start\"\n        sideOffset={12}\n        className=\"w-52 p-1.5\"\n      >\n        <div className=\"flex flex-col gap-0.5 text-sm font-medium\">\n          {options.map((item) => {\n            const handleClick = () => {\n              onOpenChange(false)\n              onSelectOption(item.id)\n            }\n            if (item.id === \"camera\") {\n              return (\n                <CameraModalMenuItem key={item.id} onClick={handleClick}>\n                  {item.label}\n                </CameraModalMenuItem>\n              )\n            }\n            if (item.id === \"contact\") {\n              return (\n                <ShareContactModalMenuItem key={item.id} onClick={handleClick}>\n                  {item.label}\n                </ShareContactModalMenuItem>\n              )\n            }\n            if (item.id === \"poll\") {\n              return (\n                <CreatePollModalMenuItem key={item.id} onClick={handleClick}>\n                  {item.label}\n                </CreatePollModalMenuItem>\n              )\n            }\n            const Icon = item.icon\n            return (\n              <button\n                key={item.id}\n                type=\"button\"\n                onClick={handleClick}\n                className=\"flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-foreground hover:bg-muted transition-colors cursor-pointer select-none\"\n              >\n                {Icon && <Icon className=\"size-4 text-muted-foreground\" />}\n                <span>{item.label}</span>\n              </button>\n            )\n          })}\n        </div>\n      </PopoverContent>\n    </Popover>\n  )\n}\n\nexport default AttachmentMenu\n",
+      "type": "registry:component",
+      "target": "components/chat/main/attachments/attachment-menu.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

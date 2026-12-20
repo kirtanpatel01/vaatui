@@ -1,6 +1,10 @@
 import * as React from "react"
 import { useQuery } from "@tanstack/react-query"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import { IconSearch, IconX, IconSparkles } from "@tabler/icons-react"
 import { cn } from "cn"
 
@@ -327,7 +331,10 @@ function searchCuratedGifs(query: string): GifItem[] {
   return matches.length > 0 ? matches : CURATED_GIFS.Trending
 }
 
-async function fetchGifs(searchTerm: string, isTrending: boolean): Promise<GifItem[]> {
+async function fetchGifs(
+  searchTerm: string,
+  isTrending: boolean
+): Promise<GifItem[]> {
   // If no search query, return instantly from curated category without delay or network
   if (isTrending || !searchTerm) {
     return CURATED_GIFS.Trending
@@ -370,7 +377,12 @@ async function fetchGifs(searchTerm: string, isTrending: boolean): Promise<GifIt
   return searchCuratedGifs(searchTerm)
 }
 
-export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPickerProps) {
+export function GifPicker({
+  open,
+  onOpenChange,
+  onSelectGif,
+  children,
+}: GifPickerProps) {
   const [query, setQuery] = React.useState("")
   const [debouncedQuery, setDebouncedQuery] = React.useState("")
   const [activeCategory, setActiveCategory] = React.useState("Trending")
@@ -410,24 +422,24 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
         side="top"
         align="end"
         sideOffset={10}
-        className="w-[320px] sm:w-[360px] p-0 overflow-hidden flex flex-col max-h-[420px]"
+        className="flex max-h-[420px] w-[320px] flex-col overflow-hidden p-0 sm:w-[360px]"
       >
         {/* Search header */}
-        <div className="p-3 border-b space-y-2 bg-muted/20">
+        <div className="space-y-2 border-b bg-muted/20 p-3">
           <div className="relative">
-            <IconSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
+            <IconSearch className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search all GIFs via Giphy..."
-              className="w-full h-8 pl-8 pr-7 rounded-xl bg-background border border-border/70 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
+              className="h-8 w-full rounded-xl border border-border/70 bg-background pr-7 pl-8 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary/80 focus:outline-hidden"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
               >
                 <IconX className="size-3" />
               </button>
@@ -435,7 +447,7 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
           </div>
 
           {/* Categories Pill Strip */}
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
+          <div className="no-scrollbar flex items-center gap-1 overflow-x-auto pb-0.5">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
@@ -445,10 +457,10 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
                   setQuery("")
                 }}
                 className={cn(
-                  "px-2.5 py-1 rounded-full text-sm font-medium shrink-0 transition-colors cursor-pointer select-none",
+                  "shrink-0 cursor-pointer rounded-full px-2.5 py-1 text-sm font-medium transition-colors select-none",
                   activeCategory === cat && !query
-                    ? "bg-primary text-primary-foreground font-semibold"
-                    : "bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted"
+                    ? "bg-primary font-semibold text-primary-foreground"
+                    : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
                 {cat}
@@ -458,10 +470,10 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
         </div>
 
         {/* GIFs Grid */}
-        <div className="flex-1 overflow-y-auto p-2.5 min-h-[240px] max-h-[300px] no-scrollbar">
+        <div className="no-scrollbar max-h-[300px] min-h-[240px] flex-1 overflow-y-auto p-2.5">
           {gifs.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 gap-1 text-sm text-muted-foreground">
-              <IconSparkles className="size-5 opacity-40 mb-1" />
+            <div className="flex flex-col items-center justify-center gap-1 py-16 text-sm text-muted-foreground">
+              <IconSparkles className="mb-1 size-5 opacity-40" />
               <span>No GIFs found for "{query}"</span>
             </div>
           ) : (
@@ -474,7 +486,7 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
                     onSelectGif(gif.fullUrl, gif.title)
                     onOpenChange(false)
                   }}
-                  className="group relative aspect-4/3 w-full overflow-hidden rounded-xl bg-muted/60 hover:opacity-95 transition-all cursor-pointer border border-border/40 focus:outline-hidden focus:ring-2 focus:ring-primary"
+                  className="group relative aspect-4/3 w-full cursor-pointer overflow-hidden rounded-xl border border-border/40 bg-muted/60 transition-all hover:opacity-95 focus:ring-2 focus:ring-primary focus:outline-hidden"
                 >
                   <img
                     src={gif.previewUrl}
@@ -482,8 +494,8 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
                     loading="lazy"
                     className="size-full object-cover transition-transform duration-200"
                   />
-                  <div className="absolute inset-0 bg-background/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-1.5 text-left">
-                    <span className="text-sm text-foreground truncate font-medium">
+                  <div className="absolute inset-0 flex items-end bg-background/70 p-1.5 text-left opacity-0 transition-opacity group-hover:opacity-100">
+                    <span className="truncate text-sm font-medium text-foreground">
                       {gif.title}
                     </span>
                   </div>
@@ -494,7 +506,7 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
         </div>
 
         {/* Giphy Attribution Footer */}
-        <div className="px-3 py-1.5 border-t bg-muted/30 flex items-center justify-between text-sm text-muted-foreground select-none">
+        <div className="flex items-center justify-between border-t bg-muted/30 px-3 py-1.5 text-sm text-muted-foreground select-none">
           <span>Powered by GIPHY</span>
           <span className="opacity-60">Click to send</span>
         </div>
@@ -504,4 +516,3 @@ export function GifPicker({ open, onOpenChange, onSelectGif, children }: GifPick
 }
 
 export default GifPicker
-

@@ -4,13 +4,18 @@ import { type ChatMessage } from "@/data/mock-messages"
 import { type UserProfile } from "@/data/mock-contacts"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { MessageItem } from "./message-item"
-import { MessageDateSeparator, type MessageDateSeparatorVariant } from "./message-date-separator"
+import {
+  MessageDateSeparator,
+  type MessageDateSeparatorVariant,
+} from "./message-date-separator"
 import { ScrollToBottomButton } from "./scroll-to-bottom-button"
 import { TypingIndicator } from "@/components/chat/ui/typing-indicator"
 import { cn } from "cn"
 
-export interface MessageFeedProps
-  extends Omit<React.ComponentProps<"div">, "onCopy"> {
+export interface MessageFeedProps extends Omit<
+  React.ComponentProps<"div">,
+  "onCopy"
+> {
   messages?: ChatMessage[]
   contact?: UserProfile
   showScrollbar?: boolean
@@ -58,10 +63,13 @@ export function MessageFeed({
   // Does NOT scroll when starring, pinning, reacting, or searching.
   React.useEffect(() => {
     const isNewContact = prevChatIdRef.current !== contact?.id
-    const hasNewMessageAppended = messages.length > prevMessagesLengthRef.current
+    const hasNewMessageAppended =
+      messages.length > prevMessagesLengthRef.current
 
     if ((isNewContact || hasNewMessageAppended) && !searchQuery.trim()) {
-      bottomRef.current?.scrollIntoView({ behavior: isNewContact ? "auto" : "smooth" })
+      bottomRef.current?.scrollIntoView({
+        behavior: isNewContact ? "auto" : "smooth",
+      })
     }
 
     prevMessagesLengthRef.current = messages.length
@@ -90,7 +98,7 @@ export function MessageFeed({
   }, [messages])
 
   const renderContent = () => (
-    <div className="flex flex-col gap-4 p-5 min-h-full justify-end">
+    <div className="flex min-h-full flex-col justify-end gap-4 p-5">
       {groupedMessages.map((group, groupIdx) => (
         <div key={`${group.date}-${groupIdx}`} className="flex flex-col gap-3">
           {/* Date Separator Pill */}
@@ -135,21 +143,25 @@ export function MessageFeed({
 
   return (
     <div
-      className={cn("relative flex-1 min-h-0 w-full overflow-hidden flex flex-col", className)}
+      className={cn(
+        "relative flex min-h-0 w-full flex-1 flex-col overflow-hidden",
+        className
+      )}
       {...props}
     >
       {showScrollbar ? (
-        <ScrollArea className="flex-1 min-h-0 size-full">
+        <ScrollArea className="size-full min-h-0 flex-1">
           {renderContent()}
         </ScrollArea>
       ) : (
         <div
           onScroll={(e) => {
             const el = e.currentTarget
-            const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight
+            const distanceFromBottom =
+              el.scrollHeight - el.scrollTop - el.clientHeight
             setIsScrolledUp(distanceFromBottom > 120)
           }}
-          className="flex-1 min-h-0 overflow-y-auto no-scrollbar scroll-smooth"
+          className="no-scrollbar min-h-0 flex-1 overflow-y-auto scroll-smooth"
         >
           {renderContent()}
         </div>
@@ -162,11 +174,13 @@ export function MessageFeed({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.92 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-4 right-4 z-20"
+            className="absolute right-4 bottom-4 z-20"
           >
             <ScrollToBottomButton
               visible={true}
-              onClick={() => bottomRef.current?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() =>
+                bottomRef.current?.scrollIntoView({ behavior: "smooth" })
+              }
             />
           </motion.div>
         )}
@@ -176,4 +190,3 @@ export function MessageFeed({
 }
 
 export default MessageFeed
-

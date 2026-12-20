@@ -1,0 +1,102 @@
+---
+title: "Voice Recorder"
+description: "Active voice recording overlay with real-time audio waveform frequencies, timer, and playback controls."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/attachments/voice-recorder.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Voice Recorder"
+  registryName="voice-recorder"
+  targetPath="components/chat/main/attachments/voice-recorder.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/voice-recorder.md"
+/>
+
+## Usage
+
+Import and render `VoiceRecorder` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### VoiceRecorder
+
+<PropsTable
+  items={[
+  {
+    "name": "isRecording",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required isRecording prop."
+  },
+  {
+    "name": "isPaused",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required isPaused prop."
+  },
+  {
+    "name": "recordingSeconds",
+    "type": "number",
+    "typeDetail": "number",
+    "description": "Required recordingSeconds prop."
+  },
+  {
+    "name": "liveFrequencies",
+    "type": "number[]",
+    "typeDetail": "number[]",
+    "description": "Required liveFrequencies prop."
+  },
+  {
+    "name": "onPause",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onPause prop."
+  },
+  {
+    "name": "onResume",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onResume prop."
+  },
+  {
+    "name": "onCancel",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onCancel prop."
+  },
+  {
+    "name": "onSend",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onSend prop."
+  }
+]}
+/>

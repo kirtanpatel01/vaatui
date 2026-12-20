@@ -24,7 +24,10 @@ export function MentionAutocomplete({
   React.useEffect(() => {
     if (!open) return
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
         onClose()
       }
     }
@@ -56,7 +59,9 @@ export function MentionAutocomplete({
         setSelectedIndex((prev) => (prev + 1) % filteredMembers.length)
       } else if (e.key === "ArrowUp") {
         e.preventDefault()
-        setSelectedIndex((prev) => (prev - 1 + filteredMembers.length) % filteredMembers.length)
+        setSelectedIndex(
+          (prev) => (prev - 1 + filteredMembers.length) % filteredMembers.length
+        )
       } else if (e.key === "Enter" || e.key === "Tab") {
         e.preventDefault()
         if (filteredMembers[selectedIndex]) {
@@ -77,14 +82,14 @@ export function MentionAutocomplete({
   return (
     <div
       ref={containerRef}
-      className="absolute bottom-full left-12 mb-2 w-64 rounded-2xl border border-border/80 bg-popover p-1.5 shadow-xl z-50"
+      className="absolute bottom-full left-12 z-50 mb-2 w-64 rounded-2xl border border-border/80 bg-popover p-1.5 shadow-xl"
     >
-      <div className="px-2 py-1 text-sm font-semibold tracking-wider text-muted-foreground flex items-center gap-1 border-b border-border/40 mb-1">
+      <div className="mb-1 flex items-center gap-1 border-b border-border/40 px-2 py-1 text-sm font-semibold tracking-wider text-muted-foreground">
         <IconAt className="size-3 text-primary" />
         <span>Mention member</span>
       </div>
 
-      <div className="max-h-48 overflow-y-auto space-y-0.5 no-scrollbar">
+      <div className="no-scrollbar max-h-48 space-y-0.5 overflow-y-auto">
         {filteredMembers.map((member, idx) => {
           const isSelected = idx === selectedIndex
 
@@ -95,20 +100,20 @@ export function MentionAutocomplete({
               onClick={() => onSelectMember(member)}
               onMouseEnter={() => setSelectedIndex(idx)}
               className={cn(
-                "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left text-sm transition-colors cursor-pointer select-none",
+                "flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left text-sm transition-colors select-none",
                 isSelected
-                  ? "bg-accent text-accent-foreground font-medium"
+                  ? "bg-accent font-medium text-accent-foreground"
                   : "text-foreground hover:bg-muted/60"
               )}
             >
-              <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">
+              <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
                 {member.name[0]}
               </div>
 
               <span className="flex-1 truncate">{member.name}</span>
 
               {member.role === "admin" && (
-                <span className="text-sm text-muted-foreground bg-muted px-1.5 py-0.5 rounded-md font-mono">
+                <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm text-muted-foreground">
                   admin
                 </span>
               )}
@@ -121,4 +126,3 @@ export function MentionAutocomplete({
 }
 
 export default MentionAutocomplete
-

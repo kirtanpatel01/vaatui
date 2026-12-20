@@ -53,13 +53,13 @@ export function ContactInfoCard({
   }
 
   return (
-    <div className="p-4 space-y-4 text-sm">
+    <div className="space-y-4 p-4 text-sm">
       {/* About / Bio */}
       <div>
-        <span className="text-sm font-semibold tracking-wider text-muted-foreground block mb-1">
+        <span className="mb-1 block text-sm font-semibold tracking-wider text-muted-foreground">
           About
         </span>
-        <p className="text-foreground leading-relaxed">
+        <p className="leading-relaxed text-foreground">
           {contact.bio || "Hey there! I am using VaatUI."}
         </p>
       </div>
@@ -68,22 +68,26 @@ export function ContactInfoCard({
 
       {/* Phone & Username with One-Click Copy */}
       <div className="space-y-2.5">
-        <span className="text-sm font-semibold tracking-wider text-muted-foreground block">
+        <span className="block text-sm font-semibold tracking-wider text-muted-foreground">
           Contact Info
         </span>
 
         {contact.phone && (
-          <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-muted/40 border border-border/50">
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-border/50 bg-muted/40 p-2">
             <div className="min-w-0">
-              <span className="text-xs text-muted-foreground block leading-none">Phone</span>
-              <span className="font-medium text-foreground text-sm mt-0.5 block truncate">
+              <span className="block text-xs leading-none text-muted-foreground">
+                Phone
+              </span>
+              <span className="mt-0.5 block truncate text-sm font-medium text-foreground">
                 {contact.phone}
               </span>
             </div>
             <button
               type="button"
-              onClick={() => handleCopyText(contact.phone!, "phone", "Phone number")}
-              className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+              onClick={() =>
+                handleCopyText(contact.phone!, "phone", "Phone number")
+              }
+              className="cursor-pointer rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               title="Copy phone"
             >
               {copiedKey === "phone" ? (
@@ -96,17 +100,21 @@ export function ContactInfoCard({
         )}
 
         {contact.username && (
-          <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-muted/40 border border-border/50">
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-border/50 bg-muted/40 p-2">
             <div className="min-w-0">
-              <span className="text-xs text-muted-foreground block leading-none">Username</span>
-              <span className="font-medium text-foreground text-sm mt-0.5 block truncate">
+              <span className="block text-xs leading-none text-muted-foreground">
+                Username
+              </span>
+              <span className="mt-0.5 block truncate text-sm font-medium text-foreground">
                 {contact.username}
               </span>
             </div>
             <button
               type="button"
-              onClick={() => handleCopyText(contact.username!, "username", "Username")}
-              className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+              onClick={() =>
+                handleCopyText(contact.username!, "username", "Username")
+              }
+              className="cursor-pointer rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               title="Copy username"
             >
               {copiedKey === "username" ? (
@@ -124,11 +132,11 @@ export function ContactInfoCard({
         <>
           <Separator />
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="mb-2 flex items-center justify-between">
               <span className="text-sm font-semibold tracking-wider text-muted-foreground">
                 Groups in Common
               </span>
-              <span className="text-sm font-bold px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground">
+              <span className="py-0.2 rounded-full bg-muted px-1.5 text-sm font-bold text-muted-foreground">
                 {mutualGroups.length}
               </span>
             </div>
@@ -138,22 +146,22 @@ export function ContactInfoCard({
                 <div
                   key={group.id}
                   onClick={() => onSelectGroup(group)}
-                  className="flex items-center justify-between gap-2.5 p-2 rounded-lg hover:bg-muted/60 transition-colors cursor-pointer border border-transparent hover:border-border/60"
+                  className="flex cursor-pointer items-center justify-between gap-2.5 rounded-lg border border-transparent p-2 transition-colors hover:border-border/60 hover:bg-muted/60"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground text-sm font-semibold">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold text-muted-foreground">
                       <IconUsers className="size-4" />
                     </div>
                     <div className="min-w-0">
-                      <span className="font-medium text-sm text-foreground block truncate">
+                      <span className="block truncate text-sm font-medium text-foreground">
                         {group.name}
                       </span>
-                      <span className="text-xs text-muted-foreground block truncate">
+                      <span className="block truncate text-xs text-muted-foreground">
                         {group.members?.length || 0} members
                       </span>
                     </div>
                   </div>
-                  <IconExternalLink className="size-3.5 text-muted-foreground shrink-0 opacity-60" />
+                  <IconExternalLink className="size-3.5 shrink-0 text-muted-foreground opacity-60" />
                 </div>
               ))}
             </div>
@@ -168,20 +176,26 @@ export function ContactInfoCard({
           type="button"
           onClick={onToggleBlock}
           className={cn(
-            "w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer",
+            "flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
             isBlocked
               ? "text-primary hover:bg-primary/10"
               : "text-destructive hover:bg-destructive/10"
           )}
         >
-          {isBlocked ? <IconUserCheck className="size-4" /> : <IconUserX className="size-4" />}
-          <span>{isBlocked ? `Unblock ${contact.name}` : `Block ${contact.name}`}</span>
+          {isBlocked ? (
+            <IconUserCheck className="size-4" />
+          ) : (
+            <IconUserX className="size-4" />
+          )}
+          <span>
+            {isBlocked ? `Unblock ${contact.name}` : `Block ${contact.name}`}
+          </span>
         </button>
 
         <button
           type="button"
           onClick={handleClearChat}
-          className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+          className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10"
         >
           <IconTrash className="size-4" />
           <span>Clear Chat History</span>

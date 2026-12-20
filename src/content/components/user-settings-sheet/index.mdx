@@ -1,0 +1,66 @@
+---
+title: "User Settings"
+description: "Comprehensive settings sheet covering Profile, Appearance (Dark/Light mode), and Privacy."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/settings/user-settings-sheet.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="User Settings"
+  registryName="user-settings-sheet"
+  targetPath="components/chat/sidebar/settings/user-settings-sheet.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/user-settings-sheet.md"
+/>
+
+## Usage
+
+Import and render `UserSettingsSheet` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2,27]}
+/>
+
+## API reference
+
+### UserSettingsSheet
+
+<PropsTable
+  items={[
+  {
+    "name": "open",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required open prop."
+  },
+  {
+    "name": "onOpenChange",
+    "type": "(open: boolean) => void",
+    "typeDetail": "(open: boolean) => void",
+    "description": "Required onOpenChange prop."
+  }
+]}
+/>

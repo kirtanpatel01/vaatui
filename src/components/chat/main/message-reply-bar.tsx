@@ -20,23 +20,23 @@ export function MessageReplyBar({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-2 rounded-xl bg-secondary/80 border border-border/40 px-3 py-1.5 text-xs animate-in fade-in-0 slide-in-from-bottom-1 duration-150",
+        "flex animate-in items-center justify-between gap-2 rounded-xl border border-border/40 bg-secondary/80 px-3 py-1.5 text-xs duration-150 fade-in-0 slide-in-from-bottom-1",
         className
       )}
       {...props}
     >
-      <div className="flex-1 min-w-0 border-l-2 border-primary pl-2">
-        <span className="font-semibold text-primary block leading-tight">
+      <div className="min-w-0 flex-1 border-l-2 border-primary pl-2">
+        <span className="block leading-tight font-semibold text-primary">
           {replyingTo.senderName}
         </span>
-        <span className="text-muted-foreground truncate block text-xs">
+        <span className="block truncate text-xs text-muted-foreground">
           {replyingTo.text}
         </span>
       </div>
       <button
         type="button"
         onClick={onCancel}
-        className="text-muted-foreground hover:text-foreground p-1 rounded-md cursor-pointer transition-colors"
+        className="cursor-pointer rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
         aria-label="Cancel reply"
         title="Cancel reply"
       >

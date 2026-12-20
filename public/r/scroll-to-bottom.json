@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-to-bottom",
+  "title": "Scroll Bottom",
+  "description": "Floating button to jump back to the latest message with an optional unread count badge.",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/message-feed/scroll-to-bottom-button.tsx",
+      "content": "import { IconChevronDown } from \"@tabler/icons-react\"\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"cn\"\n\nexport interface ScrollToBottomButtonProps {\n  visible?: boolean\n  unreadCount?: number\n  onClick?: () => void\n  className?: string\n}\n\nexport function ScrollToBottomButton({\n  visible = true,\n  unreadCount = 0,\n  onClick,\n  className,\n}: ScrollToBottomButtonProps) {\n  if (!visible) return null\n\n  return (\n    <Button\n      type=\"button\"\n      variant=\"secondary\"\n      size=\"icon\"\n      onClick={onClick}\n      aria-label=\"Scroll to bottom\"\n      className={cn(\n        \"relative rounded-full shadow-md border border-border/60 bg-background hover:bg-accent active:scale-[0.97] transition-all duration-100 cursor-pointer\",\n        className\n      )}\n    >\n      <IconChevronDown className=\"size-4\" />\n      {unreadCount > 0 && (\n        <span className=\"absolute -top-1.5 -right-1.5 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground leading-none\">\n          {unreadCount > 99 ? \"99+\" : unreadCount}\n        </span>\n      )}\n    </Button>\n  )\n}\n\nexport default ScrollToBottomButton\n",
+      "type": "registry:component",
+      "target": "components/chat/main/message-feed/scroll-to-bottom-button.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

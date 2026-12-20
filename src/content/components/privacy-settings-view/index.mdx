@@ -1,0 +1,60 @@
+---
+title: "Privacy Settings"
+description: "Blocked contacts management view."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/settings/privacy-settings-view.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Privacy Settings"
+  registryName="privacy-settings-view"
+  targetPath="components/chat/sidebar/settings/privacy-settings-view.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react"]}
+  includeCnHelper={false}
+  docPath="/components/privacy-settings-view.md"
+/>
+
+## Usage
+
+Import and render `PrivacySettingsView` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### PrivacySettingsView
+
+<PropsTable
+  items={[
+  {
+    "name": "onBack",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onBack prop."
+  }
+]}
+/>

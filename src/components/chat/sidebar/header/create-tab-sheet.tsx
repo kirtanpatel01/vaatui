@@ -107,17 +107,17 @@ export function CreateTabSheet({
       className={cn(
         "absolute inset-0 z-30 flex flex-col rounded-xl bg-popover text-popover-foreground shadow-xl transition-all duration-200 ease-in-out",
         open
-          ? "pointer-events-auto opacity-100 translate-y-0"
-          : "pointer-events-none opacity-0 -translate-y-4"
+          ? "pointer-events-auto translate-y-0 opacity-100"
+          : "pointer-events-none -translate-y-4 opacity-0"
       )}
     >
       {/* Header */}
-      <div className="relative flex items-center justify-between border-b p-4 pb-3 shrink-0">
+      <div className="relative flex shrink-0 items-center justify-between border-b p-4 pb-3">
         <div>
-          <h3 className="font-heading text-base font-medium text-foreground leading-none">
+          <h3 className="font-heading text-base leading-none font-medium text-foreground">
             New Filter Tab
           </h3>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="mt-1 text-sm text-muted-foreground">
             Select conversations for this tab.
           </p>
         </div>
@@ -135,11 +135,17 @@ export function CreateTabSheet({
       </div>
 
       {/* Form Content */}
-      <form onSubmit={handleSubmit} className="flex flex-1 flex-col justify-between overflow-hidden">
-        <ScrollArea className="flex-1 min-h-0">
-          <div className="p-4 space-y-4">
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-1 flex-col justify-between overflow-hidden"
+      >
+        <ScrollArea className="min-h-0 flex-1">
+          <div className="space-y-4 p-4">
             <div className="space-y-1.5">
-              <label htmlFor="tab-name-input" className="text-sm font-medium text-foreground">
+              <label
+                htmlFor="tab-name-input"
+                className="text-sm font-medium text-foreground"
+              >
                 Tab Name
               </label>
               <Input
@@ -165,9 +171,11 @@ export function CreateTabSheet({
                         : new Set(contacts.map((c) => c.id))
                     )
                   }
-                  className="text-sm text-primary hover:underline font-medium cursor-pointer"
+                  className="cursor-pointer text-sm font-medium text-primary hover:underline"
                 >
-                  {selectedIds.size === contacts.length ? "Deselect All" : "Select All"}
+                  {selectedIds.size === contacts.length
+                    ? "Deselect All"
+                    : "Select All"}
                 </button>
               </div>
 
@@ -180,10 +188,10 @@ export function CreateTabSheet({
                       type="button"
                       onClick={() => toggleContact(contact.id)}
                       className={cn(
-                        "flex w-full items-center gap-2.5 rounded-xl p-2 text-left transition-colors select-none cursor-pointer",
+                        "flex w-full cursor-pointer items-center gap-2.5 rounded-xl p-2 text-left transition-colors select-none",
                         isSelected
                           ? "bg-secondary"
-                          : "hover:bg-muted/60 text-muted-foreground"
+                          : "text-muted-foreground hover:bg-muted/60"
                       )}
                     >
                       <Checkbox
@@ -202,9 +210,11 @@ export function CreateTabSheet({
                         )}
                       </div>
 
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm text-foreground truncate">{contact.name}</p>
-                        <p className="text-sm text-muted-foreground truncate">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm text-foreground">
+                          {contact.name}
+                        </p>
+                        <p className="truncate text-sm text-muted-foreground">
                           {contact.lastMessage.text}
                         </p>
                       </div>
@@ -217,7 +227,7 @@ export function CreateTabSheet({
         </ScrollArea>
 
         {/* Footer Actions */}
-        <div className="flex justify-end gap-2 border-t p-4 shrink-0 bg-popover">
+        <div className="flex shrink-0 justify-end gap-2 border-t bg-popover p-4">
           <Button
             type="button"
             variant="secondary"

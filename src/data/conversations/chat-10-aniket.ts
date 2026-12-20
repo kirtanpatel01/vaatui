@@ -45,4 +45,3 @@ export const chat10Messages: ChatMessage[] = [
     status: "sent",
   },
 ]
-

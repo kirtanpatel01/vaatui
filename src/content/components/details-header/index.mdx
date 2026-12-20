@@ -1,0 +1,79 @@
+---
+title: "Details Header"
+description: "Top header bar for the chat details panel with close action."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/details/details-header.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Details Header"
+  registryName="details-header"
+  targetPath="components/chat/details/details-header.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react"]}
+  includeCnHelper={false}
+  docPath="/components/details-header.md"
+/>
+
+## Usage
+
+Import and render `DetailsHeader` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,7]}
+/>
+
+## API reference
+
+### DetailsHeader
+
+<PropsTable
+  items={[
+  {
+    "name": "type",
+    "type": "ChatType",
+    "typeDetail": "ChatType",
+    "description": "Required type prop."
+  },
+  {
+    "name": "onClose",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onClose prop."
+  },
+  {
+    "name": "view",
+    "type": "\"overview\" | \"media\"",
+    "typeDetail": "\"overview\" | \"media\" | undefined",
+    "defaultValue": "\"overview\"",
+    "description": "Optional view prop."
+  },
+  {
+    "name": "onBack",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onBack prop."
+  }
+]}
+/>

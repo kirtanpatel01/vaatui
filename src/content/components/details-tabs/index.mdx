@@ -1,0 +1,98 @@
+---
+title: "Media Tabs"
+description: "Categorized media browser tabs grouping Photos, Documents, and Extracted Links."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/details/tabs/details-tabs.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Media Tabs"
+  registryName="details-tabs"
+  targetPath="components/chat/details/tabs/details-tabs.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","motion","cn"]}
+  includeCnHelper={true}
+  docPath="/components/details-tabs.md"
+/>
+
+## Usage
+
+Import and render `DetailsTabs` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,9]}
+/>
+
+## API reference
+
+### DetailsTabs
+
+<PropsTable
+  items={[
+  {
+    "name": "mediaMessages",
+    "type": "ChatMessage[]",
+    "typeDetail": "ChatMessage[]",
+    "description": "Required mediaMessages prop."
+  },
+  {
+    "name": "fileMessages",
+    "type": "ChatMessage[]",
+    "typeDetail": "ChatMessage[]",
+    "description": "Required fileMessages prop."
+  },
+  {
+    "name": "links",
+    "type": "ExtractedLinkItem[]",
+    "typeDetail": "ExtractedLinkItem[]",
+    "description": "Required links prop."
+  },
+  {
+    "name": "onSelectMedia",
+    "type": "(msg: ChatMessage) => void",
+    "typeDetail": "(msg: ChatMessage) => void",
+    "description": "Required onSelectMedia prop."
+  },
+  {
+    "name": "defaultTab",
+    "type": "\"photos\" | \"files\" | \"links\"",
+    "typeDetail": "\"photos\" | \"files\" | \"links\" | undefined",
+    "defaultValue": "\"photos\"",
+    "description": "Optional defaultTab prop."
+  },
+  {
+    "name": "hideSectionHeader",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "defaultValue": "false",
+    "description": "Optional hideSectionHeader prop."
+  },
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  }
+]}
+/>

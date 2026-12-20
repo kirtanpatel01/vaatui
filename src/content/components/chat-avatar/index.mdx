@@ -1,0 +1,97 @@
+---
+title: "Avatar"
+description: "Universal avatar with size variants, online status dot, and fallback badges."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/ui/chat-avatar.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Avatar"
+  registryName="chat-avatar"
+  targetPath="components/chat/ui/chat-avatar.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","class-variance-authority","cn"]}
+  includeCnHelper={true}
+  docPath="/components/chat-avatar.md"
+/>
+
+## Usage
+
+Import and render `ChatAvatar` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,7]}
+/>
+
+## API reference
+
+### ChatAvatar
+
+<PropsTable
+  items={[
+  {
+    "name": "contact",
+    "type": "Partial<UserProfile>",
+    "typeDetail": "Partial<UserProfile> | undefined",
+    "description": "Optional contact prop."
+  },
+  {
+    "name": "src",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional src prop."
+  },
+  {
+    "name": "alt",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional alt prop."
+  },
+  {
+    "name": "name",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional name prop."
+  },
+  {
+    "name": "type",
+    "type": "ContactType",
+    "typeDetail": "ContactType | undefined",
+    "description": "Optional type prop."
+  },
+  {
+    "name": "isOnline",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "description": "Optional isOnline prop."
+  },
+  {
+    "name": "showStatus",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "defaultValue": "false",
+    "description": "Optional showStatus prop."
+  }
+]}
+/>

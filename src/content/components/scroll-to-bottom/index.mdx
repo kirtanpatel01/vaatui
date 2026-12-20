@@ -1,0 +1,80 @@
+---
+title: "Scroll Bottom"
+description: "Floating button to jump back to the latest message with an optional unread count badge."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/message-feed/scroll-to-bottom-button.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Scroll Bottom"
+  registryName="scroll-to-bottom"
+  targetPath="components/chat/main/message-feed/scroll-to-bottom-button.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/scroll-to-bottom.md"
+/>
+
+## Usage
+
+Import and render `ScrollToBottomButton` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,5]}
+/>
+
+## API reference
+
+### ScrollToBottomButton
+
+<PropsTable
+  items={[
+  {
+    "name": "visible",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "defaultValue": "true",
+    "description": "Optional visible prop."
+  },
+  {
+    "name": "unreadCount",
+    "type": "number",
+    "typeDetail": "number | undefined",
+    "defaultValue": "0",
+    "description": "Optional unreadCount prop."
+  },
+  {
+    "name": "onClick",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onClick prop."
+  },
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  }
+]}
+/>

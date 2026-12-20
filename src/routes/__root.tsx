@@ -56,7 +56,9 @@ export const Route = createRootRoute({
   notFoundComponent: () => (
     <main className="container mx-auto p-4 pt-16 text-center">
       <h1 className="text-4xl font-bold">404</h1>
-      <p className="text-muted-foreground mt-2">The requested page could not be found.</p>
+      <p className="mt-2 text-muted-foreground">
+        The requested page could not be found.
+      </p>
     </main>
   ),
   shellComponent: RootDocument,
@@ -73,9 +75,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           <QueryClientProvider client={queryClient}>
             <div className="flex min-h-screen flex-col bg-background text-foreground">
               <SiteHeader />
-              <div className="flex-1 min-h-0 flex flex-col">
-                {children}
-              </div>
+              <div className="flex min-h-0 flex-1 flex-col">{children}</div>
             </div>
           </QueryClientProvider>
           <Toaster />

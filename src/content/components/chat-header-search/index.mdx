@@ -1,0 +1,110 @@
+---
+title: "Header Search"
+description: "Animated expanding search bar with match counter (`x/y`) and previous/next navigation."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/chat-header-search.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Header Search"
+  registryName="chat-header-search"
+  targetPath="components/chat/main/chat-header-search.tsx"
+  sourceCode={sourceCode}
+  dependencies={["motion","@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/chat-header-search.md"
+/>
+
+## Usage
+
+Import and render `ChatHeaderSearch` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2,36]}
+/>
+
+## API reference
+
+### ChatHeaderSearch
+
+<PropsTable
+  items={[
+  {
+    "name": "isSearchOpen",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required isSearchOpen prop."
+  },
+  {
+    "name": "onToggleSearch",
+    "type": "(open: boolean) => void",
+    "typeDetail": "(open: boolean) => void | undefined",
+    "description": "Optional onToggleSearch prop."
+  },
+  {
+    "name": "searchQuery",
+    "type": "string",
+    "typeDetail": "string",
+    "description": "Required searchQuery prop."
+  },
+  {
+    "name": "onSearchQueryChange",
+    "type": "(query: string) => void",
+    "typeDetail": "(query: string) => void | undefined",
+    "description": "Optional onSearchQueryChange prop."
+  },
+  {
+    "name": "searchMatchCount",
+    "type": "number",
+    "typeDetail": "number | undefined",
+    "defaultValue": "0",
+    "description": "Optional searchMatchCount prop."
+  },
+  {
+    "name": "searchMatchIndex",
+    "type": "number",
+    "typeDetail": "number | undefined",
+    "defaultValue": "0",
+    "description": "Optional searchMatchIndex prop."
+  },
+  {
+    "name": "onNextMatch",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onNextMatch prop."
+  },
+  {
+    "name": "onPrevMatch",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onPrevMatch prop."
+  },
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  }
+]}
+/>

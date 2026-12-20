@@ -93,7 +93,8 @@ export const chat2Messages: ChatMessage[] = [
     status: "read",
     attachment: {
       type: "photo",
-      thumbnailUrl: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&auto=format&fit=crop&q=80",
+      thumbnailUrl:
+        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&auto=format&fit=crop&q=80",
       fileName: "ui_dev_preview.png",
       fileSize: "2.8 MB",
     },
@@ -337,9 +338,11 @@ export const chat2Messages: ChatMessage[] = [
       link: {
         url: "https://maps.google.com/?q=Riverside+Art+Cafe",
         title: "Riverside Art Cafe & Bakery",
-        description: "Artisan espresso, sunset views, wood-fired sourdough pizzas & live acoustic evenings.",
+        description:
+          "Artisan espresso, sunset views, wood-fired sourdough pizzas & live acoustic evenings.",
         domain: "maps.google.com",
-        image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&auto=format&fit=crop&q=80",
+        image:
+          "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&auto=format&fit=crop&q=80",
       },
     },
     reactions: [{ emoji: "😍", count: 2 }],
@@ -364,7 +367,10 @@ export const chat2Messages: ChatMessage[] = [
     timestamp: "10:26 am",
     date: "Today",
     isSentByMe: false,
-    reactions: [{ emoji: "🤝", count: 1 }, { emoji: "🎉", count: 1 }],
+    reactions: [
+      { emoji: "🤝", count: 1 },
+      { emoji: "🎉", count: 1 },
+    ],
   },
   {
     id: "shreya_118",

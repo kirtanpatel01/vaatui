@@ -1,7 +1,11 @@
 import * as React from "react"
 import data from "@emoji-mart/data"
 import Picker from "@emoji-mart/react"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import {
   IconArrowBackUp,
   IconCopy,
@@ -18,7 +22,8 @@ export interface MessageActionButtonsProps {
   isSentByMe: boolean
   isStarred?: boolean
   isPinned?: boolean
-  contentType?: "text" | "photo" | "audio" | "file" | "video" | "location" | string
+  contentType?:
+    "text" | "photo" | "audio" | "file" | "video" | "location" | string
   onReply?: () => void
   onCopy?: () => void
   onForward?: () => void
@@ -79,7 +84,7 @@ export function MessageActionButtons({
             <button
               type="button"
               className={cn(
-                "flex size-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer",
+                "flex size-7 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-all hover:bg-muted hover:text-foreground",
                 emojiOpen && "bg-muted text-foreground"
               )}
               title="Add reaction"
@@ -94,7 +99,7 @@ export function MessageActionButtons({
           side="top"
           align={isSentByMe ? "end" : "start"}
           sideOffset={8}
-          className="w-auto p-0 border-0 shadow-2xl bg-transparent overflow-hidden rounded-2xl select-none duration-75 data-[state=open]:duration-75 data-[state=closed]:duration-50"
+          className="w-auto overflow-hidden rounded-2xl border-0 bg-transparent p-0 shadow-2xl duration-75 select-none data-[state=closed]:duration-50 data-[state=open]:duration-75"
         >
           <Picker
             data={data}
@@ -123,7 +128,7 @@ export function MessageActionButtons({
             <button
               type="button"
               className={cn(
-                "flex size-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer",
+                "flex size-7 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-all hover:bg-muted hover:text-foreground",
                 moreOpen && "bg-muted text-foreground"
               )}
               title="More options"
@@ -138,7 +143,7 @@ export function MessageActionButtons({
           side="top"
           align={isSentByMe ? "end" : "start"}
           sideOffset={6}
-          className="w-44 p-1.5 select-none flex flex-col gap-0.5"
+          className="flex w-44 flex-col gap-0.5 p-1.5 select-none"
         >
           <button
             type="button"
@@ -146,7 +151,7 @@ export function MessageActionButtons({
               setMoreOpen(false)
               onReply?.()
             }}
-            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-popover-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-popover-foreground transition-colors hover:bg-muted"
           >
             <IconArrowBackUp className="size-4 text-muted-foreground" />
             <span>Reply</span>
@@ -160,10 +165,12 @@ export function MessageActionButtons({
                 setMoreOpen(false)
                 onCopy()
               }}
-              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-popover-foreground hover:bg-muted transition-colors cursor-pointer"
+              className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-popover-foreground transition-colors hover:bg-muted"
             >
               <IconCopy className="size-4 text-muted-foreground" />
-              <span>{contentType === "photo" ? "Copy image" : "Copy text"}</span>
+              <span>
+                {contentType === "photo" ? "Copy image" : "Copy text"}
+              </span>
             </button>
           )}
 
@@ -173,7 +180,7 @@ export function MessageActionButtons({
               setMoreOpen(false)
               onForward?.()
             }}
-            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-popover-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-popover-foreground transition-colors hover:bg-muted"
           >
             <IconArrowForwardUp className="size-4 text-muted-foreground" />
             <span>Forward</span>
@@ -185,9 +192,16 @@ export function MessageActionButtons({
               setMoreOpen(false)
               onStar?.()
             }}
-            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-popover-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-popover-foreground transition-colors hover:bg-muted"
           >
-            <IconStar className={cn("size-4", isStarred ? "text-starred fill-starred" : "text-muted-foreground")} />
+            <IconStar
+              className={cn(
+                "size-4",
+                isStarred
+                  ? "fill-starred text-starred"
+                  : "text-muted-foreground"
+              )}
+            />
             <span>{isStarred ? "Unstar" : "Star"}</span>
           </button>
 
@@ -197,13 +211,18 @@ export function MessageActionButtons({
               setMoreOpen(false)
               onPin?.()
             }}
-            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-popover-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-popover-foreground transition-colors hover:bg-muted"
           >
-            <IconPin className={cn("size-4", isPinned ? "text-primary fill-primary" : "text-muted-foreground")} />
+            <IconPin
+              className={cn(
+                "size-4",
+                isPinned ? "fill-primary text-primary" : "text-muted-foreground"
+              )}
+            />
             <span>{isPinned ? "Unpin" : "Pin"}</span>
           </button>
 
-          <div className="h-px bg-border/40 my-1 -mx-0.5" />
+          <div className="-mx-0.5 my-1 h-px bg-border/40" />
 
           <button
             type="button"
@@ -211,7 +230,7 @@ export function MessageActionButtons({
               setMoreOpen(false)
               onDelete?.()
             }}
-            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs text-destructive transition-colors hover:bg-destructive/10"
           >
             <IconTrash className="size-4" />
             <span>Delete</span>

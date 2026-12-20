@@ -15,7 +15,8 @@ export interface VoiceNoteBubbleProps {
 // Generate realistic simulated voice audio tone using Web Audio API when no audio file URL is attached
 function createSimulatedAudioTone(durationSec: number) {
   try {
-    const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext
+    const AudioContextClass =
+      window.AudioContext || (window as any).webkitAudioContext
     if (!AudioContextClass) return null
     const ctx = new AudioContextClass()
     const sampleRate = ctx.sampleRate
@@ -27,7 +28,9 @@ function createSimulatedAudioTone(durationSec: number) {
     for (let i = 0; i < frameCount; i++) {
       const t = i / sampleRate
       // Modulation frequency creating vocal formant effect
-      const formant = Math.sin(2 * Math.PI * 220 * t) * 0.4 + Math.sin(2 * Math.PI * 440 * t) * 0.2
+      const formant =
+        Math.sin(2 * Math.PI * 220 * t) * 0.4 +
+        Math.sin(2 * Math.PI * 440 * t) * 0.2
       const envelope = Math.sin((Math.PI * i) / frameCount)
       channelData[i] = formant * envelope * 0.25
     }
@@ -92,8 +95,8 @@ function audioBufferToWavBlob(buffer: AudioBuffer): Blob {
 }
 
 const DEFAULT_BARS = [
-  40, 65, 85, 30, 95, 70, 50, 80, 100, 60, 45, 90, 75, 55, 35, 70, 85,
-  60, 40, 75, 90, 50, 65, 45, 80, 55, 30,
+  40, 65, 85, 30, 95, 70, 50, 80, 100, 60, 45, 90, 75, 55, 35, 70, 85, 60, 40,
+  75, 90, 50, 65, 45, 80, 55, 30,
 ]
 
 export function VoiceNoteBubble({
@@ -129,7 +132,10 @@ export function VoiceNoteBubble({
   // Cleanup blob URL on unmount
   React.useEffect(() => {
     return () => {
-      if (syntheticUrlRef.current && syntheticUrlRef.current.startsWith("blob:")) {
+      if (
+        syntheticUrlRef.current &&
+        syntheticUrlRef.current.startsWith("blob:")
+      ) {
         URL.revokeObjectURL(syntheticUrlRef.current)
       }
     }
@@ -178,7 +184,10 @@ export function VoiceNoteBubble({
       setIsPlaying(false)
     } else {
       audio.playbackRate = playbackRate
-      audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false))
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false))
     }
   }
 
@@ -208,10 +217,10 @@ export function VoiceNoteBubble({
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-2xl px-3.5 py-2.5 min-w-[230px] sm:min-w-[270px] select-none shadow-xs transition-colors",
+        "flex min-w-[230px] items-center gap-3 rounded-2xl px-3.5 py-2.5 shadow-xs transition-colors select-none sm:min-w-[270px]",
         isSentByMe
-          ? "bg-chat-bubble-sent text-chat-bubble-sent-foreground border border-border/80"
-          : "bg-chat-bubble-received text-chat-bubble-received-foreground border border-border/60"
+          ? "border border-border/80 bg-chat-bubble-sent text-chat-bubble-sent-foreground"
+          : "border border-border/60 bg-chat-bubble-received text-chat-bubble-received-foreground"
       )}
     >
       {/* Play / Pause Button */}
@@ -219,7 +228,7 @@ export function VoiceNoteBubble({
         type="button"
         onClick={togglePlay}
         className={cn(
-          "flex size-8 shrink-0 items-center justify-center rounded-full transition-transform cursor-pointer shadow-xs",
+          "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full shadow-xs transition-transform",
           isSentByMe
             ? "bg-chat-bubble-sent-foreground text-chat-bubble-sent hover:opacity-90"
             : "bg-foreground text-background hover:opacity-90"
@@ -236,7 +245,7 @@ export function VoiceNoteBubble({
       {/* Interactive Waveform Bars Scrubber */}
       <div
         onClick={handleSeek}
-        className="flex flex-1 items-center gap-0.75 h-6 cursor-pointer py-1 group/wave"
+        className="group/wave flex h-6 flex-1 cursor-pointer items-center gap-0.75 py-1"
         title="Click to seek"
       >
         {bars.map((h, i) => {
@@ -261,7 +270,7 @@ export function VoiceNoteBubble({
       </div>
 
       {/* Dynamic Duration or Current Timestamp */}
-      <span className="text-xs tabular-nums font-medium opacity-85 shrink-0 min-w-[28px] text-right">
+      <span className="min-w-[28px] shrink-0 text-right text-xs font-medium tabular-nums opacity-85">
         {isPlaying ? currentTimeStr : duration}
       </span>
 
@@ -270,10 +279,10 @@ export function VoiceNoteBubble({
         type="button"
         onClick={toggleSpeed}
         className={cn(
-          "rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums shrink-0 cursor-pointer transition-all",
+          "shrink-0 cursor-pointer rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums transition-all",
           isSentByMe
             ? "bg-chat-bubble-sent-foreground/15 text-chat-bubble-sent-foreground hover:bg-chat-bubble-sent-foreground/25"
-            : "bg-background/80 text-foreground border border-border/60 hover:bg-background"
+            : "border border-border/60 bg-background/80 text-foreground hover:bg-background"
         )}
         title="Toggle playback speed"
       >

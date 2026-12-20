@@ -25,7 +25,7 @@ export function PhotoAttachmentBubble({
 }: PhotoAttachmentBubbleProps) {
   return (
     <div
-      className={`flex flex-col max-w-[280px] rounded-2xl p-1 shadow-xs ${
+      className={`flex max-w-[280px] flex-col rounded-2xl p-1 shadow-xs ${
         isSentByMe
           ? "bg-primary text-primary-foreground"
           : "bg-secondary text-secondary-foreground"
@@ -40,20 +40,20 @@ export function PhotoAttachmentBubble({
             className="size-full object-cover transition-transform duration-300"
           />
         ) : (
-          <div className="size-full flex items-center justify-center text-muted-foreground text-2xl">
+          <div className="flex size-full items-center justify-center text-2xl text-muted-foreground">
             🖼️
           </div>
         )}
 
         {/* Gradient Overlay & Download Button */}
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-2 bg-gradient-to-t from-background/90 via-background/40 to-transparent text-foreground opacity-90 transition-opacity">
-          <span className="text-xs tabular-nums font-medium opacity-90 backdrop-blur-xs px-1.5 py-0.5 rounded-md bg-background/60">
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-background/90 via-background/40 to-transparent p-2 text-foreground opacity-90 transition-opacity">
+          <span className="rounded-md bg-background/60 px-1.5 py-0.5 text-xs font-medium tabular-nums opacity-90 backdrop-blur-xs">
             {fileSize}
           </span>
           <button
             type="button"
             onClick={onDownload}
-            className="flex size-6.5 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-md hover:bg-background border border-border/40 transition-colors cursor-pointer"
+            className="flex size-6.5 cursor-pointer items-center justify-center rounded-full border border-border/40 bg-background/80 text-foreground backdrop-blur-md transition-colors hover:bg-background"
             aria-label="Download image"
           >
             <IconDownload className="size-3.5" />
@@ -64,16 +64,22 @@ export function PhotoAttachmentBubble({
       {/* 2. Message Caption beneath the image inside the same bubble */}
       {caption ? (
         <div className="flex items-end justify-between gap-2 px-2 pt-1.5 pb-1 text-xs select-text">
-          <p className="whitespace-pre-wrap break-words leading-relaxed font-normal flex-1 min-w-0">
+          <p className="min-w-0 flex-1 leading-relaxed font-normal break-words whitespace-pre-wrap">
             {caption}
           </p>
           <div
-            className={`flex items-center gap-1 shrink-0 select-none ${
-              isSentByMe ? "text-primary-foreground/75" : "text-muted-foreground"
+            className={`flex shrink-0 items-center gap-1 select-none ${
+              isSentByMe
+                ? "text-primary-foreground/75"
+                : "text-muted-foreground"
             }`}
           >
-            <span className="text-xs tabular-nums leading-none tracking-tight">{timestamp}</span>
-            {isSentByMe && <DeliveryStatusIcon status={status} className="size-3" />}
+            <span className="text-xs leading-none tracking-tight tabular-nums">
+              {timestamp}
+            </span>
+            {isSentByMe && (
+              <DeliveryStatusIcon status={status} className="size-3" />
+            )}
           </div>
         </div>
       ) : (
@@ -82,8 +88,10 @@ export function PhotoAttachmentBubble({
             isSentByMe ? "text-primary-foreground/75" : "text-muted-foreground"
           }`}
         >
-          <span className="text-xs tabular-nums leading-none">{timestamp}</span>
-          {isSentByMe && <DeliveryStatusIcon status={status} className="size-3" />}
+          <span className="text-xs leading-none tabular-nums">{timestamp}</span>
+          {isSentByMe && (
+            <DeliveryStatusIcon status={status} className="size-3" />
+          )}
         </div>
       )}
     </div>
@@ -91,4 +99,3 @@ export function PhotoAttachmentBubble({
 }
 
 export default PhotoAttachmentBubble
-

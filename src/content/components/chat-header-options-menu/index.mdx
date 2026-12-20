@@ -1,0 +1,120 @@
+---
+title: "Header Menu"
+description: "Dropdown menu for muting notifications, viewing starred/pinned messages, exporting, clearing, or blocking."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/chat-header-options-menu.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Header Menu"
+  registryName="chat-header-options-menu"
+  targetPath="components/chat/main/chat-header-options-menu.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react"]}
+  includeCnHelper={false}
+  docPath="/components/chat-header-options-menu.md"
+/>
+
+## Usage
+
+Import and render `ChatHeaderOptionsMenu` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,10]}
+/>
+
+## API reference
+
+### ChatHeaderOptionsMenu
+
+<PropsTable
+  items={[
+  {
+    "name": "contact",
+    "type": "UserProfile",
+    "typeDetail": "UserProfile",
+    "description": "Required contact prop."
+  },
+  {
+    "name": "messages",
+    "type": "ChatMessage[]",
+    "typeDetail": "ChatMessage[]",
+    "description": "Required messages prop."
+  },
+  {
+    "name": "isMuted",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required isMuted prop."
+  },
+  {
+    "name": "isBlocked",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required isBlocked prop."
+  },
+  {
+    "name": "starredCount",
+    "type": "number",
+    "typeDetail": "number",
+    "description": "Required starredCount prop."
+  },
+  {
+    "name": "pinnedCount",
+    "type": "number",
+    "typeDetail": "number",
+    "description": "Required pinnedCount prop."
+  },
+  {
+    "name": "onToggleMute",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onToggleMute prop."
+  },
+  {
+    "name": "onToggleBlock",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onToggleBlock prop."
+  },
+  {
+    "name": "onClearMessages",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onClearMessages prop."
+  },
+  {
+    "name": "onOpenStarredModal",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onOpenStarredModal prop."
+  },
+  {
+    "name": "onOpenPinnedModal",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onOpenPinnedModal prop."
+  }
+]}
+/>

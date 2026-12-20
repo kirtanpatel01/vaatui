@@ -1,0 +1,90 @@
+---
+title: "Chat Context Menu"
+description: "Context menu for pinning, muting, marking unread, archiving, or deleting a chat."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/sidebar-item-context-menu.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Chat Context Menu"
+  registryName="sidebar-item-context-menu"
+  targetPath="components/chat/sidebar/sidebar-item-context-menu.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/sidebar-item-context-menu.md"
+/>
+
+## Usage
+
+Import and render `SidebarItemContextMenu` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,10]}
+/>
+
+## API reference
+
+### SidebarItemContextMenu
+
+<PropsTable
+  items={[
+  {
+    "name": "contact",
+    "type": "UserProfile",
+    "typeDetail": "UserProfile",
+    "description": "Required contact prop."
+  },
+  {
+    "name": "onTogglePin",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onTogglePin prop."
+  },
+  {
+    "name": "onToggleMute",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onToggleMute prop."
+  },
+  {
+    "name": "onToggleUnread",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onToggleUnread prop."
+  },
+  {
+    "name": "onToggleArchive",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onToggleArchive prop."
+  },
+  {
+    "name": "onDelete",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onDelete prop."
+  }
+]}
+/>

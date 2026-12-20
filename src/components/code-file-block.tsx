@@ -83,11 +83,7 @@ export function CodeFileBlock({
 
       {collapsible && expanded ? (
         <div className="flex justify-center border-t border-border/60 py-2">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setExpanded(false)}
-          >
+          <Button variant="ghost" size="sm" onClick={() => setExpanded(false)}>
             Collapse
             <IconChevronUp data-icon="inline-end" />
           </Button>

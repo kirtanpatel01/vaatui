@@ -15,7 +15,9 @@ export interface AppearanceSettingsViewProps {
   onBack: () => void
 }
 
-export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) {
+export function AppearanceSettingsView({
+  onBack,
+}: AppearanceSettingsViewProps) {
   const enterIsSend = useChatStore((s) => s.enterIsSend)
   const setEnterIsSend = useChatStore((s) => s.setEnterIsSend)
   const { theme, setTheme } = useTheme()
@@ -30,14 +32,14 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
   }
 
   return (
-    <div className="flex flex-col h-full bg-background text-foreground select-none">
+    <div className="flex h-full flex-col bg-background text-foreground select-none">
       {/* Header */}
-      <div className="flex h-14 shrink-0 items-center gap-2 px-4 border-b border-border/60 bg-muted/20">
+      <div className="flex h-14 shrink-0 items-center gap-2 border-b border-border/60 bg-muted/20 px-4">
         <Button
           variant="ghost"
           size="icon-xs"
           onClick={onBack}
-          className="text-muted-foreground hover:text-foreground cursor-pointer rounded-lg"
+          className="cursor-pointer rounded-lg text-muted-foreground hover:text-foreground"
           title="Back to Settings"
         >
           <IconArrowLeft className="size-4" />
@@ -48,10 +50,10 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto min-h-0 p-4 space-y-5 [scrollbar-width:thin]">
+      <div className="min-h-0 flex-1 [scrollbar-width:thin] space-y-5 overflow-y-auto p-4">
         {/* Theme Section */}
         <div>
-          <span className="text-sm font-semibold tracking-wider text-muted-foreground block mb-2">
+          <span className="mb-2 block text-sm font-semibold tracking-wider text-muted-foreground">
             Theme Mode
           </span>
           <div className="grid grid-cols-3 gap-2">
@@ -59,10 +61,10 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
               type="button"
               onClick={() => handleThemeChange("light")}
               className={cn(
-                "flex flex-col items-center justify-center gap-2 p-3 rounded-xl border text-center transition-all cursor-pointer",
+                "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-3 text-center transition-all",
                 theme === "light"
-                  ? "border-primary bg-primary/10 text-primary shadow-2xs font-medium"
-                  : "border-border/60 bg-card text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                  ? "border-primary bg-primary/10 font-medium text-primary shadow-2xs"
+                  : "border-border/60 bg-card text-muted-foreground hover:bg-muted/50 hover:text-foreground"
               )}
             >
               <IconSun className="size-5" />
@@ -73,10 +75,10 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
               type="button"
               onClick={() => handleThemeChange("dark")}
               className={cn(
-                "flex flex-col items-center justify-center gap-2 p-3 rounded-xl border text-center transition-all cursor-pointer",
+                "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-3 text-center transition-all",
                 theme === "dark"
-                  ? "border-primary bg-primary/10 text-primary shadow-2xs font-medium"
-                  : "border-border/60 bg-card text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                  ? "border-primary bg-primary/10 font-medium text-primary shadow-2xs"
+                  : "border-border/60 bg-card text-muted-foreground hover:bg-muted/50 hover:text-foreground"
               )}
             >
               <IconMoon className="size-5" />
@@ -87,10 +89,10 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
               type="button"
               onClick={() => handleThemeChange("system")}
               className={cn(
-                "flex flex-col items-center justify-center gap-2 p-3 rounded-xl border text-center transition-all cursor-pointer",
+                "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-3 text-center transition-all",
                 theme === "system"
-                  ? "border-primary bg-primary/10 text-primary shadow-2xs font-medium"
-                  : "border-border/60 bg-card text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                  ? "border-primary bg-primary/10 font-medium text-primary shadow-2xs"
+                  : "border-border/60 bg-card text-muted-foreground hover:bg-muted/50 hover:text-foreground"
               )}
             >
               <IconDeviceDesktop className="size-5" />
@@ -100,13 +102,16 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
         </div>
 
         {/* Enter to Send Toggle (Functional) */}
-        <div className="rounded-xl border border-border/60 bg-card p-3 shadow-2xs space-y-3">
+        <div className="space-y-3 rounded-xl border border-border/60 bg-card p-3 shadow-2xs">
           <div className="flex items-center justify-between gap-3">
-            <label htmlFor="enter-is-send" className="min-w-0 flex-1 cursor-pointer">
-              <span className="text-sm font-medium text-foreground block">
+            <label
+              htmlFor="enter-is-send"
+              className="min-w-0 flex-1 cursor-pointer"
+            >
+              <span className="block text-sm font-medium text-foreground">
                 Enter is send
               </span>
-              <span className="text-sm text-muted-foreground block mt-0.5">
+              <span className="mt-0.5 block text-sm text-muted-foreground">
                 {enterIsSend
                   ? "Press Enter to send message, Shift + Enter for a new line"
                   : "Press Enter for a new line, Ctrl + Enter to send message"}
@@ -118,7 +123,9 @@ export function AppearanceSettingsView({ onBack }: AppearanceSettingsViewProps) 
               onCheckedChange={(checked) => {
                 setEnterIsSend(checked)
                 toast.add({
-                  title: checked ? "Enter to Send Enabled" : "Enter to Send Disabled",
+                  title: checked
+                    ? "Enter to Send Enabled"
+                    : "Enter to Send Disabled",
                   description: checked
                     ? "Enter sends message"
                     : "Enter creates a new line, Ctrl+Enter sends",

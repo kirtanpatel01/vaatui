@@ -1,0 +1,85 @@
+---
+title: "Mention Menu"
+description: "Floating autocomplete menu for mentioning group members or @all."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/attachments/mention-autocomplete.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Mention Menu"
+  registryName="mention-autocomplete"
+  targetPath="components/chat/main/attachments/mention-autocomplete.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/mention-autocomplete.md"
+/>
+
+## Usage
+
+Import and render `MentionAutocomplete` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,7]}
+/>
+
+## API reference
+
+### MentionAutocomplete
+
+<PropsTable
+  items={[
+  {
+    "name": "open",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required open prop."
+  },
+  {
+    "name": "members",
+    "type": "GroupMember[]",
+    "typeDetail": "GroupMember[]",
+    "description": "Required members prop."
+  },
+  {
+    "name": "filterText",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "defaultValue": "\"\"",
+    "description": "Optional filterText prop."
+  },
+  {
+    "name": "onSelectMember",
+    "type": "(member: GroupMember) => void",
+    "typeDetail": "(member: GroupMember) => void",
+    "description": "Required onSelectMember prop."
+  },
+  {
+    "name": "onClose",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onClose prop."
+  }
+]}
+/>

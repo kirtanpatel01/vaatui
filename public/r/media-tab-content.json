@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-tab-content",
+  "title": "Media Grid",
+  "description": "Grid of shared photos and videos inside the details media tab.",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/details/tabs/media-tab-content.tsx",
+      "content": "import { IconPhotoOff, IconPlayerPlayFilled } from \"@tabler/icons-react\"\nimport { type ChatMessage } from \"@/data/mock-messages\"\n\nexport interface MediaTabContentProps {\n  mediaMessages: ChatMessage[]\n  onSelectMedia: (msg: ChatMessage) => void\n}\n\nexport function MediaTabContent({\n  mediaMessages,\n  onSelectMedia,\n}: MediaTabContentProps) {\n  if (mediaMessages.length === 0) {\n    return (\n      <div className=\"flex flex-col items-center justify-center py-8 text-center text-muted-foreground\">\n        <IconPhotoOff className=\"size-8 opacity-40 mb-1.5 stroke-[1.5]\" />\n        <p className=\"text-sm font-medium text-foreground\">No photos or videos</p>\n        <p className=\"text-sm opacity-75 max-w-[200px]\">\n          Media shared in this chat will appear here.\n        </p>\n      </div>\n    )\n  }\n\n  return (\n    <div className=\"grid grid-cols-3 gap-1.5\">\n      {mediaMessages.map((msg) => {\n        const isVideo = msg.attachment?.type === \"video\"\n        return (\n          <div\n            key={msg.id}\n            onClick={() => onSelectMedia(msg)}\n            className=\"group/thumb relative aspect-square w-full overflow-hidden rounded-lg bg-muted border border-border/50 cursor-pointer shadow-2xs hover:border-primary/60 transition-all duration-150\"\n          >\n            {msg.attachment?.thumbnailUrl ? (\n              <img\n                src={msg.attachment.thumbnailUrl}\n                alt={msg.attachment.fileName || \"Media thumbnail\"}\n                className=\"size-full object-cover transition-transform duration-200\"\n                loading=\"lazy\"\n              />\n            ) : (\n              <div className=\"size-full flex items-center justify-center text-muted-foreground text-xl\">\n                {isVideo ? \"🎥\" : \"🖼️\"}\n              </div>\n            )}\n\n            {/* Video overlay indicator */}\n            {isVideo && (\n              <div className=\"absolute inset-0 flex items-center justify-center bg-background/30 text-foreground\">\n                <div className=\"flex size-6 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-xs\">\n                  <IconPlayerPlayFilled className=\"size-3 ml-0.5\" />\n                </div>\n                {msg.attachment?.duration && (\n                  <span className=\"absolute bottom-1 right-1 px-1 py-0.2 rounded-xs bg-background/90 text-sm tabular-nums font-medium text-foreground\">\n                    {msg.attachment.duration}\n                  </span>\n                )}\n              </div>\n            )}\n\n            {/* Hover Overlay */}\n            <div className=\"absolute inset-0 bg-background/60 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-end p-1 text-foreground\">\n              <span className=\"text-sm truncate drop-shadow-xs font-medium\">\n                {msg.attachment?.fileSize || msg.timestamp}\n              </span>\n            </div>\n          </div>\n        )\n      })}\n    </div>\n  )\n}\n\nexport default MediaTabContent\n",
+      "type": "registry:component",
+      "target": "components/chat/details/tabs/media-tab-content.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

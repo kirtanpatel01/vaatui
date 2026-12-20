@@ -2,11 +2,7 @@ import * as React from "react"
 import { cn } from "cn"
 
 export type MessageDateSeparatorVariant =
-  | "pill"
-  | "divider"
-  | "frosted"
-  | "outline"
-  | "sticky"
+  "pill" | "divider" | "frosted" | "outline" | "sticky"
 
 export interface MessageDateSeparatorProps extends React.ComponentProps<"div"> {
   date: string
@@ -38,7 +34,7 @@ export function MessageDateSeparator({
 
       case "frosted":
         return (
-          <span className="inline-flex items-center rounded-full border border-border/40 bg-background/60 px-3.5 py-1 text-xs font-medium text-foreground/80 shadow-xs backdrop-blur-md select-none transition-colors">
+          <span className="inline-flex items-center rounded-full border border-border/40 bg-background/60 px-3.5 py-1 text-xs font-medium text-foreground/80 shadow-xs backdrop-blur-md transition-colors select-none">
             {date}
           </span>
         )
@@ -55,7 +51,7 @@ export function MessageDateSeparator({
       case "pill":
       default:
         return (
-          <span className="inline-flex items-center rounded-full bg-secondary/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-2xs backdrop-blur-xs select-none transition-all hover:bg-secondary">
+          <span className="inline-flex items-center rounded-full bg-secondary/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-2xs backdrop-blur-xs transition-all select-none hover:bg-secondary">
             {date}
           </span>
         )
@@ -65,9 +61,9 @@ export function MessageDateSeparator({
   return (
     <div
       className={cn(
-        "flex items-center justify-center my-2 select-none",
+        "my-2 flex items-center justify-center select-none",
         isSticky && "sticky top-2 z-10",
-        variant === "divider" && "w-full my-3",
+        variant === "divider" && "my-3 w-full",
         className
       )}
       {...props}

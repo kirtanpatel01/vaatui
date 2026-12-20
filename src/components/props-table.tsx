@@ -19,8 +19,8 @@ export interface PropsTableProps {
 
 export function PropsTable({ items, className }: PropsTableProps) {
   const shouldReduceMotion = useReducedMotion()
-  const [openItems, setOpenItems] = React.useState<Record<string, boolean>>(() =>
-    items.length > 0 ? { [items[0].name]: true } : {}
+  const [openItems, setOpenItems] = React.useState<Record<string, boolean>>(
+    () => (items.length > 0 ? { [items[0].name]: true } : {})
   )
 
   const toggle = (name: string) => {
@@ -68,7 +68,9 @@ export function PropsTable({ items, className }: PropsTableProps) {
                 </code>
                 <motion.span
                   animate={
-                    shouldReduceMotion ? undefined : { rotate: isOpen ? 180 : 0 }
+                    shouldReduceMotion
+                      ? undefined
+                      : { rotate: isOpen ? 180 : 0 }
                   }
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                   className="flex items-center justify-center text-muted-foreground"

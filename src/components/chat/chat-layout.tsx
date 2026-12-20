@@ -44,7 +44,7 @@ export function ChatLayout({ className }: ChatLayoutProps) {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 16 }}
                   transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  className="min-h-0 w-[320px] 2xl:w-[350px] shrink-0"
+                  className="min-h-0 w-[320px] shrink-0 2xl:w-[350px]"
                 >
                   <ChatDetails />
                 </motion.div>

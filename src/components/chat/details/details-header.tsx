@@ -26,19 +26,19 @@ export function DetailsHeader({
 
   if (view === "media") {
     return (
-      <div className="flex h-14 shrink-0 items-center justify-between border-b px-3 bg-muted/20">
-        <div className="flex items-center gap-1 min-w-0">
+      <div className="flex h-14 shrink-0 items-center justify-between border-b bg-muted/20 px-3">
+        <div className="flex min-w-0 items-center gap-1">
           <Button
             variant="ghost"
             size="icon-xs"
             onClick={onBack}
-            className="text-muted-foreground hover:text-foreground cursor-pointer rounded-lg"
+            className="cursor-pointer rounded-lg text-muted-foreground hover:text-foreground"
             title="Back to details"
             aria-label="Back to details"
           >
             <IconArrowLeft className="size-4" />
           </Button>
-          <h3 className="text-sm font-semibold tracking-wider text-muted-foreground truncate ml-1">
+          <h3 className="ml-1 truncate text-sm font-semibold tracking-wider text-muted-foreground">
             Media, links and docs
           </h3>
         </div>
@@ -47,7 +47,7 @@ export function DetailsHeader({
           variant="ghost"
           size="icon-xs"
           onClick={onClose}
-          className="text-muted-foreground hover:text-foreground cursor-pointer rounded-lg"
+          className="cursor-pointer rounded-lg text-muted-foreground hover:text-foreground"
           title="Close details (Esc)"
           aria-label="Close details"
         >
@@ -58,17 +58,21 @@ export function DetailsHeader({
   }
 
   return (
-    <div className="flex h-14 shrink-0 items-center justify-between border-b px-4 bg-muted/20">
-      <div className="flex items-center gap-2 min-w-0">
+    <div className="flex h-14 shrink-0 items-center justify-between border-b bg-muted/20 px-4">
+      <div className="flex min-w-0 items-center gap-2">
         {isGroup ? (
-          <IconUsers className="size-4 text-muted-foreground shrink-0" />
+          <IconUsers className="size-4 shrink-0 text-muted-foreground" />
         ) : isAnnouncement ? (
-          <IconSpeakerphone className="size-4 text-muted-foreground shrink-0" />
+          <IconSpeakerphone className="size-4 shrink-0 text-muted-foreground" />
         ) : (
-          <IconInfoCircle className="size-4 text-muted-foreground shrink-0" />
+          <IconInfoCircle className="size-4 shrink-0 text-muted-foreground" />
         )}
-        <h3 className="text-sm font-semibold tracking-wider text-muted-foreground truncate">
-          {isGroup ? "Group Details" : isAnnouncement ? "Channel Details" : "Contact Details"}
+        <h3 className="truncate text-sm font-semibold tracking-wider text-muted-foreground">
+          {isGroup
+            ? "Group Details"
+            : isAnnouncement
+              ? "Channel Details"
+              : "Contact Details"}
         </h3>
       </div>
 
@@ -76,7 +80,7 @@ export function DetailsHeader({
         variant="ghost"
         size="icon-xs"
         onClick={onClose}
-        className="text-muted-foreground hover:text-foreground cursor-pointer rounded-lg"
+        className="cursor-pointer rounded-lg text-muted-foreground hover:text-foreground"
         title="Close details (Esc)"
         aria-label="Close details"
       >

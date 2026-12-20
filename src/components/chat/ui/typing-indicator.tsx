@@ -7,7 +7,11 @@ export interface TypingIndicatorProps extends React.HTMLAttributes<HTMLDivElemen
   text?: string
 }
 
-function AnimatedDots({ shouldReduceMotion }: { shouldReduceMotion: boolean | null }) {
+function AnimatedDots({
+  shouldReduceMotion,
+}: {
+  shouldReduceMotion: boolean | null
+}) {
   return (
     <span className="inline-flex items-center gap-1" aria-hidden="true">
       {[0, 1, 2].map((index) => (

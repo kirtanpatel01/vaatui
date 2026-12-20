@@ -19,7 +19,7 @@ export function Step({ number, title, children }: StepProps) {
     <div className="relative flex flex-col gap-3">
       <div
         aria-hidden="true"
-        className="absolute -left-9 top-0 flex size-7 items-center justify-center rounded-full border border-border bg-background font-mono font-medium text-foreground"
+        className="absolute top-0 -left-9 flex size-7 items-center justify-center rounded-full border border-border bg-background font-mono font-medium text-foreground"
       >
         {number}
       </div>

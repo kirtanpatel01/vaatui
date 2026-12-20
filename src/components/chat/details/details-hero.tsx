@@ -50,18 +50,18 @@ export function DetailsHero({
   }
 
   return (
-    <div className="flex flex-col items-center px-4 py-5 text-center bg-gradient-to-b from-muted/30 to-transparent">
+    <div className="flex flex-col items-center bg-gradient-to-b from-muted/30 to-transparent px-4 py-5 text-center">
       {/* Large Avatar */}
       <ChatAvatar contact={contact} size="xl" showStatus className="mb-3" />
 
-      <h2 className="text-base font-semibold text-foreground tracking-tight max-w-[90%] truncate">
+      <h2 className="max-w-[90%] truncate text-base font-semibold tracking-tight text-foreground">
         {contact.name}
       </h2>
 
-      <p className="text-xs text-muted-foreground mt-0.5 truncate max-w-[95%]">
+      <p className="mt-0.5 max-w-[95%] truncate text-xs text-muted-foreground">
         {isDirect ? (
           contact.isOnline ? (
-            <span className="text-online font-medium">Online</span>
+            <span className="font-medium text-online">Online</span>
           ) : (
             contact.phone || "Last seen recently"
           )
@@ -75,7 +75,7 @@ export function DetailsHero({
       </p>
 
       {/* Quick Action Buttons */}
-      <div className="flex items-center justify-center gap-2 mt-4 w-full">
+      <div className="mt-4 flex w-full items-center justify-center gap-2">
         {isDirect ? (
           <>
             <Button
@@ -103,11 +103,17 @@ export function DetailsHero({
               size="icon-sm"
               onClick={onToggleMute}
               className={cn(
-                isMuted ? "text-starred bg-starred/10 border-starred/30" : "text-muted-foreground"
+                isMuted
+                  ? "border-starred/30 bg-starred/10 text-starred"
+                  : "text-muted-foreground"
               )}
               title={isMuted ? "Unmute notifications" : "Mute notifications"}
             >
-              {isMuted ? <IconBellOff className="size-3.5" /> : <IconBell className="size-3.5" />}
+              {isMuted ? (
+                <IconBellOff className="size-3.5" />
+              ) : (
+                <IconBell className="size-3.5" />
+              )}
             </Button>
           </>
         ) : isGroup ? (
@@ -126,11 +132,17 @@ export function DetailsHero({
               size="icon-sm"
               onClick={onToggleMute}
               className={cn(
-                isMuted ? "text-starred bg-starred/10 border-starred/30" : "text-muted-foreground"
+                isMuted
+                  ? "border-starred/30 bg-starred/10 text-starred"
+                  : "text-muted-foreground"
               )}
               title={isMuted ? "Unmute notifications" : "Mute notifications"}
             >
-              {isMuted ? <IconBellOff className="size-3.5" /> : <IconBell className="size-3.5" />}
+              {isMuted ? (
+                <IconBellOff className="size-3.5" />
+              ) : (
+                <IconBell className="size-3.5" />
+              )}
             </Button>
           </>
         ) : (
@@ -140,10 +152,14 @@ export function DetailsHero({
             onClick={onToggleMute}
             className={cn(
               "w-full",
-              isMuted && "text-starred bg-starred/10 border-starred/30"
+              isMuted && "border-starred/30 bg-starred/10 text-starred"
             )}
           >
-            {isMuted ? <IconBellOff className="size-3.5" /> : <IconBell className="size-3.5" />}
+            {isMuted ? (
+              <IconBellOff className="size-3.5" />
+            ) : (
+              <IconBell className="size-3.5" />
+            )}
             <span>{isMuted ? "Unmute Channel" : "Mute Channel"}</span>
           </Button>
         )}

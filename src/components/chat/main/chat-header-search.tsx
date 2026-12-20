@@ -83,7 +83,7 @@ export function ChatHeaderSearch({
             onToggleSearch?.(true)
           }
         }}
-        className="flex size-9 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+        className="flex size-9 shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
         aria-label="Search conversation messages"
       >
         <IconSearch className="size-4.5" />
@@ -92,8 +92,8 @@ export function ChatHeaderSearch({
       {/* Search input field visible only when open */}
       <InputGroup
         className={cn(
-          "flex-1 min-w-0 border-0 bg-transparent shadow-none h-9 pr-1.5 transition-opacity duration-150 has-[[data-slot=input-group-control]:focus-visible]:ring-0 has-[[data-slot=input-group-control]:focus-visible]:border-transparent",
-          isSearchOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+          "h-9 min-w-0 flex-1 border-0 bg-transparent pr-1.5 shadow-none transition-opacity duration-150 has-[[data-slot=input-group-control]:focus-visible]:border-transparent has-[[data-slot=input-group-control]:focus-visible]:ring-0",
+          isSearchOpen ? "opacity-100" : "pointer-events-none opacity-0"
         )}
       >
         <InputGroupInput
@@ -109,16 +109,19 @@ export function ChatHeaderSearch({
 
         {/* Match Counter & Next/Prev when there are results */}
         {searchQuery.trim().length > 0 && (
-          <InputGroupAddon align="inline-end" className="gap-0.5 pr-0.5 text-sm font-medium select-none">
+          <InputGroupAddon
+            align="inline-end"
+            className="gap-0.5 pr-0.5 text-sm font-medium select-none"
+          >
             {searchMatchCount > 0 ? (
               <>
-                <span className="tabular-nums mr-0.5">
+                <span className="mr-0.5 tabular-nums">
                   {searchMatchIndex + 1}/{searchMatchCount}
                 </span>
                 <button
                   type="button"
                   onClick={onPrevMatch}
-                  className="p-0.5 hover:text-foreground transition-colors rounded-sm cursor-pointer"
+                  className="cursor-pointer rounded-sm p-0.5 transition-colors hover:text-foreground"
                   title="Previous match (Shift+Enter)"
                 >
                   <IconChevronUp className="size-3.5" />
@@ -126,7 +129,7 @@ export function ChatHeaderSearch({
                 <button
                   type="button"
                   onClick={onNextMatch}
-                  className="p-0.5 hover:text-foreground transition-colors rounded-sm cursor-pointer"
+                  className="cursor-pointer rounded-sm p-0.5 transition-colors hover:text-foreground"
                   title="Next match (Enter)"
                 >
                   <IconChevronDown className="size-3.5" />
@@ -148,7 +151,7 @@ export function ChatHeaderSearch({
               onToggleSearch?.(false)
             }
           }}
-          className="p-0.5 text-muted-foreground hover:text-foreground transition-colors rounded-sm shrink-0 cursor-pointer"
+          className="shrink-0 cursor-pointer rounded-sm p-0.5 text-muted-foreground transition-colors hover:text-foreground"
           title={searchQuery ? "Clear search" : "Close search"}
         >
           <IconX className="size-3.5" />

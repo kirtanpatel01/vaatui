@@ -1,0 +1,78 @@
+---
+title: "Sidebar Search"
+description: "Search bar with focus keyboard shortcut pill (`/`) and instant filter callback."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/header/sidebar-search.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Sidebar Search"
+  registryName="sidebar-search"
+  targetPath="components/chat/sidebar/header/sidebar-search.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/sidebar-search.md"
+/>
+
+## Usage
+
+Import and render `Component` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1]}
+/>
+
+## API reference
+
+### Component
+
+<PropsTable
+  items={[
+  {
+    "name": "value",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional value prop."
+  },
+  {
+    "name": "onChange",
+    "type": "(event: React.ChangeEvent<HTMLInputElement>) ...",
+    "typeDetail": "(event: React.ChangeEvent<HTMLInputElement>) => void | undefined",
+    "description": "Optional onChange prop."
+  },
+  {
+    "name": "onSearch",
+    "type": "(value: string) => void",
+    "typeDetail": "(value: string) => void | undefined",
+    "description": "Optional onSearch prop."
+  },
+  {
+    "name": "placeholder",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional placeholder prop."
+  }
+]}
+/>

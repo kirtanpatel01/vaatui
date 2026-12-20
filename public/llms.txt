@@ -2,10 +2,146 @@
 
 > Animated chat UI components built with React, Tailwind CSS, Base UI, and Motion.
 
-## Components
+## Layouts
 
-- [Typing Indicator](/typing-indicator.md): Animated typing indicator with dots and text variants for chat interfaces.
+- [Chat Layout](/components/chat-layout.md): Full responsive 3-panel chat application layout with resizable sidebar, main feed, and details drawer.
+- [Chat Panel](/components/chat-main.md): Active chat panel combining header, search, pinned messages, feed, and input bar.
+
+## Sidebar & Navigation
+
+- [Sidebar](/components/chat-sidebar.md): Conversation sidebar with search, dynamic filter tabs, archived drawer, and context menu actions.
+- [Avatar](/components/chat-avatar.md): Universal avatar with size variants, online status dot, and fallback badges.
+- [Typing Indicator](/components/typing-indicator.md): Animated 3-dot typing wave or text indicator for chat feeds and sidebar rows.
+- [Chat Item](/components/sidebar-main-item.md): Conversation row with avatar, last message preview, unread count badge, and context menu.
+- [Sidebar Header](/components/sidebar-header.md): Top sidebar header with search input, compose new chat button, and filter tabs.
+- [Filter Tabs](/components/filter-tabs.md): Horizontal scrollable filter tabs (All, Unread, Favorites, Groups) with add tab button.
+- [Sidebar Search](/components/sidebar-search.md): Search bar with focus keyboard shortcut pill (`/`) and instant filter callback.
+- [Sidebar Footer](/components/sidebar-footer.md): Bottom profile card with user avatar, status pill, and settings gear launcher.
+- [User Settings](/components/user-settings-sheet.md): Comprehensive settings sheet covering Profile, Appearance (Dark/Light mode), and Privacy.
+- [Archived Chats](/components/archived-chats-sheet.md): Slide-out sheet listing archived conversations with quick restore and delete actions.
+- [Quick Compose](/components/quick-compose.md): Circular plus icon button that opens a contact search and new chat dialog.
+- [Chat Context Menu](/components/sidebar-item-context-menu.md): Context menu for pinning, muting, marking unread, archiving, or deleting a chat.
+- [Create Tab](/components/create-tab-sheet.md): Slide-out sheet to create custom filter tabs with selected conversations.
+- [Profile Settings](/components/profile-settings-view.md): Profile editor view for name, username, about bio, and avatar.
+- [Appearance Settings](/components/appearance-settings-view.md): Theme mode and Enter-to-send preference controls.
+- [Privacy Settings](/components/privacy-settings-view.md): Blocked contacts management view.
+
+## Header & Details
+
+- [Chat Details](/components/chat-details.md): Side drawer displaying contact profile, media gallery, shared docs, links, and group members.
+- [Chat Header](/components/chat-header.md): Active conversation top bar with participant avatar, online status, search bar, and options menu.
+- [Header Search](/components/chat-header-search.md): Animated expanding search bar with match counter (`x/y`) and previous/next navigation.
+- [Header Menu](/components/chat-header-options-menu.md): Dropdown menu for muting notifications, viewing starred/pinned messages, exporting, clearing, or blocking.
+- [Pinned Bar](/components/pinned-message-bar.md): Header notification strip for pinned messages with jump-to-message navigation.
+- [Forward Dialog](/components/forward-message-dialog.md): Multi-select modal dialog to forward messages to multiple direct or group chats.
+- [Saved Messages](/components/saved-messages-sheet.md): Slide-out browser for all starred and pinned messages with bulk unpin and delete.
+- [Details Hero](/components/details-hero.md): Prominent contact profile hero banner with avatar, status text, and quick call/mute actions.
+- [Contact Info](/components/contact-info-card.md): Direct contact info card with mutual groups, block button, and clear chat actions.
+- [Group Info](/components/group-info-card.md): Group profile card showing members list, admin badges, and online indicators.
+- [Announcement Info](/components/announcement-info-card.md): Broadcast channel card with subscriber count, channel description, and mute toggle.
+- [Media Tabs](/components/details-tabs.md): Categorized media browser tabs grouping Photos, Documents, and Extracted Links.
+- [Media Lightbox](/components/media-lightbox-modal.md): Full-screen media lightbox modal with zoom, rotation, forwarding, and download tools.
+- [Call Modal](/components/call-modal.md): Voice and video call dialog with mute, camera, speaker, and end-call controls.
+- [Details Header](/components/details-header.md): Top header bar for the chat details panel with close action.
+- [Media Preview](/components/media-preview-card.md): Compact media thumbnail grid preview in the details panel.
+- [Media Grid](/components/media-tab-content.md): Grid of shared photos and videos inside the details media tab.
+- [Files List](/components/files-tab-content.md): List of shared documents and files inside the details files tab.
+- [Links List](/components/links-tab-content.md): List of shared URLs and link previews inside the details links tab.
+
+## Inputs & Attachments
+
+- [Input Bar](/components/chat-input-bar.md): Composed chat input with attachment menu, voice note recorder, emoji picker, and send action.
+- [Voice Recorder](/components/voice-recorder.md): Active voice recording overlay with real-time audio waveform frequencies, timer, and playback controls.
+- [Attachment Menu](/components/attachment-menu.md): Plus button popover menu for photo, file, camera, contact, and poll attachments.
+- [Emoji Picker](/components/emoji-picker.md): Emoji Mart popover picker with theme detection and cursor-accurate insertion.
+- [Reply Bar](/components/message-reply-bar.md): Quoted message preview bar shown above the text input when replying.
+- [Attachment Preview](/components/pending-attachment-preview.md): Compact chip preview of media or document attachments pending send.
+- [Camera](/components/camera-modal.md): Live camera capture modal with real-time video stream and snapshot shutter.
+- [Create Poll](/components/create-poll-modal.md): Interactive dialog for composing multi-choice polls with multiple vote toggling.
+- [Share Contact](/components/share-contact-modal.md): Modal dialog to select and share a contact profile card with direct search.
+- [GIF Picker](/components/gif-picker.md): Animated Tenor GIF search and picker popover.
+- [Dropzone Overlay](/components/dropzone-overlay.md): Drag-and-drop overlay shown over the chat panel when dragging files to send.
+- [Mention Menu](/components/mention-autocomplete.md): Floating autocomplete menu for mentioning group members or @all.
+
+## Message Feed
+
+- [Text Bubble](/components/text-bubble.md): Rich text message bubble supporting links, mentions, and search keyword highlighting.
+- [Voice Note](/components/voice-note-bubble.md): Audio voice note player with scrubbing waveform bars, duration ticker, and play/pause controls.
+- [Photo Bubble](/components/photo-attachment-bubble.md): Photo and media bubble with thumbnail, image preview, timestamp overlay, and caption.
+- [File Bubble](/components/file-attachment-bubble.md): Document and file attachment card with extension icon, file size, and download action.
+- [Poll Bubble](/components/poll-bubble.md): Interactive poll bubble with voting, option percentages, and voter count indicators.
+- [Contact Bubble](/components/contact-bubble.md): VCard profile contact card with direct message shortcut button.
+- [Link Bubble](/components/link-attachment-bubble.md): Rich OpenGraph link card with image banner, domain badge, and preview text.
+- [Reactions](/components/message-reactions.md): Interactive emoji reaction badges with count and active user reaction highlight.
+- [Reply Preview](/components/message-reply-preview.md): Quoted parent message chip embedded inside a reply message bubble.
+- [Delivery Status](/components/delivery-status-icon.md): Visual message status indicator: sending (clock), sent, delivered, read (blue ticks), failed.
+- [Date Separator](/components/message-date-separator.md): Sticky date divider pill grouping messages by day.
+- [Scroll Bottom](/components/scroll-to-bottom.md): Floating button to jump back to the latest message with an optional unread count badge.
+- [Unread Divider](/components/unread-divider.md): Horizontal divider marking where unread messages begin in a conversation.
+- [Message Actions](/components/message-actions-popover.md): Quick reaction and action popover (reply, copy, forward, star, pin, delete).
 
 ## Registry
 
-- [typing-indicator.json](/r/typing-indicator.json): shadcn registry item for Typing Indicator.
+- [chat-layout.json](/r/chat-layout.json)
+- [chat-sidebar.json](/r/chat-sidebar.json)
+- [chat-main.json](/r/chat-main.json)
+- [chat-details.json](/r/chat-details.json)
+- [chat-input-bar.json](/r/chat-input-bar.json)
+- [voice-recorder.json](/r/voice-recorder.json)
+- [attachment-menu.json](/r/attachment-menu.json)
+- [emoji-picker.json](/r/emoji-picker.json)
+- [message-reply-bar.json](/r/message-reply-bar.json)
+- [pending-attachment-preview.json](/r/pending-attachment-preview.json)
+- [camera-modal.json](/r/camera-modal.json)
+- [create-poll-modal.json](/r/create-poll-modal.json)
+- [share-contact-modal.json](/r/share-contact-modal.json)
+- [gif-picker.json](/r/gif-picker.json)
+- [text-bubble.json](/r/text-bubble.json)
+- [voice-note-bubble.json](/r/voice-note-bubble.json)
+- [photo-attachment-bubble.json](/r/photo-attachment-bubble.json)
+- [file-attachment-bubble.json](/r/file-attachment-bubble.json)
+- [poll-bubble.json](/r/poll-bubble.json)
+- [contact-bubble.json](/r/contact-bubble.json)
+- [link-attachment-bubble.json](/r/link-attachment-bubble.json)
+- [message-reactions.json](/r/message-reactions.json)
+- [message-reply-preview.json](/r/message-reply-preview.json)
+- [delivery-status-icon.json](/r/delivery-status-icon.json)
+- [message-date-separator.json](/r/message-date-separator.json)
+- [chat-avatar.json](/r/chat-avatar.json)
+- [typing-indicator.json](/r/typing-indicator.json)
+- [sidebar-main-item.json](/r/sidebar-main-item.json)
+- [sidebar-header.json](/r/sidebar-header.json)
+- [filter-tabs.json](/r/filter-tabs.json)
+- [sidebar-search.json](/r/sidebar-search.json)
+- [sidebar-footer.json](/r/sidebar-footer.json)
+- [user-settings-sheet.json](/r/user-settings-sheet.json)
+- [archived-chats-sheet.json](/r/archived-chats-sheet.json)
+- [chat-header.json](/r/chat-header.json)
+- [chat-header-search.json](/r/chat-header-search.json)
+- [chat-header-options-menu.json](/r/chat-header-options-menu.json)
+- [pinned-message-bar.json](/r/pinned-message-bar.json)
+- [forward-message-dialog.json](/r/forward-message-dialog.json)
+- [saved-messages-sheet.json](/r/saved-messages-sheet.json)
+- [details-hero.json](/r/details-hero.json)
+- [contact-info-card.json](/r/contact-info-card.json)
+- [group-info-card.json](/r/group-info-card.json)
+- [announcement-info-card.json](/r/announcement-info-card.json)
+- [details-tabs.json](/r/details-tabs.json)
+- [media-lightbox-modal.json](/r/media-lightbox-modal.json)
+- [quick-compose.json](/r/quick-compose.json)
+- [scroll-to-bottom.json](/r/scroll-to-bottom.json)
+- [unread-divider.json](/r/unread-divider.json)
+- [dropzone-overlay.json](/r/dropzone-overlay.json)
+- [call-modal.json](/r/call-modal.json)
+- [details-header.json](/r/details-header.json)
+- [media-preview-card.json](/r/media-preview-card.json)
+- [media-tab-content.json](/r/media-tab-content.json)
+- [files-tab-content.json](/r/files-tab-content.json)
+- [links-tab-content.json](/r/links-tab-content.json)
+- [mention-autocomplete.json](/r/mention-autocomplete.json)
+- [message-actions-popover.json](/r/message-actions-popover.json)
+- [sidebar-item-context-menu.json](/r/sidebar-item-context-menu.json)
+- [create-tab-sheet.json](/r/create-tab-sheet.json)
+- [profile-settings-view.json](/r/profile-settings-view.json)
+- [appearance-settings-view.json](/r/appearance-settings-view.json)
+- [privacy-settings-view.json](/r/privacy-settings-view.json)

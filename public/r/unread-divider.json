@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "unread-divider",
+  "title": "Unread Divider",
+  "description": "Horizontal divider marking where unread messages begin in a conversation.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/message-feed/unread-divider.tsx",
+      "content": "import { cn } from \"cn\"\n\nexport interface UnreadDividerProps {\n  count?: number\n  className?: string\n}\n\nexport function UnreadDivider({ count = 1, className }: UnreadDividerProps) {\n  return (\n    <div className={cn(\"flex items-center gap-3 my-3 select-none\", className)}>\n      <div className=\"h-px flex-1 bg-primary/30\" />\n      <span className=\"rounded-full bg-primary/10 px-3 py-0.5 text-xs font-medium text-primary\">\n        {count} unread {count === 1 ? \"message\" : \"messages\"}\n      </span>\n      <div className=\"h-px flex-1 bg-primary/30\" />\n    </div>\n  )\n}\n\nexport default UnreadDivider\n",
+      "type": "registry:component",
+      "target": "components/chat/main/message-feed/unread-divider.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

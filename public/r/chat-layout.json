@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-layout",
+  "title": "Chat Layout",
+  "description": "Full responsive 3-panel chat application layout with resizable sidebar, main feed, and details drawer.",
+  "dependencies": [
+    "motion",
+    "cn"
+  ],
+  "registryDependencies": [
+    "resizable"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/chat-layout.tsx",
+      "content": "import { AnimatePresence, motion } from \"motion/react\"\nimport { cn } from \"cn\"\nimport ChatSidebar from \"./sidebar/chat-sidebar\"\nimport ChatMain from \"./chat-main\"\nimport ChatDetails from \"./chat-details\"\nimport { useChatStore } from \"@/stores/chat-store\"\nimport {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n} from \"@/components/ui/resizable\"\n\nexport interface ChatLayoutProps {\n  className?: string\n}\n\nexport function ChatLayout({ className }: ChatLayoutProps) {\n  const chatDetailsOpen = useChatStore((s) => s.chatDetailsOpen)\n\n  return (\n    <div className={cn(\"flex h-full min-h-0 w-full\", className)}>\n      <ResizablePanelGroup orientation=\"horizontal\" className=\"h-full w-full\">\n        <ResizablePanel\n          defaultSize=\"20%\"\n          minSize=\"12%\"\n          maxSize=\"35%\"\n          className=\"min-h-0 min-w-0\"\n        >\n          <ChatSidebar />\n        </ResizablePanel>\n\n        <ResizableHandle className=\"bg-transparent\" />\n\n        <ResizablePanel defaultSize=\"80%\" className=\"min-h-0 min-w-0\">\n          <div className=\"flex h-full min-h-0 w-full min-w-0 gap-3 pl-3\">\n            <div className=\"min-h-0 min-w-0 flex-1\">\n              <ChatMain />\n            </div>\n\n            <AnimatePresence>\n              {chatDetailsOpen && (\n                <motion.div\n                  initial={{ opacity: 0, x: 16 }}\n                  animate={{ opacity: 1, x: 0 }}\n                  exit={{ opacity: 0, x: 16 }}\n                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}\n                  className=\"min-h-0 w-[320px] 2xl:w-[350px] shrink-0\"\n                >\n                  <ChatDetails />\n                </motion.div>\n              )}\n            </AnimatePresence>\n          </div>\n        </ResizablePanel>\n      </ResizablePanelGroup>\n    </div>\n  )\n}\n\nexport default ChatLayout\n",
+      "type": "registry:component",
+      "target": "components/chat/chat-layout.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

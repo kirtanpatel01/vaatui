@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropzone-overlay",
+  "title": "Dropzone Overlay",
+  "description": "Drag-and-drop overlay shown over the chat panel when dragging files to send.",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/attachments/dropzone-overlay.tsx",
+      "content": "import { IconUpload } from \"@tabler/icons-react\"\nimport { cn } from \"cn\"\n\nexport interface DropzoneOverlayProps {\n  visible: boolean\n  className?: string\n}\n\nexport function DropzoneOverlay({ visible, className }: DropzoneOverlayProps) {\n  if (!visible) return null\n\n  return (\n    <div\n      className={cn(\n        \"absolute inset-0 z-50 flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-primary bg-background/90 backdrop-blur-xs pointer-events-none\",\n        className\n      )}\n    >\n      <div className=\"flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary\">\n        <IconUpload className=\"size-6\" />\n      </div>\n      <div className=\"text-center\">\n        <p className=\"text-sm font-semibold text-foreground\">Drop files to send</p>\n        <p className=\"text-xs text-muted-foreground mt-0.5\">\n          Photos, videos, or documents\n        </p>\n      </div>\n    </div>\n  )\n}\n\nexport default DropzoneOverlay\n",
+      "type": "registry:component",
+      "target": "components/chat/main/attachments/dropzone-overlay.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

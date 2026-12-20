@@ -127,7 +127,8 @@ export const MOCK_CONTACTS: UserProfile[] = [
     id: "chat_4",
     name: "Design Team",
     type: "group",
-    description: "Official workspace for product design syncs, component specs, Figma prototypes, and design system reviews.",
+    description:
+      "Official workspace for product design syncs, component specs, Figma prototypes, and design system reviews.",
     createdAt: "15 Oct 2026",
     createdBy: "Mohit Parmar",
     unreadCount: 4,
@@ -150,7 +151,8 @@ export const MOCK_CONTACTS: UserProfile[] = [
     id: "chat_5",
     name: "College Friends",
     type: "group",
-    description: "Batch of 2024 reunion plans, weekend trips, and daily memes! 🎉",
+    description:
+      "Batch of 2024 reunion plans, weekend trips, and daily memes! 🎉",
     createdAt: "10 Aug 2024",
     createdBy: "Shreya Solanki",
     isMuted: true,
@@ -191,7 +193,8 @@ export const MOCK_CONTACTS: UserProfile[] = [
     id: "chat_7",
     name: "Announcements",
     type: "announcement",
-    description: "Official product release notes, design updates, and company announcements. Broadcast only channel.",
+    description:
+      "Official product release notes, design updates, and company announcements. Broadcast only channel.",
     createdAt: "01 Jan 2026",
     createdBy: "VaatUI Team",
     lastMessage: {

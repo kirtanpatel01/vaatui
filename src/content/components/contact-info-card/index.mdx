@@ -1,0 +1,90 @@
+---
+title: "Contact Info"
+description: "Direct contact info card with mutual groups, block button, and clear chat actions."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/details/contact-info-card.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Contact Info"
+  registryName="contact-info-card"
+  targetPath="components/chat/details/contact-info-card.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/contact-info-card.md"
+/>
+
+## Usage
+
+Import and render `ContactInfoCard` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,9]}
+/>
+
+## API reference
+
+### ContactInfoCard
+
+<PropsTable
+  items={[
+  {
+    "name": "contact",
+    "type": "UserProfile",
+    "typeDetail": "UserProfile",
+    "description": "Required contact prop."
+  },
+  {
+    "name": "mutualGroups",
+    "type": "UserProfile[]",
+    "typeDetail": "UserProfile[]",
+    "description": "Required mutualGroups prop."
+  },
+  {
+    "name": "isBlocked",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required isBlocked prop."
+  },
+  {
+    "name": "onToggleBlock",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onToggleBlock prop."
+  },
+  {
+    "name": "onClearMessages",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onClearMessages prop."
+  },
+  {
+    "name": "onSelectGroup",
+    "type": "(group: UserProfile) => void",
+    "typeDetail": "(group: UserProfile) => void",
+    "description": "Required onSelectGroup prop."
+  }
+]}
+/>

@@ -36,7 +36,11 @@ import {
 } from "@tabler/icons-react"
 import { type UserProfile } from "@/data/mock-contacts"
 import { type ChatMessage } from "@/data/mock-messages"
-import { exportChatAsText, exportChatAsJson, exportChatAsMarkdown } from "./chat-export-utils"
+import {
+  exportChatAsText,
+  exportChatAsJson,
+  exportChatAsMarkdown,
+} from "./chat-export-utils"
 import {
   StarredMessagesMenuItem,
   PinnedMessagesMenuItem,
@@ -125,7 +129,7 @@ export function ChatHeaderOptionsMenu({
             <Button
               variant="ghost"
               size="icon-sm"
-              className="text-muted-foreground hover:text-foreground cursor-pointer"
+              className="cursor-pointer text-muted-foreground hover:text-foreground"
               aria-label="More chat options"
             />
           }
@@ -133,9 +137,17 @@ export function ChatHeaderOptionsMenu({
           <IconDotsVertical className="size-4.5" />
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align="end" side="bottom" sideOffset={6} className="w-56">
+        <DropdownMenuContent
+          align="end"
+          side="bottom"
+          sideOffset={6}
+          className="w-56"
+        >
           {/* Mute notifications */}
-          <DropdownMenuItem onClick={handleMuteToggle} className="cursor-pointer">
+          <DropdownMenuItem
+            onClick={handleMuteToggle}
+            className="cursor-pointer"
+          >
             {isMuted ? (
               <>
                 <IconBell className="size-4 text-online" />
@@ -150,10 +162,16 @@ export function ChatHeaderOptionsMenu({
           </DropdownMenuItem>
 
           {/* Starred messages */}
-          <StarredMessagesMenuItem onClick={onOpenStarredModal} count={starredCount} />
+          <StarredMessagesMenuItem
+            onClick={onOpenStarredModal}
+            count={starredCount}
+          />
 
           {/* Pinned messages */}
-          <PinnedMessagesMenuItem onClick={onOpenPinnedModal} count={pinnedCount} />
+          <PinnedMessagesMenuItem
+            onClick={onOpenPinnedModal}
+            count={pinnedCount}
+          />
 
           <DropdownMenuSeparator />
 
@@ -164,15 +182,24 @@ export function ChatHeaderOptionsMenu({
               <span>Export chat</span>
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent className="w-44">
-              <DropdownMenuItem onClick={handleExportText} className="cursor-pointer">
+              <DropdownMenuItem
+                onClick={handleExportText}
+                className="cursor-pointer"
+              >
                 <IconFileTypeTxt className="size-4 text-muted-foreground" />
                 <span>Plain text (.txt)</span>
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={handleExportJson} className="cursor-pointer">
+              <DropdownMenuItem
+                onClick={handleExportJson}
+                className="cursor-pointer"
+              >
                 <IconJson className="size-4 text-muted-foreground" />
                 <span>JSON (.json)</span>
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={handleExportMarkdown} className="cursor-pointer">
+              <DropdownMenuItem
+                onClick={handleExportMarkdown}
+                className="cursor-pointer"
+              >
                 <IconMarkdown className="size-4 text-muted-foreground" />
                 <span>Markdown (.md)</span>
               </DropdownMenuItem>
@@ -218,7 +245,8 @@ export function ChatHeaderOptionsMenu({
           <AlertDialogHeader>
             <AlertDialogTitle>Clear messages?</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently remove all messages in this conversation for you. This action cannot be undone.
+              This will permanently remove all messages in this conversation for
+              you. This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

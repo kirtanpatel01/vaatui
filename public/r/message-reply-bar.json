@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-reply-bar",
+  "title": "Reply Bar",
+  "description": "Quoted message preview bar shown above the text input when replying.",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/message-reply-bar.tsx",
+      "content": "import * as React from \"react\"\nimport { IconX } from \"@tabler/icons-react\"\nimport { cn } from \"cn\"\n\nexport interface MessageReplyBarProps extends React.HTMLAttributes<HTMLDivElement> {\n  replyingTo: {\n    id?: string\n    senderName: string\n    text: string\n  }\n  onCancel?: () => void\n}\n\nexport function MessageReplyBar({\n  replyingTo,\n  onCancel,\n  className,\n  ...props\n}: MessageReplyBarProps) {\n  return (\n    <div\n      className={cn(\n        \"flex items-center justify-between gap-2 rounded-xl bg-secondary/80 border border-border/40 px-3 py-1.5 text-xs animate-in fade-in-0 slide-in-from-bottom-1 duration-150\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex-1 min-w-0 border-l-2 border-primary pl-2\">\n        <span className=\"font-semibold text-primary block leading-tight\">\n          {replyingTo.senderName}\n        </span>\n        <span className=\"text-muted-foreground truncate block text-xs\">\n          {replyingTo.text}\n        </span>\n      </div>\n      <button\n        type=\"button\"\n        onClick={onCancel}\n        className=\"text-muted-foreground hover:text-foreground p-1 rounded-md cursor-pointer transition-colors\"\n        aria-label=\"Cancel reply\"\n        title=\"Cancel reply\"\n      >\n        <IconX className=\"size-3.5\" />\n      </button>\n    </div>\n  )\n}\n\nexport default MessageReplyBar\n",
+      "type": "registry:component",
+      "target": "components/chat/main/message-reply-bar.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -14,7 +14,11 @@ import {
   IconChevronRight,
   IconPlayerPlayFilled,
 } from "@tabler/icons-react"
-import { useChatStore, useActiveContact, useActiveMessages } from "@/stores/chat-store"
+import {
+  useChatStore,
+  useActiveContact,
+  useActiveMessages,
+} from "@/stores/chat-store"
 import ForwardMessageDialog from "@/components/chat/main/forward-message-dialog"
 import { toast } from "@/components/ui/toast"
 import { type ChatMessage } from "@/data/mock-messages"
@@ -110,7 +114,15 @@ export function MediaLightboxModal({
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [media, forwardOpen, onClose, handlePrev, handleNext, zoom, handleZoomChange])
+  }, [
+    media,
+    forwardOpen,
+    onClose,
+    handlePrev,
+    handleNext,
+    zoom,
+    handleZoomChange,
+  ])
 
   // Mouse drag handlers
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -225,7 +237,10 @@ export function MediaLightboxModal({
     })
   }
 
-  const handleForwardConfirm = (targetChatIds: string[], messageToForward: ChatMessage) => {
+  const handleForwardConfirm = (
+    targetChatIds: string[],
+    messageToForward: ChatMessage
+  ) => {
     forwardMessage(targetChatIds, messageToForward)
     toast.add({
       title: "Forwarded",
@@ -246,13 +261,13 @@ export function MediaLightboxModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex flex-col bg-background/95 text-foreground select-none backdrop-blur-md animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex animate-in flex-col bg-background/95 text-foreground backdrop-blur-md duration-150 select-none fade-in"
     >
       {/* 1. Header Bar styled with project tokens */}
-      <header className="h-14 shrink-0 flex items-center justify-between px-4 bg-card/80 border-b border-border/60 backdrop-blur-md z-20">
+      <header className="z-20 flex h-14 shrink-0 items-center justify-between border-b border-border/60 bg-card/80 px-4 backdrop-blur-md">
         {/* Left: Sender info */}
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="size-9 rounded-full overflow-hidden shrink-0 bg-muted border border-border flex items-center justify-center text-sm font-semibold text-foreground">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-muted text-sm font-semibold text-foreground">
             {media.senderAvatar || activeContact.avatar ? (
               <img
                 src={media.senderAvatar || activeContact.avatar}
@@ -265,10 +280,10 @@ export function MediaLightboxModal({
           </div>
 
           <div className="min-w-0">
-            <h4 className="text-sm font-semibold text-foreground truncate max-w-[220px]">
+            <h4 className="max-w-[220px] truncate text-sm font-semibold text-foreground">
               {media.senderName || activeContact.name}
             </h4>
-            <p className="text-sm text-muted-foreground truncate">
+            <p className="truncate text-sm text-muted-foreground">
               {media.timestamp}
               {media.date && media.date !== "Today" ? ` • ${media.date}` : ""}
             </p>
@@ -283,7 +298,7 @@ export function MediaLightboxModal({
               type="button"
               onClick={() => handleZoomChange(zoom - 0.5)}
               disabled={zoom <= 1}
-              className="p-2 rounded-lg hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+              className="cursor-pointer rounded-lg p-2 transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-30"
               title="Zoom out (-)"
               aria-label="Zoom out"
             >
@@ -296,7 +311,7 @@ export function MediaLightboxModal({
             <button
               type="button"
               onClick={() => handleZoomChange(1)}
-              className="px-2 py-1 rounded-md text-sm font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors flex items-center gap-1 cursor-pointer"
+              className="flex cursor-pointer items-center gap-1 rounded-md bg-muted px-2 py-1 text-sm font-medium text-foreground transition-colors hover:bg-muted/80"
               title="Reset Zoom (0)"
             >
               <IconZoomReset className="size-3.5" />
@@ -310,7 +325,7 @@ export function MediaLightboxModal({
               type="button"
               onClick={() => handleZoomChange(zoom + 0.5)}
               disabled={zoom >= 3}
-              className="p-2 rounded-lg hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+              className="cursor-pointer rounded-lg p-2 transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-30"
               title="Zoom in (+)"
               aria-label="Zoom in"
             >
@@ -323,7 +338,7 @@ export function MediaLightboxModal({
             <button
               type="button"
               onClick={() => setRotation((prev) => (prev + 90) % 360)}
-              className="p-2 rounded-lg hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+              className="cursor-pointer rounded-lg p-2 transition-colors hover:bg-muted hover:text-foreground"
               title="Rotate clockwise (R)"
               aria-label="Rotate clockwise"
             >
@@ -335,7 +350,7 @@ export function MediaLightboxModal({
           <button
             type="button"
             onClick={handleToggleStar}
-            className="p-2 rounded-lg hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="cursor-pointer rounded-lg p-2 transition-colors hover:bg-muted hover:text-foreground"
             title={isStarred ? "Unstar message" : "Star message"}
             aria-label={isStarred ? "Unstar message" : "Star message"}
           >
@@ -350,7 +365,7 @@ export function MediaLightboxModal({
           <button
             type="button"
             onClick={() => setForwardOpen(true)}
-            className="p-2 rounded-lg hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="cursor-pointer rounded-lg p-2 transition-colors hover:bg-muted hover:text-foreground"
             title="Forward message"
             aria-label="Forward message"
           >
@@ -361,7 +376,7 @@ export function MediaLightboxModal({
           <button
             type="button"
             onClick={handleDownload}
-            className="p-2 rounded-lg hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="cursor-pointer rounded-lg p-2 transition-colors hover:bg-muted hover:text-foreground"
             title="Download media"
             aria-label="Download media"
           >
@@ -372,7 +387,7 @@ export function MediaLightboxModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg hover:text-foreground hover:bg-muted transition-colors cursor-pointer ml-1"
+            className="ml-1 cursor-pointer rounded-lg p-2 transition-colors hover:bg-muted hover:text-foreground"
             title="Close (Esc)"
             aria-label="Close viewer"
           >
@@ -384,14 +399,14 @@ export function MediaLightboxModal({
       {/* 2. Main Viewer Area with Left / Right Navigation & Draggable Canvas */}
       <main
         onWheel={handleWheel}
-        className="relative flex-1 flex items-center justify-center p-4 min-h-0 overflow-hidden"
+        className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden p-4"
       >
         {/* Previous Navigation Arrow */}
         {hasPrev && (
           <button
             type="button"
             onClick={handlePrev}
-            className="absolute left-5 top-1/2 -translate-y-1/2 z-20 flex size-10 items-center justify-center rounded-full bg-card/85 text-foreground hover:bg-card border border-border shadow-md backdrop-blur-md transition-all cursor-pointer"
+            className="absolute top-1/2 left-5 z-20 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-card/85 text-foreground shadow-md backdrop-blur-md transition-all hover:bg-card"
             title="Previous (Left arrow)"
             aria-label="Previous media"
           >
@@ -406,14 +421,14 @@ export function MediaLightboxModal({
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
           onDoubleClick={handleDoubleClick}
-          className="relative flex items-center justify-center max-h-full max-w-full select-none"
+          className="relative flex max-h-full max-w-full items-center justify-center select-none"
         >
           {isVideo ? (
             <video
               src={mediaUrl}
               controls
               autoPlay
-              className="max-h-[calc(100vh-220px)] max-w-[calc(100vw-140px)] object-contain rounded-xl shadow-2xl border border-border/50"
+              className="max-h-[calc(100vh-220px)] max-w-[calc(100vw-140px)] rounded-xl border border-border/50 object-contain shadow-2xl"
             />
           ) : mediaUrl ? (
             <img
@@ -424,7 +439,7 @@ export function MediaLightboxModal({
                 transition: isDragging ? "none" : "transform 200ms ease",
               }}
               className={cn(
-                "max-h-[calc(100vh-220px)] max-w-[calc(100vw-140px)] object-contain select-none shadow-2xl rounded-xl border border-border/40 will-change-transform",
+                "max-h-[calc(100vh-220px)] max-w-[calc(100vw-140px)] rounded-xl border border-border/40 object-contain shadow-2xl will-change-transform select-none",
                 zoom > 1
                   ? isDragging
                     ? "cursor-grabbing"
@@ -434,7 +449,9 @@ export function MediaLightboxModal({
               draggable={false}
             />
           ) : (
-            <div className="text-muted-foreground text-sm">Media unavailable</div>
+            <div className="text-sm text-muted-foreground">
+              Media unavailable
+            </div>
           )}
         </div>
 
@@ -443,7 +460,7 @@ export function MediaLightboxModal({
           <button
             type="button"
             onClick={handleNext}
-            className="absolute right-5 top-1/2 -translate-y-1/2 z-20 flex size-10 items-center justify-center rounded-full bg-card/85 text-foreground hover:bg-card border border-border shadow-md backdrop-blur-md transition-all cursor-pointer"
+            className="absolute top-1/2 right-5 z-20 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-card/85 text-foreground shadow-md backdrop-blur-md transition-all hover:bg-card"
             title="Next (Right arrow)"
             aria-label="Next media"
           >
@@ -453,7 +470,7 @@ export function MediaLightboxModal({
 
         {/* Message Caption (if available) */}
         {media.text && (
-          <div className="absolute bottom-4 z-20 max-w-xl px-4 py-2 rounded-xl bg-card/90 border border-border text-sm text-card-foreground text-center backdrop-blur-md shadow-md pointer-events-auto">
+          <div className="pointer-events-auto absolute bottom-4 z-20 max-w-xl rounded-xl border border-border bg-card/90 px-4 py-2 text-center text-sm text-card-foreground shadow-md backdrop-blur-md">
             {media.text}
           </div>
         )}
@@ -461,12 +478,13 @@ export function MediaLightboxModal({
 
       {/* 3. Bottom Filmstrip of Thumbnails (using project theme) */}
       {allMedia.length > 0 && (
-        <footer className="shrink-0 bg-card/80 border-t border-border/60 py-2.5 px-4 backdrop-blur-md z-20">
-          <div className="flex items-center justify-center gap-2 overflow-x-auto max-w-full py-1 [scrollbar-width:thin]">
+        <footer className="z-20 shrink-0 border-t border-border/60 bg-card/80 px-4 py-2.5 backdrop-blur-md">
+          <div className="flex max-w-full [scrollbar-width:thin] items-center justify-center gap-2 overflow-x-auto py-1">
             {allMedia.map((item) => {
               const isActive = item.id === media.id
               const itemIsVideo = item.attachment?.type === "video"
-              const thumbUrl = item.attachment?.thumbnailUrl || item.attachment?.url
+              const thumbUrl =
+                item.attachment?.thumbnailUrl || item.attachment?.url
 
               return (
                 <button
@@ -478,10 +496,10 @@ export function MediaLightboxModal({
                     setRotation(0)
                   }}
                   className={cn(
-                    "relative size-12 shrink-0 rounded-lg overflow-hidden cursor-pointer transition-all border-2",
+                    "relative size-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition-all",
                     isActive
-                      ? "border-primary ring-2 ring-primary/30 opacity-100 shadow-xs"
-                      : "border-transparent opacity-60 hover:opacity-100 hover:border-border"
+                      ? "border-primary opacity-100 shadow-xs ring-2 ring-primary/30"
+                      : "border-transparent opacity-60 hover:border-border hover:opacity-100"
                   )}
                   title={item.attachment?.fileName || item.timestamp}
                 >
@@ -493,7 +511,7 @@ export function MediaLightboxModal({
                       loading="lazy"
                     />
                   ) : (
-                    <div className="size-full bg-muted text-muted-foreground flex items-center justify-center text-sm">
+                    <div className="flex size-full items-center justify-center bg-muted text-sm text-muted-foreground">
                       {itemIsVideo ? "🎥" : "🖼️"}
                     </div>
                   )}

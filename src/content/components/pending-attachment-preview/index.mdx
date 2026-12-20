@@ -1,0 +1,66 @@
+---
+title: "Attachment Preview"
+description: "Compact chip preview of media or document attachments pending send."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/attachments/pending-attachment-preview.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Attachment Preview"
+  registryName="pending-attachment-preview"
+  targetPath="components/chat/main/attachments/pending-attachment-preview.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/pending-attachment-preview.md"
+/>
+
+## Usage
+
+Import and render `PendingAttachmentPreview` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### PendingAttachmentPreview
+
+<PropsTable
+  items={[
+  {
+    "name": "attachment",
+    "type": "MessageAttachment",
+    "typeDetail": "MessageAttachment",
+    "description": "Required attachment prop."
+  },
+  {
+    "name": "onRemove",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onRemove prop."
+  }
+]}
+/>

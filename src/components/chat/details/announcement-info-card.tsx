@@ -7,24 +7,25 @@ export interface AnnouncementInfoCardProps {
 
 export function AnnouncementInfoCard({ contact }: AnnouncementInfoCardProps) {
   return (
-    <div className="p-4 space-y-4 text-sm">
+    <div className="space-y-4 p-4 text-sm">
       <div>
-        <span className="text-sm font-semibold tracking-wider text-muted-foreground block mb-1">
+        <span className="mb-1 block text-sm font-semibold tracking-wider text-muted-foreground">
           Channel Description
         </span>
-        <p className="text-foreground leading-relaxed">
+        <p className="leading-relaxed text-foreground">
           {contact.description ||
             "Official broadcast channel for announcements, product launches and changelogs."}
         </p>
       </div>
 
-      <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 text-sm">
-        <div className="flex items-center gap-2 font-semibold text-primary mb-1">
+      <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-sm">
+        <div className="mb-1 flex items-center gap-2 font-semibold text-primary">
           <IconShieldCheck className="size-4" />
           <span>Broadcast Only</span>
         </div>
-        <p className="text-muted-foreground text-sm leading-relaxed">
-          Only channel administrators are allowed to post updates to this channel.
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Only channel administrators are allowed to post updates to this
+          channel.
         </p>
       </div>
     </div>

@@ -38,7 +38,10 @@ export const UserSettingsTrigger = React.forwardRef<
     type="button"
     variant="ghost"
     size="icon"
-    className={cn("shrink-0 text-muted-foreground hover:text-foreground", className)}
+    className={cn(
+      "shrink-0 text-muted-foreground hover:text-foreground",
+      className
+    )}
     title="Settings"
     aria-label="Settings"
     {...props}
@@ -51,11 +54,7 @@ export interface UserSettingsSheetProps {
   onOpenChange: (open: boolean) => void
 }
 
-type SettingsView =
-  | "main"
-  | "profile"
-  | "appearance"
-  | "privacy"
+type SettingsView = "main" | "profile" | "appearance" | "privacy"
 
 interface MenuItem {
   id: SettingsView
@@ -65,7 +64,10 @@ interface MenuItem {
   badge?: string | number
 }
 
-export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps) {
+export function UserSettingsSheet({
+  open,
+  onOpenChange,
+}: UserSettingsSheetProps) {
   const currentUser = useChatStore((s) => s.currentUser)
   const blockedContactIds = useChatStore((s) => s.blockedContactIds)
 
@@ -147,7 +149,7 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
     <div
       aria-hidden={!open}
       className={cn(
-        "absolute inset-0 z-30 flex flex-col rounded-xl bg-background text-foreground shadow-xl transition-transform duration-200 ease-in-out select-none overflow-hidden",
+        "absolute inset-0 z-30 flex flex-col overflow-hidden rounded-xl bg-background text-foreground shadow-xl transition-transform duration-200 ease-in-out select-none",
         open
           ? "pointer-events-auto translate-x-0"
           : "pointer-events-none -translate-x-full"
@@ -166,9 +168,9 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
 
       {/* Main Settings Menu */}
       {view === "main" && (
-        <div className="flex flex-col h-full bg-background text-foreground">
+        <div className="flex h-full flex-col bg-background text-foreground">
           {/* Header */}
-          <div className="flex h-14 shrink-0 items-center justify-between px-4 border-b border-border/60 bg-muted/20">
+          <div className="flex h-14 shrink-0 items-center justify-between border-b border-border/60 bg-muted/20 px-4">
             <h3 className="text-sm font-semibold tracking-wider text-muted-foreground">
               Settings
             </h3>
@@ -176,7 +178,7 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
               variant="ghost"
               size="icon-xs"
               onClick={() => onOpenChange(false)}
-              className="text-muted-foreground hover:text-foreground cursor-pointer rounded-lg"
+              className="cursor-pointer rounded-lg text-muted-foreground hover:text-foreground"
               title="Close settings (Esc)"
             >
               <IconX className="size-4" />
@@ -184,41 +186,41 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
           </div>
 
           {/* Search Bar */}
-          <div className="p-3 border-b border-border/40">
+          <div className="border-b border-border/40 p-3">
             <div className="relative">
-              <IconSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+              <IconSearch className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search settings..."
-                className="pl-8 text-sm h-8 bg-muted/40 border-border/50"
+                className="h-8 border-border/50 bg-muted/40 pl-8 text-sm"
               />
             </div>
           </div>
 
           {/* Scrollable Body */}
-          <div className="flex-1 overflow-y-auto min-h-0 p-3 space-y-4 [scrollbar-width:thin]">
+          <div className="min-h-0 flex-1 [scrollbar-width:thin] space-y-4 overflow-y-auto p-3">
             {/* User Profile Hero Card with "Share a thought" */}
-            <div className="flex flex-col items-center pt-2 pb-3 px-2 text-center bg-card rounded-xl border border-border/60 shadow-2xs">
+            <div className="flex flex-col items-center rounded-xl border border-border/60 bg-card px-2 pt-2 pb-3 text-center shadow-2xs">
               {/* "Share a thought" bubble */}
               <button
                 type="button"
                 onClick={() => setView("profile")}
-                className="relative mb-2 px-3 py-1 rounded-full bg-muted/70 hover:bg-muted text-foreground text-sm font-medium border border-border/60 shadow-2xs transition-all cursor-pointer flex items-center gap-1.5 max-w-[90%]"
+                className="relative mb-2 flex max-w-[90%] cursor-pointer items-center gap-1.5 rounded-full border border-border/60 bg-muted/70 px-3 py-1 text-sm font-medium text-foreground shadow-2xs transition-all hover:bg-muted"
                 title="Click to edit thought"
               >
-                <IconMessageDots className="size-3 text-primary shrink-0" />
+                <IconMessageDots className="size-3 shrink-0 text-primary" />
                 <span className="truncate">
                   {currentUser.thought || "Share a thought"}
                 </span>
                 {/* Speech bubble tail dot */}
-                <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 size-1.5 rounded-full bg-border" />
+                <span className="absolute -bottom-1 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-border" />
               </button>
 
               {/* Avatar with Click to Profile */}
               <div
                 onClick={() => setView("profile")}
-                className="relative size-18 rounded-full overflow-hidden bg-primary text-primary-foreground font-bold text-lg flex items-center justify-center border-2 border-border/80 shadow-xs cursor-pointer group/hero hover:border-primary transition-colors"
+                className="group/hero relative flex size-18 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-border/80 bg-primary text-lg font-bold text-primary-foreground shadow-xs transition-colors hover:border-primary"
                 title="View & Edit Profile"
               >
                 {currentUser.avatar ? (
@@ -230,22 +232,22 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
                 ) : (
                   <span>{currentUser.name.charAt(0)}</span>
                 )}
-                <span className="absolute bottom-1 right-1 size-3 rounded-full bg-online ring-2 ring-card" />
+                <span className="absolute right-1 bottom-1 size-3 rounded-full bg-online ring-2 ring-card" />
               </div>
 
               <h4
                 onClick={() => setView("profile")}
-                className="mt-2.5 text-sm font-semibold text-foreground hover:text-primary transition-colors cursor-pointer truncate max-w-[200px]"
+                className="mt-2.5 max-w-[200px] cursor-pointer truncate text-sm font-semibold text-foreground transition-colors hover:text-primary"
               >
                 {currentUser.name}
               </h4>
-              <p className="text-sm text-muted-foreground truncate max-w-[220px]">
+              <p className="max-w-[220px] truncate text-sm text-muted-foreground">
                 {currentUser.username || currentUser.phone}
               </p>
             </div>
 
             {/* Menu List */}
-            <div className="rounded-xl border border-border/60 bg-card divide-y divide-border/40 overflow-hidden shadow-2xs">
+            <div className="divide-y divide-border/40 overflow-hidden rounded-xl border border-border/60 bg-card shadow-2xs">
               {filteredMenuItems.map((item) => {
                 const Icon = item.icon
                 return (
@@ -253,29 +255,29 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
                     key={item.id}
                     type="button"
                     onClick={() => setView(item.id)}
-                    className="w-full flex items-center justify-between p-3 text-left hover:bg-muted/50 transition-colors group cursor-pointer"
+                    className="group flex w-full cursor-pointer items-center justify-between p-3 text-left transition-colors hover:bg-muted/50"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground group-hover:text-foreground group-hover:bg-muted/80 transition-colors">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-muted/80 group-hover:text-foreground">
                         <Icon className="size-4" />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-sm font-medium text-foreground block truncate">
+                        <span className="block truncate text-sm font-medium text-foreground">
                           {item.label}
                         </span>
-                        <span className="text-sm text-muted-foreground block truncate">
+                        <span className="block truncate text-sm text-muted-foreground">
                           {item.description}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex shrink-0 items-center gap-2">
                       {item.badge !== undefined && (
-                        <span className="text-sm font-bold px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground">
+                        <span className="py-0.2 rounded-full bg-muted px-1.5 text-sm font-bold text-muted-foreground">
                           {item.badge}
                         </span>
                       )}
-                      <IconChevronRight className="size-4 text-muted-foreground group-hover:text-foreground transition-transform group-hover:translate-x-0.5" />
+                      <IconChevronRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
                     </div>
                   </button>
                 )
@@ -283,18 +285,18 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
             </div>
 
             {/* Log Out Action */}
-            <div className="rounded-xl border border-border/60 bg-card overflow-hidden shadow-2xs">
+            <div className="overflow-hidden rounded-xl border border-border/60 bg-card shadow-2xs">
               <button
                 type="button"
                 onClick={() => setShowLogoutAlert(true)}
-                className="w-full flex items-center gap-3 p-3 text-left hover:bg-destructive/10 transition-colors text-destructive cursor-pointer group"
+                className="group flex w-full cursor-pointer items-center gap-3 p-3 text-left text-destructive transition-colors hover:bg-destructive/10"
               >
                 <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
                   <IconLogout className="size-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="text-sm font-medium block">Log out</span>
-                  <span className="text-sm text-destructive/70 block">
+                  <span className="block text-sm font-medium">Log out</span>
+                  <span className="block text-sm text-destructive/70">
                     Sign out of this session
                   </span>
                 </div>
@@ -310,15 +312,13 @@ export function UserSettingsSheet({ open, onOpenChange }: UserSettingsSheetProps
           <AlertDialogHeader>
             <AlertDialogTitle>Log out of VaatUI?</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to log out? You will need to sign in again to access your messages.
+              Are you sure you want to log out? You will need to sign in again
+              to access your messages.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              onClick={handleLogout}
-            >
+            <AlertDialogAction variant="destructive" onClick={handleLogout}>
               Log out
             </AlertDialogAction>
           </AlertDialogFooter>

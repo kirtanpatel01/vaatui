@@ -27,15 +27,18 @@ export function DetailsTabs({
   className,
 }: DetailsTabsProps) {
   return (
-    <div className={cn("p-3 flex flex-col flex-1 min-h-0", className)}>
+    <div className={cn("flex min-h-0 flex-1 flex-col p-3", className)}>
       {!hideSectionHeader && (
-        <span className="text-sm font-semibold tracking-wider text-muted-foreground block px-1 mb-2">
+        <span className="mb-2 block px-1 text-sm font-semibold tracking-wider text-muted-foreground">
           Shared Media & Docs
         </span>
       )}
 
-      <Tabs defaultValue={defaultTab} className="w-full flex-1 flex flex-col min-h-0">
-        <TabsList className="grid grid-cols-3 shrink-0">
+      <Tabs
+        defaultValue={defaultTab}
+        className="flex min-h-0 w-full flex-1 flex-col"
+      >
+        <TabsList className="grid shrink-0 grid-cols-3">
           <TabsTrigger
             value="photos"
             className="flex items-center justify-center gap-1"
@@ -43,7 +46,9 @@ export function DetailsTabs({
           >
             <IconPhoto className="size-3.5 shrink-0" />
             <span className="truncate">Media</span>
-            <span className="text-sm opacity-75 tabular-nums">({mediaMessages.length})</span>
+            <span className="text-sm tabular-nums opacity-75">
+              ({mediaMessages.length})
+            </span>
           </TabsTrigger>
 
           <TabsTrigger
@@ -53,7 +58,9 @@ export function DetailsTabs({
           >
             <IconFile className="size-3.5 shrink-0" />
             <span className="truncate">Files</span>
-            <span className="text-sm opacity-75 tabular-nums">({fileMessages.length})</span>
+            <span className="text-sm tabular-nums opacity-75">
+              ({fileMessages.length})
+            </span>
           </TabsTrigger>
 
           <TabsTrigger
@@ -63,11 +70,13 @@ export function DetailsTabs({
           >
             <IconLink className="size-3.5 shrink-0" />
             <span className="truncate">Links</span>
-            <span className="text-sm opacity-75 tabular-nums">({links.length})</span>
+            <span className="text-sm tabular-nums opacity-75">
+              ({links.length})
+            </span>
           </TabsTrigger>
         </TabsList>
 
-        <div className="flex-1 overflow-y-auto min-h-0 pt-3 [scrollbar-width:thin]">
+        <div className="min-h-0 flex-1 [scrollbar-width:thin] overflow-y-auto pt-3">
           <TabsContent value="photos" className="mt-0">
             <motion.div
               initial={{ opacity: 0, y: 4 }}

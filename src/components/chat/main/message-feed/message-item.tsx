@@ -49,7 +49,7 @@ export function MessageItem({
 }: MessageItemProps) {
   if ((message as ChatMessage & { isSystem?: boolean }).isSystem) {
     return (
-      <div className="flex justify-center my-2">
+      <div className="my-2 flex justify-center">
         <span className="rounded-full bg-muted/80 px-3 py-1 text-xs font-medium text-muted-foreground select-none">
           {message.text}
         </span>
@@ -116,7 +116,7 @@ export function MessageItem({
       id={`message-${message.id}`}
       onDoubleClick={handleRowDoubleClick}
       className={cn(
-        "group relative flex w-full items-center gap-1.5 transition-all duration-150 select-none py-0.5",
+        "group relative flex w-full items-center gap-1.5 py-0.5 transition-all duration-150 select-none",
         message.reactions && message.reactions.length > 0 && "mb-2.5",
         isMe ? "justify-end" : "justify-start"
       )}
@@ -149,13 +149,13 @@ export function MessageItem({
       {/* Message Card Container */}
       <div
         className={cn(
-          "relative flex flex-col max-w-[85%] sm:max-w-[70%]",
+          "relative flex max-w-[85%] flex-col sm:max-w-[70%]",
           isMe ? "items-end" : "items-start"
         )}
       >
         {/* Sender Name in group chats */}
         {!isMe && isGroup && (
-          <span className="text-xs font-semibold text-primary/90 ml-2 mb-1 select-none">
+          <span className="mb-1 ml-2 text-xs font-semibold text-primary/90 select-none">
             {message.senderName}
           </span>
         )}
@@ -164,8 +164,10 @@ export function MessageItem({
         {message.isForwarded && (
           <div
             className={cn(
-              "flex items-center gap-1 text-xs font-medium italic select-none mb-1 px-1",
-              isMe ? "text-chat-bubble-sent-foreground/75 justify-end" : "text-muted-foreground justify-start"
+              "mb-1 flex items-center gap-1 px-1 text-xs font-medium italic select-none",
+              isMe
+                ? "justify-end text-chat-bubble-sent-foreground/75"
+                : "justify-start text-muted-foreground"
             )}
           >
             <IconArrowForwardUp className="size-3.5" />
@@ -184,15 +186,21 @@ export function MessageItem({
             />
             <div
               className={cn(
-                "flex items-center gap-1 text-xs text-muted-foreground select-none px-1.5",
+                "flex items-center gap-1 px-1.5 text-xs text-muted-foreground select-none",
                 isMe ? "justify-end" : "justify-start"
               )}
             >
               <span>{message.timestamp}</span>
-              {isMe && <DeliveryStatusIcon status={message.status} className="size-3" />}
+              {isMe && (
+                <DeliveryStatusIcon
+                  status={message.status}
+                  className="size-3"
+                />
+              )}
             </div>
           </div>
-        ) : message.attachment?.type === "photo" || message.attachment?.type === "video" ? (
+        ) : message.attachment?.type === "photo" ||
+          message.attachment?.type === "video" ? (
           <div className="relative">
             <PhotoAttachmentBubble
               thumbnailUrl={message.attachment.thumbnailUrl}
@@ -213,7 +221,9 @@ export function MessageItem({
         ) : (
           <motion.div
             drag="x"
-            dragConstraints={isMe ? { left: -64, right: 0 } : { left: 0, right: 64 }}
+            dragConstraints={
+              isMe ? { left: -64, right: 0 } : { left: 0, right: 64 }
+            }
             dragElastic={0.2}
             dragSnapToOrigin
             style={{ touchAction: "pan-y" }}
@@ -235,98 +245,103 @@ export function MessageItem({
             {/* Standard Precision Bubble Card */}
             <div
               className={cn(
-              "relative rounded-2xl px-3.5 py-2 text-sm transition-all duration-200 select-text leading-relaxed",
-              isSearchActiveMatch && "ring-2 ring-primary ring-offset-2 ring-offset-background shadow-md",
-              isMe
-                ? "bg-chat-bubble-sent text-chat-bubble-sent-foreground border border-border/80 shadow-sm rounded-tr-xs"
-                : "bg-chat-bubble-received text-chat-bubble-received-foreground border border-border/60 shadow-xs hover:border-border rounded-tl-xs"
-            )}
-          >
-            {/* Quoted Reply Preview */}
-            {message.replyTo && (
-              <div className="mb-1.5">
-                <MessageReplyPreview
-                  replyTo={message.replyTo}
-                  isSentByMe={isMe}
-                />
-              </div>
-            )}
-
-            {/* Special Attachment Bubbles: Poll, Contact, File */}
-            {message.attachment?.type === "poll" && message.attachment.poll && (
-              <div className="mb-1.5">
-                <PollBubble
-                  poll={message.attachment.poll}
-                  isSentByMe={isMe}
-                  onVote={(optId) => onVotePoll?.(message.id, optId)}
-                />
-              </div>
-            )}
-
-            {message.attachment?.type === "contact" && message.attachment.contact && (
-              <div className="mb-1.5">
-                <ContactBubble
-                  contact={message.attachment.contact}
-                  isSentByMe={isMe}
-                />
-              </div>
-            )}
-
-            {message.attachment?.type === "file" && (
-              <div className="mb-1.5">
-                <FileAttachmentBubble
-                  fileName={message.attachment.fileName}
-                  fileSize={message.attachment.fileSize}
-                  url={message.attachment.url}
-                  isSentByMe={isMe}
-                />
-              </div>
-            )}
-
-            {/* Bubble Content & Inline Footer */}
-            <div className="flex flex-wrap items-end gap-x-2 gap-y-0.5">
-              {message.text && (
-                <TextBubble
-                  text={message.text}
-                  searchQuery={searchQuery}
-                  isSearchActiveMatch={isSearchActiveMatch}
-                  isSentByMe={isMe}
-                />
+                "relative rounded-2xl px-3.5 py-2 text-sm leading-relaxed transition-all duration-200 select-text",
+                isSearchActiveMatch &&
+                  "shadow-md ring-2 ring-primary ring-offset-2 ring-offset-background",
+                isMe
+                  ? "rounded-tr-xs border border-border/80 bg-chat-bubble-sent text-chat-bubble-sent-foreground shadow-sm"
+                  : "rounded-tl-xs border border-border/60 bg-chat-bubble-received text-chat-bubble-received-foreground shadow-xs hover:border-border"
+              )}
+            >
+              {/* Quoted Reply Preview */}
+              {message.replyTo && (
+                <div className="mb-1.5">
+                  <MessageReplyPreview
+                    replyTo={message.replyTo}
+                    isSentByMe={isMe}
+                  />
+                </div>
               )}
 
-              {/* Integrated Inline Timestamp & Status Indicator */}
-              <div
-                className={cn(
-                  "ml-auto inline-flex items-center gap-1 shrink-0 select-none pb-0.5",
-                  isMe ? "text-chat-bubble-sent-foreground/75" : "text-muted-foreground"
+              {/* Special Attachment Bubbles: Poll, Contact, File */}
+              {message.attachment?.type === "poll" &&
+                message.attachment.poll && (
+                  <div className="mb-1.5">
+                    <PollBubble
+                      poll={message.attachment.poll}
+                      isSentByMe={isMe}
+                      onVote={(optId) => onVotePoll?.(message.id, optId)}
+                    />
+                  </div>
                 )}
-              >
-                {message.isStarred && (
-                  <IconStar className="size-3 text-starred fill-starred shrink-0" />
+
+              {message.attachment?.type === "contact" &&
+                message.attachment.contact && (
+                  <div className="mb-1.5">
+                    <ContactBubble
+                      contact={message.attachment.contact}
+                      isSentByMe={isMe}
+                    />
+                  </div>
                 )}
-                {message.isPinned && (
-                  <IconPin className="size-3 text-primary shrink-0" />
-                )}
-                <span className="text-xs tabular-nums leading-none tracking-tight">
-                  {message.timestamp}
-                </span>
-                {isMe && (
-                  <DeliveryStatusIcon
-                    status={message.status}
-                    className="size-3"
+
+              {message.attachment?.type === "file" && (
+                <div className="mb-1.5">
+                  <FileAttachmentBubble
+                    fileName={message.attachment.fileName}
+                    fileSize={message.attachment.fileSize}
+                    url={message.attachment.url}
+                    isSentByMe={isMe}
+                  />
+                </div>
+              )}
+
+              {/* Bubble Content & Inline Footer */}
+              <div className="flex flex-wrap items-end gap-x-2 gap-y-0.5">
+                {message.text && (
+                  <TextBubble
+                    text={message.text}
+                    searchQuery={searchQuery}
+                    isSearchActiveMatch={isSearchActiveMatch}
+                    isSentByMe={isMe}
                   />
                 )}
-              </div>
-            </div>
 
-            {/* Emoji Reactions Badge */}
-            <MessageReactions
-              reactions={message.reactions}
-              isSentByMe={isMe}
-              contact={contact}
-              onReactionClick={(emoji) => onReact?.(message.id, emoji)}
-            />
-          </div>
+                {/* Integrated Inline Timestamp & Status Indicator */}
+                <div
+                  className={cn(
+                    "ml-auto inline-flex shrink-0 items-center gap-1 pb-0.5 select-none",
+                    isMe
+                      ? "text-chat-bubble-sent-foreground/75"
+                      : "text-muted-foreground"
+                  )}
+                >
+                  {message.isStarred && (
+                    <IconStar className="size-3 shrink-0 fill-starred text-starred" />
+                  )}
+                  {message.isPinned && (
+                    <IconPin className="size-3 shrink-0 text-primary" />
+                  )}
+                  <span className="text-xs leading-none tracking-tight tabular-nums">
+                    {message.timestamp}
+                  </span>
+                  {isMe && (
+                    <DeliveryStatusIcon
+                      status={message.status}
+                      className="size-3"
+                    />
+                  )}
+                </div>
+              </div>
+
+              {/* Emoji Reactions Badge */}
+              <MessageReactions
+                reactions={message.reactions}
+                isSentByMe={isMe}
+                contact={contact}
+                onReactionClick={(emoji) => onReact?.(message.id, emoji)}
+              />
+            </div>
           </motion.div>
         )}
       </div>

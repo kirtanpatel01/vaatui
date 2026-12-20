@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "delivery-status-icon",
+  "title": "Delivery Status",
+  "description": "Visual message status indicator: sending (clock), sent, delivered, read (blue ticks), failed.",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/message-feed/delivery-status-icon.tsx",
+      "content": "import { IconCheck, IconChecks, IconClock, IconAlertCircle } from \"@tabler/icons-react\"\nimport { cn } from \"cn\"\n\nexport interface DeliveryStatusIconProps {\n  status?: \"sending\" | \"sent\" | \"delivered\" | \"read\" | \"failed\" | string\n  className?: string\n}\n\nexport function DeliveryStatusIcon({ status, className }: DeliveryStatusIconProps) {\n  if (!status) return null\n\n  switch (status) {\n    case \"sending\":\n      return <IconClock className={cn(\"size-3 text-muted-foreground stroke-[2]\", className)} />\n    case \"sent\":\n      return <IconCheck className={cn(\"size-3 text-muted-foreground stroke-[2]\", className)} />\n    case \"delivered\":\n      return <IconChecks className={cn(\"size-3 text-muted-foreground stroke-[2]\", className)} />\n    case \"read\":\n      return <IconChecks className={cn(\"size-3 text-read stroke-[2.2]\", className)} />\n    case \"failed\":\n      return <IconAlertCircle className={cn(\"size-3 text-destructive stroke-[2]\", className)} />\n    default:\n      return null\n  }\n}\n\nexport default DeliveryStatusIcon\n",
+      "type": "registry:component",
+      "target": "components/chat/main/message-feed/delivery-status-icon.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

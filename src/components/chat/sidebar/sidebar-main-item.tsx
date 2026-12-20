@@ -1,13 +1,7 @@
 import * as React from "react"
-import {
-  type UserProfile,
-  type MessageContentType,
-} from "@/data/mock-contacts"
+import { type UserProfile, type MessageContentType } from "@/data/mock-contacts"
 import { formatChatTimestamp } from "@/lib/format-date"
-import {
-  Popover,
-  PopoverTrigger,
-} from "@/components/ui/popover"
+import { Popover, PopoverTrigger } from "@/components/ui/popover"
 import {
   IconAt,
   IconBellOff,
@@ -26,7 +20,7 @@ import { SidebarItemContextMenu } from "./sidebar-item-context-menu"
 import { cn } from "cn"
 
 export const sidebarMainItemVariants = cva(
-  "group relative flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition-colors select-none outline-none focus-visible:ring-2 focus-visible:ring-ring",
+  "group relative flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-ring",
   {
     variants: {
       variant: {
@@ -35,8 +29,8 @@ export const sidebarMainItemVariants = cva(
         ghost: "hover:bg-transparent",
       },
       size: {
-        default: "p-2.5 gap-3",
-        compact: "p-2 gap-2.5",
+        default: "gap-3 p-2.5",
+        compact: "gap-2.5 p-2",
       },
     },
     defaultVariants: {
@@ -47,7 +41,8 @@ export const sidebarMainItemVariants = cva(
 )
 
 export interface SidebarMainItemProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof sidebarMainItemVariants> {
   contact: UserProfile
   isActive?: boolean
@@ -66,9 +61,13 @@ function MediaIcon({ type }: { type?: MessageContentType }) {
     case "video":
       return <IconVideo className="size-3.5 shrink-0 text-muted-foreground" />
     case "audio":
-      return <IconMicrophone className="size-3.5 shrink-0 text-muted-foreground" />
+      return (
+        <IconMicrophone className="size-3.5 shrink-0 text-muted-foreground" />
+      )
     case "file":
-      return <IconFileText className="size-3.5 shrink-0 text-muted-foreground" />
+      return (
+        <IconFileText className="size-3.5 shrink-0 text-muted-foreground" />
+      )
     default:
       return null
   }
@@ -91,7 +90,8 @@ export function SidebarMainItem({
   const effectiveVariant = isActive ? "active" : (variant ?? "default")
   const [internalPopoverOpen, setInternalPopoverOpen] = React.useState(false)
 
-  const isMenuOpen = controlledMenuOpen !== undefined ? controlledMenuOpen : internalPopoverOpen
+  const isMenuOpen =
+    controlledMenuOpen !== undefined ? controlledMenuOpen : internalPopoverOpen
   const setMenuOpen = (open: boolean, eventDetails?: any) => {
     // PopoverTrigger internally triggers on normal left-click ('trigger-press')
     // We strictly block opening via standard click! It must ONLY open via context-menu (right click / two-finger tap) or long-press.
@@ -161,7 +161,9 @@ export function SidebarMainItem({
   const handleToggleUnread = (e?: React.MouseEvent) => {
     e?.stopPropagation()
     setMenuOpen(false)
-    const isCurrentlyUnread = Boolean(contact.unreadCount && contact.unreadCount > 0)
+    const isCurrentlyUnread = Boolean(
+      contact.unreadCount && contact.unreadCount > 0
+    )
     onUpdateContact?.({
       ...contact,
       unreadCount: isCurrentlyUnread ? 0 : 1,
@@ -198,7 +200,11 @@ export function SidebarMainItem({
           <button
             type="button"
             className={cn(
-              sidebarMainItemVariants({ variant: effectiveVariant, size, className })
+              sidebarMainItemVariants({
+                variant: effectiveVariant,
+                size,
+                className,
+              })
             )}
             onClick={handleClick}
             onContextMenu={handleContextMenu}
@@ -217,17 +223,17 @@ export function SidebarMainItem({
         />
 
         {/* Main Details */}
-        <div className="flex-1 min-w-0">
+        <div className="min-w-0 flex-1">
           {/* Row 1: Contact Name + Timestamp */}
           <div className="flex items-center justify-between gap-1">
-            <h4 className="text-sm font-semibold text-foreground truncate leading-tight">
+            <h4 className="truncate text-sm leading-tight font-semibold text-foreground">
               {contact.name}
             </h4>
             <span
               className={cn(
-                "text-xs shrink-0 font-normal",
+                "shrink-0 text-xs font-normal",
                 contact.unreadCount && contact.unreadCount > 0
-                  ? "text-primary font-medium"
+                  ? "font-medium text-primary"
                   : "text-muted-foreground"
               )}
             >
@@ -236,7 +242,7 @@ export function SidebarMainItem({
           </div>
 
           {/* Row 2: Message preview + Badges / Pin / Mute */}
-          <div className="flex items-center justify-between gap-1.5 mt-1">
+          <div className="mt-1 flex items-center justify-between gap-1.5">
             <SidebarItemPreview lastMessage={lastMessage} />
             <SidebarItemBadges contact={contact} />
           </div>
@@ -262,7 +268,7 @@ export function SidebarItemPreview({
   lastMessage: UserProfile["lastMessage"]
 }) {
   return (
-    <div className="flex items-center gap-1 min-w-0 text-xs">
+    <div className="flex min-w-0 items-center gap-1 text-xs">
       {lastMessage.isSentByMe && (
         <DeliveryStatusIcon status={lastMessage.status ?? "sent"} />
       )}
@@ -270,14 +276,14 @@ export function SidebarItemPreview({
       {lastMessage.isTyping ? (
         <TypingIndicator variant="text" />
       ) : lastMessage.isDraft ? (
-        <span className="text-starred font-medium truncate">
+        <span className="truncate font-medium text-starred">
           Draft:{" "}
-          <span className="text-muted-foreground font-normal">
+          <span className="font-normal text-muted-foreground">
             {lastMessage.text}
           </span>
         </span>
       ) : (
-        <span className="text-muted-foreground truncate flex items-center gap-1">
+        <span className="flex items-center gap-1 truncate text-muted-foreground">
           <MediaIcon type={lastMessage.contentType} />
           {lastMessage.emoji ? `${lastMessage.emoji} ` : ""}
           {lastMessage.authorPrefix ? (
@@ -294,11 +300,11 @@ export function SidebarItemPreview({
 
 export function SidebarItemBadges({ contact }: { contact: UserProfile }) {
   return (
-    <div className="flex items-center gap-1 shrink-0">
+    <div className="flex shrink-0 items-center gap-1">
       {contact.hasMention && (
         <span
           title="Mentioned"
-          className="flex size-4 items-center justify-center rounded-full bg-primary/20 text-primary text-xs font-bold"
+          className="flex size-4 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary"
         >
           <IconAt className="size-2.5 stroke-[3]" />
         </span>
@@ -309,13 +315,13 @@ export function SidebarItemBadges({ contact }: { contact: UserProfile }) {
       )}
 
       {contact.isPinned && (
-        <IconPin className="size-3.5 text-muted-foreground/80 rotate-45" />
+        <IconPin className="size-3.5 rotate-45 text-muted-foreground/80" />
       )}
 
       {contact.unreadCount && contact.unreadCount > 0 ? (
         <span
           className={cn(
-            "flex h-4 min-w-4 px-1 items-center justify-center rounded-full text-xs font-bold leading-none select-none",
+            "flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-xs leading-none font-bold select-none",
             contact.isMuted
               ? "bg-muted-foreground/30 text-muted-foreground"
               : "bg-primary text-primary-foreground"

@@ -1,0 +1,79 @@
+---
+title: "Call Modal"
+description: "Voice and video call dialog with mute, camera, speaker, and end-call controls."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/call-modal.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Call Modal"
+  registryName="call-modal"
+  targetPath="components/chat/main/call-modal.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react"]}
+  includeCnHelper={false}
+  docPath="/components/call-modal.md"
+/>
+
+## Usage
+
+Import and render `CallModal` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2,28]}
+/>
+
+## API reference
+
+### CallModal
+
+<PropsTable
+  items={[
+  {
+    "name": "open",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required open prop."
+  },
+  {
+    "name": "onOpenChange",
+    "type": "(open: boolean) => void",
+    "typeDetail": "(open: boolean) => void",
+    "description": "Required onOpenChange prop."
+  },
+  {
+    "name": "contact",
+    "type": "UserProfile",
+    "typeDetail": "UserProfile | undefined",
+    "description": "Optional contact prop."
+  },
+  {
+    "name": "mode",
+    "type": "\"audio\" | \"video\"",
+    "typeDetail": "\"audio\" | \"video\" | undefined",
+    "defaultValue": "\"audio\"",
+    "description": "Optional mode prop."
+  }
+]}
+/>

@@ -36,7 +36,7 @@ export const ShareContactModalMenuItem = React.forwardRef<
     ref={ref}
     type="button"
     className={cn(
-      "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-foreground hover:bg-muted transition-colors cursor-pointer select-none",
+      "flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-foreground transition-colors select-none hover:bg-muted",
       className
     )}
     {...props}
@@ -61,7 +61,8 @@ export function ShareContactModal({
   onShareContact,
 }: ShareContactModalProps) {
   const [query, setQuery] = React.useState("")
-  const [selectedContact, setSelectedContact] = React.useState<UserProfile | null>(null)
+  const [selectedContact, setSelectedContact] =
+    React.useState<UserProfile | null>(null)
 
   React.useEffect(() => {
     if (open) {
@@ -82,33 +83,35 @@ export function ShareContactModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="p-0 overflow-hidden sm:max-w-sm gap-0 flex flex-col max-h-[75vh]">
+      <DialogContent className="flex max-h-[75vh] flex-col gap-0 overflow-hidden p-0 sm:max-w-sm">
         {/* Header */}
-        <DialogHeader className="p-4 border-b">
+        <DialogHeader className="border-b p-4">
           <div className="flex items-center gap-2.5">
             <div className="flex size-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <IconUserPlus className="size-4" />
             </div>
-            <DialogTitle className="text-sm font-semibold text-foreground">Share Contact</DialogTitle>
+            <DialogTitle className="text-sm font-semibold text-foreground">
+              Share Contact
+            </DialogTitle>
           </div>
         </DialogHeader>
 
         {/* Search Bar */}
-        <div className="p-3 border-b">
+        <div className="border-b p-3">
           <div className="relative">
-            <IconSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
+            <IconSearch className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search contacts..."
-              className="w-full h-8 pl-8 pr-3 rounded-xl bg-muted/30 border border-border/80 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/80 transition-colors"
+              className="h-8 w-full rounded-xl border border-border/80 bg-muted/30 pr-3 pl-8 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary/80 focus:outline-hidden"
             />
           </div>
         </div>
 
         {/* Contact list */}
-        <div className="flex-1 overflow-y-auto p-2 space-y-1 no-scrollbar">
+        <div className="no-scrollbar flex-1 space-y-1 overflow-y-auto p-2">
           {filtered.length === 0 ? (
             <div className="py-8 text-center text-sm text-muted-foreground">
               No contacts found
@@ -121,21 +124,25 @@ export function ShareContactModal({
                 <div
                   key={c.id}
                   onClick={() => setSelectedContact(c)}
-                  className="flex items-center justify-between gap-3 p-2.5 rounded-2xl hover:bg-muted/60 transition-colors cursor-pointer select-none"
+                  className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl p-2.5 transition-colors select-none hover:bg-muted/60"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted font-semibold text-sm text-foreground">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold text-foreground">
                       {c.name[0]}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-foreground truncate">{c.name}</p>
-                      <p className="text-sm text-muted-foreground truncate">{c.phone || "+91 98250 11223"}</p>
+                      <p className="truncate text-sm font-semibold text-foreground">
+                        {c.name}
+                      </p>
+                      <p className="truncate text-sm text-muted-foreground">
+                        {c.phone || "+91 98250 11223"}
+                      </p>
                     </div>
                   </div>
 
                   <div className="flex size-5 shrink-0 items-center justify-center rounded-full border border-border">
                     {isSelected && (
-                      <div className="size-3 rounded-full bg-primary flex items-center justify-center text-primary-foreground">
+                      <div className="flex size-3 items-center justify-center rounded-full bg-primary text-primary-foreground">
                         <IconCheck className="size-2 stroke-[3]" />
                       </div>
                     )}
@@ -147,7 +154,7 @@ export function ShareContactModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2 p-3 bg-muted/30 border-t">
+        <div className="flex items-center justify-end gap-2 border-t bg-muted/30 p-3">
           <Button
             variant="ghost"
             size="sm"
@@ -165,7 +172,7 @@ export function ShareContactModal({
                 onOpenChange(false)
               }
             }}
-            className="bg-primary text-primary-foreground cursor-pointer"
+            className="cursor-pointer bg-primary text-primary-foreground"
           >
             Share
           </Button>

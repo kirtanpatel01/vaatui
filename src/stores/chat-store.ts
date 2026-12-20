@@ -1,5 +1,9 @@
 import { create } from "zustand"
-import { type UserProfile, MOCK_CONTACTS, CURRENT_USER } from "@/data/mock-contacts"
+import {
+  type UserProfile,
+  MOCK_CONTACTS,
+  CURRENT_USER,
+} from "@/data/mock-contacts"
 import {
   type ChatMessage,
   type MessageReply,
@@ -29,7 +33,9 @@ export interface ChatActions {
   setActiveContact: (contact: UserProfile) => void
 
   // Contacts
-  setContacts: (contacts: UserProfile[] | ((prev: UserProfile[]) => UserProfile[])) => void
+  setContacts: (
+    contacts: UserProfile[] | ((prev: UserProfile[]) => UserProfile[])
+  ) => void
   updateContact: (updated: UserProfile) => void
   startNewChat: (contact: { name: string; phone: string }) => void
   deleteChat: (contactId: string) => void
@@ -38,10 +44,17 @@ export interface ChatActions {
   unblockContact: (contactId: string) => void
 
   // Messages
-  sendMessage: (text: string, replyTo?: MessageReply | null, attachment?: MessageAttachment) => void
+  sendMessage: (
+    text: string,
+    replyTo?: MessageReply | null,
+    attachment?: MessageAttachment
+  ) => void
   toggleReaction: (messageId: string, emoji: string) => void
   votePoll: (messageId: string, optionId: string) => void
-  forwardMessage: (targetChatIds: string[], messageToForward: ChatMessage) => void
+  forwardMessage: (
+    targetChatIds: string[],
+    messageToForward: ChatMessage
+  ) => void
   toggleStar: (messageId: string) => void
   togglePin: (messageId: string) => void
   deleteMessage: (messageId: string) => void
@@ -75,7 +88,8 @@ export const useChatStore = create<ChatStore>((set, get) => ({
   // Actions
   setChatDetailsOpen: (open) =>
     set((state) => ({
-      chatDetailsOpen: typeof open === "function" ? open(state.chatDetailsOpen) : open,
+      chatDetailsOpen:
+        typeof open === "function" ? open(state.chatDetailsOpen) : open,
     })),
 
   toggleChatDetails: () =>
@@ -101,7 +115,8 @@ export const useChatStore = create<ChatStore>((set, get) => ({
 
   setContacts: (updater) =>
     set((state) => ({
-      contacts: typeof updater === "function" ? updater(state.contacts) : updater,
+      contacts:
+        typeof updater === "function" ? updater(state.contacts) : updater,
     })),
 
   updateContact: (updated) =>
@@ -149,7 +164,9 @@ export const useChatStore = create<ChatStore>((set, get) => ({
     set((state) => {
       const remaining = state.contacts.filter((c) => c.id !== contactId)
       const nextActiveId =
-        state.activeContactId === contactId ? remaining[0]?.id ?? "" : state.activeContactId
+        state.activeContactId === contactId
+          ? (remaining[0]?.id ?? "")
+          : state.activeContactId
       const newAllMessages = { ...state.allMessages }
       delete newAllMessages[contactId]
 
@@ -185,7 +202,9 @@ export const useChatStore = create<ChatStore>((set, get) => ({
         chatId: contactId,
         senderId: "system",
         senderName: "System",
-        text: wasBlocked ? "You unblocked this contact" : "You blocked this contact",
+        text: wasBlocked
+          ? "You unblocked this contact"
+          : "You blocked this contact",
         timestamp: "Just now",
         isSentByMe: false,
         isSystem: true,
@@ -405,7 +424,9 @@ export const useChatStore = create<ChatStore>((set, get) => ({
 
       const previewText =
         messageToForward.text ||
-        (messageToForward.attachment ? `[${messageToForward.attachment.type}]` : "Forwarded message")
+        (messageToForward.attachment
+          ? `[${messageToForward.attachment.type}]`
+          : "Forwarded message")
       const contentType = messageToForward.attachment?.type ?? "text"
 
       const nextContacts = state.contacts.map((c) =>
@@ -515,14 +536,18 @@ export const useChatStore = create<ChatStore>((set, get) => ({
 
   setEnterIsSend: (value) =>
     set((state) => ({
-      enterIsSend: typeof value === "function" ? value(state.enterIsSend) : value,
+      enterIsSend:
+        typeof value === "function" ? value(state.enterIsSend) : value,
     })),
 }))
 
 // High-level convenient selectors
 export const useActiveContact = () => {
   return useChatStore((state) => {
-    return state.contacts.find((c) => c.id === state.activeContactId) ?? state.contacts[0]
+    return (
+      state.contacts.find((c) => c.id === state.activeContactId) ??
+      state.contacts[0]
+    )
   })
 }
 

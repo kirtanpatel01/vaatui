@@ -30,8 +30,8 @@ function SidebarHeader({
   ...props
 }: SidebarHeaderProps) {
   return (
-    <div className={cn("space-y-2 p-2 min-w-0 shrink-0", className)} {...props}>
-      <div className="flex gap-2 min-w-0">
+    <div className={cn("min-w-0 shrink-0 space-y-2 p-2", className)} {...props}>
+      <div className="flex min-w-0 gap-2">
         <SidebarSearch
           value={searchValue}
           onChange={onSearchChange}

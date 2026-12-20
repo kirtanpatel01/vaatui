@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-date-separator",
+  "title": "Date Separator",
+  "description": "Sticky date divider pill grouping messages by day.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/message-feed/message-date-separator.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nexport type MessageDateSeparatorVariant =\n  | \"pill\"\n  | \"divider\"\n  | \"frosted\"\n  | \"outline\"\n  | \"sticky\"\n\nexport interface MessageDateSeparatorProps extends React.ComponentProps<\"div\"> {\n  date: string\n  variant?: MessageDateSeparatorVariant\n  sticky?: boolean\n}\n\nexport function MessageDateSeparator({\n  date,\n  variant = \"divider\",\n  sticky = false,\n  className,\n  ...props\n}: MessageDateSeparatorProps) {\n  const isSticky = sticky || variant === \"sticky\"\n\n  const renderBadge = () => {\n    switch (variant) {\n      case \"divider\":\n        return (\n          <div className=\"flex w-full items-center gap-3\">\n            <div className=\"h-px flex-1 bg-border/60\" />\n            <span className=\"rounded-md px-2 py-0.5 text-xs font-medium tracking-tight text-muted-foreground select-none\">\n              {date}\n            </span>\n            <div className=\"h-px flex-1 bg-border/60\" />\n          </div>\n        )\n\n      case \"frosted\":\n        return (\n          <span className=\"inline-flex items-center rounded-full border border-border/40 bg-background/60 px-3.5 py-1 text-xs font-medium text-foreground/80 shadow-xs backdrop-blur-md select-none transition-colors\">\n            {date}\n          </span>\n        )\n\n      case \"outline\":\n        return (\n          <span className=\"inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/90 px-3 py-0.5 text-xs font-medium text-muted-foreground shadow-2xs select-none\">\n            <span className=\"size-1.5 rounded-full bg-primary/60\" />\n            {date}\n          </span>\n        )\n\n      case \"sticky\":\n      case \"pill\":\n      default:\n        return (\n          <span className=\"inline-flex items-center rounded-full bg-secondary/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-2xs backdrop-blur-xs select-none transition-all hover:bg-secondary\">\n            {date}\n          </span>\n        )\n    }\n  }\n\n  return (\n    <div\n      className={cn(\n        \"flex items-center justify-center my-2 select-none\",\n        isSticky && \"sticky top-2 z-10\",\n        variant === \"divider\" && \"w-full my-3\",\n        className\n      )}\n      {...props}\n    >\n      {renderBadge()}\n    </div>\n  )\n}\n\nexport default MessageDateSeparator\n",
+      "type": "registry:component",
+      "target": "components/chat/main/message-feed/message-date-separator.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -16,7 +16,7 @@ function HomePage() {
         </p>
       </Container>
 
-      <div className="pointer-events-none fixed bottom-0 z-0 w-full whitespace-nowrap pt-8 bg-zinc-0 font-['Satoshi',sans-serif] text-[clamp(6rem,22vw,28rem)] font-extrabold leading-[0.75] text-zinc-50 dark:text-zinc-900/40 tracking-wider text-shadow-md text-shadow-zinc-300/50 dark:text-shadow-zinc-950">
+      <div className="bg-zinc-0 pointer-events-none fixed bottom-0 z-0 w-full pt-8 font-['Satoshi',sans-serif] text-[clamp(6rem,22vw,28rem)] leading-[0.75] font-extrabold tracking-wider whitespace-nowrap text-zinc-50 text-shadow-md text-shadow-zinc-300/50 dark:text-zinc-900/40 dark:text-shadow-zinc-950">
         vaat-ui
       </div>
     </main>

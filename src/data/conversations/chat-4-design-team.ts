@@ -32,7 +32,10 @@ export const chat4Messages: ChatMessage[] = [
     timestamp: "9:40 am",
     date: "8 Nov 2026",
     isSentByMe: false,
-    reactions: [{ emoji: "🎯", count: 5 }, { emoji: "🔥", count: 3 }],
+    reactions: [
+      { emoji: "🎯", count: 5 },
+      { emoji: "🔥", count: 3 },
+    ],
   },
   {
     id: "dt_104",
@@ -203,9 +206,11 @@ export const chat4Messages: ChatMessage[] = [
       link: {
         url: "https://vaatui.dev/preview/chat-layout",
         title: "VaatUI - Responsive Web & Desktop Chat Client",
-        description: "Modern high-performance chat interface featuring split pane view, rich media tabs, and dark mode.",
+        description:
+          "Modern high-performance chat interface featuring split pane view, rich media tabs, and dark mode.",
         domain: "vaatui.dev",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80",
+        image:
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80",
       },
     },
   },
@@ -220,7 +225,8 @@ export const chat4Messages: ChatMessage[] = [
     isSentByMe: false,
     attachment: {
       type: "photo",
-      thumbnailUrl: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80",
+      thumbnailUrl:
+        "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80",
       fileName: "Media_Tabs_Mockup_v3.png",
       fileSize: "3.4 MB",
     },

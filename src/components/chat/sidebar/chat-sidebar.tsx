@@ -86,7 +86,7 @@ export function ChatSidebar({
   return (
     <aside
       className={cn(
-        "relative h-full w-full min-w-0 rounded-xl border flex flex-col overflow-hidden",
+        "relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border",
         className
       )}
     >

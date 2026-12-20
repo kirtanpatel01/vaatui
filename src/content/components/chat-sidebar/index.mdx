@@ -1,0 +1,73 @@
+---
+title: "Sidebar"
+description: "Conversation sidebar with search, dynamic filter tabs, archived drawer, and context menu actions."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/chat-sidebar.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Sidebar"
+  registryName="chat-sidebar"
+  targetPath="components/chat/sidebar/chat-sidebar.tsx"
+  sourceCode={sourceCode}
+  dependencies={["cn"]}
+  includeCnHelper={true}
+  docPath="/components/chat-sidebar.md"
+/>
+
+## Usage
+
+Import and render `ChatSidebar` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### ChatSidebar
+
+<PropsTable
+  items={[
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  },
+  {
+    "name": "showScrollbar",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "defaultValue": "false",
+    "description": "Optional showScrollbar prop."
+  },
+  {
+    "name": "onSelectContact",
+    "type": "(contact: UserProfile) => void",
+    "typeDetail": "(contact: UserProfile) => void | undefined",
+    "description": "Optional onSelectContact prop."
+  }
+]}
+/>

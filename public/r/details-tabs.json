@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "details-tabs",
+  "title": "Media Tabs",
+  "description": "Categorized media browser tabs grouping Photos, Documents, and Extracted Links.",
+  "dependencies": [
+    "@tabler/icons-react",
+    "motion",
+    "cn"
+  ],
+  "registryDependencies": [
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/details/tabs/details-tabs.tsx",
+      "content": "import { IconPhoto, IconFile, IconLink } from \"@tabler/icons-react\"\nimport { motion } from \"motion/react\"\nimport { Tabs, TabsList, TabsTrigger, TabsContent } from \"@/components/ui/tabs\"\nimport { type ChatMessage } from \"@/data/mock-messages\"\nimport { MediaTabContent } from \"./media-tab-content\"\nimport { FilesTabContent } from \"./files-tab-content\"\nimport { LinksTabContent, type ExtractedLinkItem } from \"./links-tab-content\"\nimport { cn } from \"cn\"\n\nexport interface DetailsTabsProps {\n  mediaMessages: ChatMessage[]\n  fileMessages: ChatMessage[]\n  links: ExtractedLinkItem[]\n  onSelectMedia: (msg: ChatMessage) => void\n  defaultTab?: \"photos\" | \"files\" | \"links\"\n  hideSectionHeader?: boolean\n  className?: string\n}\n\nexport function DetailsTabs({\n  mediaMessages,\n  fileMessages,\n  links,\n  onSelectMedia,\n  defaultTab = \"photos\",\n  hideSectionHeader = false,\n  className,\n}: DetailsTabsProps) {\n  return (\n    <div className={cn(\"p-3 flex flex-col flex-1 min-h-0\", className)}>\n      {!hideSectionHeader && (\n        <span className=\"text-sm font-semibold tracking-wider text-muted-foreground block px-1 mb-2\">\n          Shared Media & Docs\n        </span>\n      )}\n\n      <Tabs defaultValue={defaultTab} className=\"w-full flex-1 flex flex-col min-h-0\">\n        <TabsList className=\"grid grid-cols-3 shrink-0\">\n          <TabsTrigger\n            value=\"photos\"\n            className=\"flex items-center justify-center gap-1\"\n            title=\"Photos and Videos\"\n          >\n            <IconPhoto className=\"size-3.5 shrink-0\" />\n            <span className=\"truncate\">Media</span>\n            <span className=\"text-sm opacity-75 tabular-nums\">({mediaMessages.length})</span>\n          </TabsTrigger>\n\n          <TabsTrigger\n            value=\"files\"\n            className=\"flex items-center justify-center gap-1\"\n            title=\"Files\"\n          >\n            <IconFile className=\"size-3.5 shrink-0\" />\n            <span className=\"truncate\">Files</span>\n            <span className=\"text-sm opacity-75 tabular-nums\">({fileMessages.length})</span>\n          </TabsTrigger>\n\n          <TabsTrigger\n            value=\"links\"\n            className=\"flex items-center justify-center gap-1\"\n            title=\"Links\"\n          >\n            <IconLink className=\"size-3.5 shrink-0\" />\n            <span className=\"truncate\">Links</span>\n            <span className=\"text-sm opacity-75 tabular-nums\">({links.length})</span>\n          </TabsTrigger>\n        </TabsList>\n\n        <div className=\"flex-1 overflow-y-auto min-h-0 pt-3 [scrollbar-width:thin]\">\n          <TabsContent value=\"photos\" className=\"mt-0\">\n            <motion.div\n              initial={{ opacity: 0, y: 4 }}\n              animate={{ opacity: 1, y: 0 }}\n              transition={{ duration: 0.14, ease: \"easeOut\" }}\n            >\n              <MediaTabContent\n                mediaMessages={mediaMessages}\n                onSelectMedia={onSelectMedia}\n              />\n            </motion.div>\n          </TabsContent>\n\n          <TabsContent value=\"files\" className=\"mt-0\">\n            <motion.div\n              initial={{ opacity: 0, y: 4 }}\n              animate={{ opacity: 1, y: 0 }}\n              transition={{ duration: 0.14, ease: \"easeOut\" }}\n            >\n              <FilesTabContent fileMessages={fileMessages} />\n            </motion.div>\n          </TabsContent>\n\n          <TabsContent value=\"links\" className=\"mt-0\">\n            <motion.div\n              initial={{ opacity: 0, y: 4 }}\n              animate={{ opacity: 1, y: 0 }}\n              transition={{ duration: 0.14, ease: \"easeOut\" }}\n            >\n              <LinksTabContent links={links} />\n            </motion.div>\n          </TabsContent>\n        </div>\n      </Tabs>\n    </div>\n  )\n}\n\nexport default DetailsTabs\n",
+      "type": "registry:component",
+      "target": "components/chat/details/tabs/details-tabs.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

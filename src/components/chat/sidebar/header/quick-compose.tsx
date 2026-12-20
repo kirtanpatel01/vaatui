@@ -99,12 +99,12 @@ export function QuickCompose({
           </InputGroup>
 
           <div className="space-y-1">
-            <span className="text-sm font-medium text-muted-foreground px-1">
+            <span className="px-1 text-sm font-medium text-muted-foreground">
               Contacts
             </span>
 
             {filteredContacts.length > 0 ? (
-              <div className="max-h-64 overflow-y-auto space-y-1">
+              <div className="max-h-64 space-y-1 overflow-y-auto">
                 {filteredContacts.map((contact) => (
                   <button
                     key={contact.phone}
@@ -112,14 +112,14 @@ export function QuickCompose({
                     onClick={() => handleSelect(contact)}
                     className="flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition-colors hover:bg-muted/70 active:bg-muted"
                   >
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground font-semibold">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary font-semibold text-secondary-foreground">
                       <IconUser className="size-5 text-muted-foreground" />
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium leading-none truncate">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm leading-none font-medium">
                         {contact.name}
                       </p>
-                      <p className="text-sm text-muted-foreground mt-1 truncate">
+                      <p className="mt-1 truncate text-sm text-muted-foreground">
                         {contact.phone}
                       </p>
                     </div>

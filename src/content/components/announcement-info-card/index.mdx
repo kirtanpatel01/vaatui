@@ -1,0 +1,60 @@
+---
+title: "Announcement Info"
+description: "Broadcast channel card with subscriber count, channel description, and mute toggle."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/details/announcement-info-card.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Announcement Info"
+  registryName="announcement-info-card"
+  targetPath="components/chat/details/announcement-info-card.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react"]}
+  includeCnHelper={false}
+  docPath="/components/announcement-info-card.md"
+/>
+
+## Usage
+
+Import and render `AnnouncementInfoCard` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,7]}
+/>
+
+## API reference
+
+### AnnouncementInfoCard
+
+<PropsTable
+  items={[
+  {
+    "name": "contact",
+    "type": "UserProfile",
+    "typeDetail": "UserProfile",
+    "description": "Required contact prop."
+  }
+]}
+/>

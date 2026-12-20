@@ -1,0 +1,84 @@
+---
+title: "Filter Tabs"
+description: "Horizontal scrollable filter tabs (All, Unread, Favorites, Groups) with add tab button."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/header/filter-tabs.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Filter Tabs"
+  registryName="filter-tabs"
+  targetPath="components/chat/sidebar/header/filter-tabs.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","motion","cn"]}
+  includeCnHelper={true}
+  docPath="/components/filter-tabs.md"
+/>
+
+## Usage
+
+Import and render `FilterTab` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2,10]}
+/>
+
+## API reference
+
+### FilterTab
+
+<PropsTable
+  items={[
+  {
+    "name": "tabs",
+    "type": "FilterTabItem[]",
+    "typeDetail": "FilterTabItem[] | undefined",
+    "description": "Optional tabs prop."
+  },
+  {
+    "name": "activeTab",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional activeTab prop."
+  },
+  {
+    "name": "defaultActiveTab",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional defaultActiveTab prop."
+  },
+  {
+    "name": "onTabChange",
+    "type": "(tabId: string) => void",
+    "typeDetail": "(tabId: string) => void | undefined",
+    "description": "Optional onTabChange prop."
+  },
+  {
+    "name": "onAddTab",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onAddTab prop."
+  }
+]}
+/>

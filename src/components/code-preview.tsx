@@ -53,13 +53,13 @@ export function CodePreview({
         <TabsPrimitive.List className="relative flex w-fit items-center gap-5 px-3">
           <TabsPrimitive.Tab
             value="preview"
-            className="cursor-pointer py-2.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground data-active:text-foreground"
+            className="cursor-pointer py-2.5 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground data-active:text-foreground"
           >
             Preview
           </TabsPrimitive.Tab>
           <TabsPrimitive.Tab
             value="code"
-            className="cursor-pointer py-2.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground data-active:text-foreground"
+            className="cursor-pointer py-2.5 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground data-active:text-foreground"
           >
             Code
           </TabsPrimitive.Tab>
@@ -68,7 +68,7 @@ export function CodePreview({
 
         <TabsPrimitive.Panel value="preview" className="outline-none">
           <div className="h-96 rounded-lg border border-border bg-background">
-            <div className="flex size-full items-center justify-center overflow-auto p-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex size-full [scrollbar-width:none] items-center justify-center overflow-auto p-6 [&::-webkit-scrollbar]:hidden">
               {children}
             </div>
           </div>
@@ -82,7 +82,7 @@ export function CodePreview({
             <CodeBlockContent className="no-scrollbar h-96 overflow-auto">
               {highlightedHtml ? (
                 <div
-                  className="[&_pre]:m-0 [&_pre]:bg-transparent! [&_pre]:p-0 [&_code]:font-mono"
+                  className="[&_code]:font-mono [&_pre]:m-0 [&_pre]:bg-transparent! [&_pre]:p-0"
                   dangerouslySetInnerHTML={{ __html: highlightedHtml }}
                 />
               ) : (

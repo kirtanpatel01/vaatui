@@ -45,7 +45,10 @@ export const chat12Messages: ChatMessage[] = [
     timestamp: "6:00 pm",
     date: "Sunday",
     isSentByMe: false,
-    reactions: [{ emoji: "💃", count: 8 }, { emoji: "🕺", count: 6 }],
+    reactions: [
+      { emoji: "💃", count: 8 },
+      { emoji: "🕺", count: 6 },
+    ],
   },
   {
     id: "gm_2",
@@ -80,11 +83,15 @@ export const chat12Messages: ChatMessage[] = [
     isSentByMe: false,
     attachment: {
       type: "photo",
-      thumbnailUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&auto=format&fit=crop&q=80",
+      thumbnailUrl:
+        "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&auto=format&fit=crop&q=80",
       fileName: "VIP_Passes_2026.jpg",
       fileSize: "1.9 MB",
     },
-    reactions: [{ emoji: "🔥", count: 7 }, { emoji: "🎉", count: 5 }],
+    reactions: [
+      { emoji: "🔥", count: 7 },
+      { emoji: "🎉", count: 5 },
+    ],
   },
   {
     id: "gm_104",

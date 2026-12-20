@@ -29,7 +29,10 @@ function renderHighlightedText(
 
   return parts.map((part, i) =>
     regex.test(part) ? (
-      <mark key={i} className={cn("transition-colors duration-150", highlightClass)}>
+      <mark
+        key={i}
+        className={cn("transition-colors duration-150", highlightClass)}
+      >
         {part}
       </mark>
     ) : (
@@ -50,18 +53,36 @@ export function TextBubble({
   // If search query active, highlight search query
   if (searchQuery.trim()) {
     return (
-      <p className={cn("whitespace-pre-wrap break-words leading-relaxed select-text", className)} {...props}>
-        {renderHighlightedText(text, searchQuery, isSentByMe, isSearchActiveMatch)}
+      <p
+        className={cn(
+          "leading-relaxed break-words whitespace-pre-wrap select-text",
+          className
+        )}
+        {...props}
+      >
+        {renderHighlightedText(
+          text,
+          searchQuery,
+          isSentByMe,
+          isSearchActiveMatch
+        )}
       </p>
     )
   }
 
   // Tokenize URLs and @mentions
-  const tokenRegex = /(https?:\/\/[^\s<>"'()]+|www\.[^\s<>"'()]+|@[A-Za-z0-9_\s]+?(?=[.,!?]?(\s|$)))/gi
+  const tokenRegex =
+    /(https?:\/\/[^\s<>"'()]+|www\.[^\s<>"'()]+|@[A-Za-z0-9_\s]+?(?=[.,!?]?(\s|$)))/gi
   const parts = text.split(tokenRegex).filter(Boolean)
 
   return (
-    <p className={cn("whitespace-pre-wrap break-words leading-relaxed select-text", className)} {...props}>
+    <p
+      className={cn(
+        "leading-relaxed break-words whitespace-pre-wrap select-text",
+        className
+      )}
+      {...props}
+    >
       {parts.map((part, i) => {
         // 1. Link / URL
         if (/^(https?:\/\/|www\.)/i.test(part)) {
@@ -74,14 +95,14 @@ export function TextBubble({
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               className={cn(
-                "font-medium underline underline-offset-2 break-all transition-opacity hover:opacity-80 inline-flex items-center gap-0.5 cursor-pointer",
+                "inline-flex cursor-pointer items-center gap-0.5 font-medium break-all underline underline-offset-2 transition-opacity hover:opacity-80",
                 isSentByMe
                   ? "text-chat-bubble-sent-foreground underline decoration-chat-bubble-sent-foreground/60 hover:text-chat-bubble-sent-foreground/80"
                   : "text-primary decoration-primary/60 hover:text-primary/80"
               )}
             >
               <span>{part}</span>
-              <IconExternalLink className="size-3 inline-block shrink-0 opacity-80" />
+              <IconExternalLink className="inline-block size-3 shrink-0 opacity-80" />
             </a>
           )
         }
@@ -96,7 +117,7 @@ export function TextBubble({
                 onMentionClick?.(part)
               }}
               className={cn(
-                "inline-flex items-center font-semibold rounded-md px-1 py-0.2 mx-0.5 transition-colors cursor-pointer select-none",
+                "py-0.2 mx-0.5 inline-flex cursor-pointer items-center rounded-md px-1 font-semibold transition-colors select-none",
                 isSentByMe
                   ? "bg-chat-bubble-sent-foreground/20 text-chat-bubble-sent-foreground hover:bg-chat-bubble-sent-foreground/30"
                   : "bg-primary/15 text-primary hover:bg-primary/25"

@@ -16,16 +16,18 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-50 flex h-14 w-full items-center border-b border-border/40 bg-background/80 backdrop-blur-md select-none shrink-0">
+    <header className="sticky top-0 z-50 flex h-14 w-full shrink-0 items-center border-b border-border/40 bg-background/80 backdrop-blur-md select-none">
       <Container className="flex h-full items-center justify-between">
         {/* Left: Brand Logo & Links */}
         <div className="flex items-center gap-6">
           <Link
             to="/"
-            className="flex items-center gap-2.5 font-bold text-foreground hover:opacity-90 transition-opacity"
+            className="flex items-center gap-2.5 font-bold text-foreground transition-opacity hover:opacity-90"
           >
             <Logo size={28} className="text-foreground" />
-            <span className="font-heading text-lg tracking-normal font-normal">VaatUI</span>
+            <span className="font-heading text-lg font-normal tracking-normal">
+              VaatUI
+            </span>
           </Link>
 
           <nav className="flex items-center gap-4 text-sm font-medium">
@@ -34,7 +36,7 @@ export function SiteHeader() {
               className={cn(
                 "transition-colors hover:text-foreground",
                 pathname === "/preview"
-                  ? "text-foreground font-semibold"
+                  ? "font-semibold text-foreground"
                   : "text-muted-foreground"
               )}
             >
@@ -45,22 +47,11 @@ export function SiteHeader() {
               className={cn(
                 "transition-colors hover:text-foreground",
                 pathname.startsWith("/components")
-                  ? "text-foreground font-semibold"
+                  ? "font-semibold text-foreground"
                   : "text-muted-foreground"
               )}
             >
               Components
-            </Link>
-            <Link
-              to="/typing-indicator"
-              className={cn(
-                "transition-colors hover:text-foreground",
-                pathname === "/typing-indicator"
-                  ? "text-foreground font-semibold"
-                  : "text-muted-foreground"
-              )}
-            >
-              Typing Indicator
             </Link>
           </nav>
         </div>

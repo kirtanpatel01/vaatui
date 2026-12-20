@@ -28,12 +28,16 @@ function SidebarMain({
   onUpdateContact,
   onDeleteChat,
 }: SidebarMainProps) {
-  const [activeMenuContactId, setActiveMenuContactId] = React.useState<string | null>(null)
+  const [activeMenuContactId, setActiveMenuContactId] = React.useState<
+    string | null
+  >(null)
   const containerRef = React.useRef<HTMLDivElement>(null)
   const [canScrollDown, setCanScrollDown] = React.useState(false)
 
   // Count how many chats are archived
-  const archivedCount = contacts.filter((c) => c.tabs.includes("archived")).length
+  const archivedCount = contacts.filter((c) =>
+    c.tabs.includes("archived")
+  ).length
 
   // Filter regular contacts based on active tab:
   // - In all tabs: exclude archived chats from regular view
@@ -78,14 +82,17 @@ function SidebarMain({
   }
 
   return (
-    <div className={cn("relative flex-1 min-h-0 flex flex-col", className)}>
+    <div className={cn("relative flex min-h-0 flex-1 flex-col", className)}>
       {showScrollbar ? (
-        <ScrollArea className="flex-1 min-h-0">
-          <div className="px-2 py-1 space-y-0.5 divide-y divide-border/20">
-            <ArchivedChatsTrigger count={archivedCount} onClick={onOpenArchived} />
+        <ScrollArea className="min-h-0 flex-1">
+          <div className="space-y-0.5 divide-y divide-border/20 px-2 py-1">
+            <ArchivedChatsTrigger
+              count={archivedCount}
+              onClick={onOpenArchived}
+            />
 
             {filteredContacts.length === 0 ? (
-              <div className="flex h-32 items-center justify-center text-xs text-muted-foreground text-center px-4">
+              <div className="flex h-32 items-center justify-center px-4 text-center text-xs text-muted-foreground">
                 No conversations in this tab
               </div>
             ) : (
@@ -111,13 +118,16 @@ function SidebarMain({
           <div
             ref={containerRef}
             onScroll={checkScroll}
-            className="flex-1 min-h-0 overflow-y-auto no-scrollbar scroll-smooth"
+            className="no-scrollbar min-h-0 flex-1 overflow-y-auto scroll-smooth"
           >
-            <div className="px-2 py-1 space-y-0.5 divide-y divide-border/20">
-              <ArchivedChatsTrigger count={archivedCount} onClick={onOpenArchived} />
+            <div className="space-y-0.5 divide-y divide-border/20 px-2 py-1">
+              <ArchivedChatsTrigger
+                count={archivedCount}
+                onClick={onOpenArchived}
+              />
 
               {filteredContacts.length === 0 ? (
-                <div className="flex h-32 items-center justify-center text-xs text-muted-foreground text-center px-4">
+                <div className="flex h-32 items-center justify-center px-4 text-center text-xs text-muted-foreground">
                   No conversations in this tab
                 </div>
               ) : (
@@ -143,14 +153,14 @@ function SidebarMain({
           <div
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute bottom-0 left-0 right-0 h-12 transition-opacity duration-300",
+              "pointer-events-none absolute right-0 bottom-0 left-0 h-12 transition-opacity duration-300",
               canScrollDown ? "opacity-100" : "opacity-0"
             )}
           >
             {/* Layer 1: soft blur */}
-            <div className="absolute inset-0 backdrop-blur-[2px] [mask-image:linear-gradient(to_bottom,transparent_0%,black_35%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_35%)]" />
+            <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0%,black_35%)] backdrop-blur-[2px] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_35%)]" />
             {/* Layer 2: deep blur towards bottom */}
-            <div className="absolute inset-0 backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,transparent_30%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_30%,black_100%)]" />
+            <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_30%,black_100%)] backdrop-blur-[6px] [-webkit-mask-image:linear-gradient(to_bottom,transparent_30%,black_100%)]" />
             {/* Layer 3: subtle background fade to blend seamlessly into footer */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/30 to-background/85" />
           </div>

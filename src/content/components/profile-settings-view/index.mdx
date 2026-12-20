@@ -1,0 +1,60 @@
+---
+title: "Profile Settings"
+description: "Profile editor view for name, username, about bio, and avatar."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/sidebar/settings/profile-settings-view.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Profile Settings"
+  registryName="profile-settings-view"
+  targetPath="components/chat/sidebar/settings/profile-settings-view.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react"]}
+  includeCnHelper={false}
+  docPath="/components/profile-settings-view.md"
+/>
+
+## Usage
+
+Import and render `ProfileSettingsView` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### ProfileSettingsView
+
+<PropsTable
+  items={[
+  {
+    "name": "onBack",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onBack prop."
+  }
+]}
+/>

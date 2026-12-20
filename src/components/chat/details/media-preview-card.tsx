@@ -1,4 +1,9 @@
-import { IconChevronRight, IconPlayerPlayFilled, IconFileText, IconLink } from "@tabler/icons-react"
+import {
+  IconChevronRight,
+  IconPlayerPlayFilled,
+  IconFileText,
+  IconLink,
+} from "@tabler/icons-react"
 import { type ChatMessage } from "@/data/mock-messages"
 import { type ExtractedLinkItem } from "./tabs/links-tab-content"
 
@@ -27,13 +32,13 @@ export function MediaPreviewCard({
       <button
         type="button"
         onClick={() => onOpenMediaView("photos")}
-        className="w-full flex items-center justify-between px-4 py-1.5 text-left hover:bg-muted/40 transition-colors group cursor-pointer"
+        className="group flex w-full cursor-pointer items-center justify-between px-4 py-1.5 text-left transition-colors hover:bg-muted/40"
       >
         <span className="text-sm font-semibold text-foreground">
           Media, links and docs
         </span>
-        <div className="flex items-center gap-1 text-muted-foreground group-hover:text-foreground transition-colors">
-          <span className="text-xs tabular-nums font-medium">{totalCount}</span>
+        <div className="flex items-center gap-1 text-muted-foreground transition-colors group-hover:text-foreground">
+          <span className="text-xs font-medium tabular-nums">{totalCount}</span>
           <IconChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </div>
       </button>
@@ -56,7 +61,7 @@ export function MediaPreviewCard({
                       onSelectMedia(msg)
                     }
                   }}
-                  className="group/thumb relative aspect-square w-full overflow-hidden rounded-lg bg-muted border border-border/60 cursor-pointer shadow-2xs hover:border-primary/60 transition-all duration-150"
+                  className="group/thumb relative aspect-square w-full cursor-pointer overflow-hidden rounded-lg border border-border/60 bg-muted shadow-2xs transition-all duration-150 hover:border-primary/60"
                   title={
                     isLastWithOverflow
                       ? `View all ${mediaMessages.length} photos & videos`
@@ -71,7 +76,7 @@ export function MediaPreviewCard({
                       loading="lazy"
                     />
                   ) : (
-                    <div className="size-full flex items-center justify-center text-muted-foreground text-sm">
+                    <div className="flex size-full items-center justify-center text-sm text-muted-foreground">
                       {isVideo ? "🎥" : "🖼️"}
                     </div>
                   )}
@@ -80,14 +85,14 @@ export function MediaPreviewCard({
                   {isVideo && !isLastWithOverflow && (
                     <div className="absolute inset-0 flex items-center justify-center bg-background/30 text-foreground">
                       <div className="flex size-5 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-xs">
-                        <IconPlayerPlayFilled className="size-2.5 ml-0.5" />
+                        <IconPlayerPlayFilled className="ml-0.5 size-2.5" />
                       </div>
                     </div>
                   )}
 
                   {/* "+N More" Overlay on 3rd Thumbnail */}
                   {isLastWithOverflow && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-background/80 backdrop-blur-2xs text-foreground font-semibold text-sm transition-colors hover:bg-background/70">
+                    <div className="backdrop-blur-2xs absolute inset-0 flex items-center justify-center bg-background/80 text-sm font-semibold text-foreground transition-colors hover:bg-background/70">
                       +{remainingCount}
                     </div>
                   )}
@@ -100,17 +105,18 @@ export function MediaPreviewCard({
           <button
             type="button"
             onClick={() => onOpenMediaView("files")}
-            className="w-full flex items-center gap-2.5 p-2 rounded-lg bg-muted/40 hover:bg-muted/70 transition-colors border border-border/50 text-left cursor-pointer"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-border/50 bg-muted/40 p-2 text-left transition-colors hover:bg-muted/70"
           >
             <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
               <IconFileText className="size-4" />
             </div>
             <div className="min-w-0 flex-1">
-              <span className="text-sm font-medium text-foreground block truncate">
+              <span className="block truncate text-sm font-medium text-foreground">
                 {fileMessages[0].attachment?.fileName || "Document"}
               </span>
-              <span className="text-xs text-muted-foreground block">
-                {fileMessages[0].attachment?.fileSize || "File"} • Tap to view all files
+              <span className="block text-xs text-muted-foreground">
+                {fileMessages[0].attachment?.fileSize || "File"} • Tap to view
+                all files
               </span>
             </div>
           </button>
@@ -119,22 +125,22 @@ export function MediaPreviewCard({
           <button
             type="button"
             onClick={() => onOpenMediaView("links")}
-            className="w-full flex items-center gap-2.5 p-2 rounded-lg bg-muted/40 hover:bg-muted/70 transition-colors border border-border/50 text-left cursor-pointer"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-border/50 bg-muted/40 p-2 text-left transition-colors hover:bg-muted/70"
           >
             <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
               <IconLink className="size-4" />
             </div>
             <div className="min-w-0 flex-1">
-              <span className="text-sm font-medium text-foreground block truncate">
+              <span className="block truncate text-sm font-medium text-foreground">
                 {links[0].title || links[0].domain}
               </span>
-              <span className="text-xs text-muted-foreground block truncate">
+              <span className="block truncate text-xs text-muted-foreground">
                 {links[0].url}
               </span>
             </div>
           </button>
         ) : (
-          <p className="text-xs text-muted-foreground/70 py-1">
+          <p className="py-1 text-xs text-muted-foreground/70">
             No media, links, or docs shared yet
           </p>
         )}

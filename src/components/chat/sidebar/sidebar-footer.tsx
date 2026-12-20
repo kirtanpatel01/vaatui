@@ -6,13 +6,16 @@ export interface SidebarFooterProps {
   onOpenSettings?: () => void
 }
 
-export function SidebarFooter({ className, onOpenSettings }: SidebarFooterProps) {
+export function SidebarFooter({
+  className,
+  onOpenSettings,
+}: SidebarFooterProps) {
   const currentUser = useChatStore((s) => s.currentUser)
 
   return (
     <div
       className={cn(
-        "p-2 border-t border-border/40 bg-background/80 backdrop-blur-xs flex items-center justify-between gap-2 shrink-0 select-none",
+        "flex shrink-0 items-center justify-between gap-2 border-t border-border/40 bg-background/80 p-2 backdrop-blur-xs select-none",
         className
       )}
     >
@@ -20,11 +23,11 @@ export function SidebarFooter({ className, onOpenSettings }: SidebarFooterProps)
       <button
         type="button"
         onClick={onOpenSettings}
-        className="flex items-center gap-2.5 min-w-0 flex-1 p-1 rounded-lg hover:bg-muted/60 transition-colors text-left cursor-pointer group"
+        className="group flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-lg p-1 text-left transition-colors hover:bg-muted/60"
         title="Open Settings & Profile"
       >
         {/* User Avatar */}
-        <div className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold text-xs overflow-hidden">
+        <div className="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-xs font-semibold text-primary-foreground">
           {currentUser.avatar ? (
             <img
               src={currentUser.avatar}
@@ -40,20 +43,19 @@ export function SidebarFooter({ className, onOpenSettings }: SidebarFooterProps)
                 .join("")}
             </span>
           )}
-          <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-online ring-2 ring-background" />
+          <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full bg-online ring-2 ring-background" />
         </div>
 
         {/* User Info */}
-        <div className="flex-1 min-w-0">
-          <p className="text-xs font-semibold leading-tight text-foreground truncate group-hover:text-primary transition-colors">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-xs leading-tight font-semibold text-foreground transition-colors group-hover:text-primary">
             {currentUser.name}
           </p>
-          <p className="text-xs text-muted-foreground truncate">
+          <p className="truncate text-xs text-muted-foreground">
             {currentUser.thought || currentUser.phone || currentUser.username}
           </p>
         </div>
       </button>
-
     </div>
   )
 }

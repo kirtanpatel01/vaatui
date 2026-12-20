@@ -16,12 +16,12 @@ export function PendingAttachmentPreview({
 }: PendingAttachmentPreviewProps) {
   return (
     <div className={cn("flex items-center", className)} {...props}>
-      <div className="inline-flex items-center gap-2.5 rounded-2xl bg-muted/70 border border-border/70 p-1.5 pr-2.5 text-xs shadow-xs max-w-sm animate-in fade-in-0 zoom-in-95 duration-100">
+      <div className="inline-flex max-w-sm animate-in items-center gap-2.5 rounded-2xl border border-border/70 bg-muted/70 p-1.5 pr-2.5 text-xs shadow-xs duration-100 fade-in-0 zoom-in-95">
         {attachment.thumbnailUrl ? (
           <img
             src={attachment.thumbnailUrl}
             alt="Upload preview"
-            className="size-9 rounded-xl object-cover ring-1 ring-border/50 shrink-0"
+            className="size-9 shrink-0 rounded-xl object-cover ring-1 ring-border/50"
           />
         ) : (
           <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -29,17 +29,19 @@ export function PendingAttachmentPreview({
           </div>
         )}
         <div className="min-w-0 pr-1">
-          <p className="font-semibold text-foreground text-xs truncate max-w-[180px] leading-tight">
+          <p className="max-w-[180px] truncate text-xs leading-tight font-semibold text-foreground">
             {attachment.fileName || "Attachment"}
           </p>
-          <p className="text-xs text-muted-foreground mt-0.5">{attachment.fileSize}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            {attachment.fileSize}
+          </p>
         </div>
 
         {onRemove && (
           <button
             type="button"
             onClick={onRemove}
-            className="text-muted-foreground hover:text-foreground p-1 rounded-full hover:bg-background/80 transition-colors cursor-pointer shrink-0 ml-1"
+            className="ml-1 shrink-0 cursor-pointer rounded-full p-1 text-muted-foreground transition-colors hover:bg-background/80 hover:text-foreground"
             title="Remove attachment"
             aria-label="Remove attachment"
           >

@@ -1,0 +1,129 @@
+---
+title: "Message Actions"
+description: "Quick reaction and action popover (reply, copy, forward, star, pin, delete)."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/main/message-feed/message-actions-popover.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Message Actions"
+  registryName="message-actions-popover"
+  targetPath="components/chat/main/message-feed/message-actions-popover.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@emoji-mart/data","@emoji-mart/react","@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/message-actions-popover.md"
+/>
+
+## Usage
+
+Import and render `MessageActionButtons` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1]}
+/>
+
+## API reference
+
+### MessageActionButtons
+
+<PropsTable
+  items={[
+  {
+    "name": "isSentByMe",
+    "type": "boolean",
+    "typeDetail": "boolean",
+    "description": "Required isSentByMe prop."
+  },
+  {
+    "name": "isStarred",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "defaultValue": "false",
+    "description": "Optional isStarred prop."
+  },
+  {
+    "name": "isPinned",
+    "type": "boolean",
+    "typeDetail": "boolean | undefined",
+    "defaultValue": "false",
+    "description": "Optional isPinned prop."
+  },
+  {
+    "name": "contentType",
+    "type": "\"text\" | \"photo\" | \"audio\" | \"file\" | \"video\"...",
+    "typeDetail": "\"text\" | \"photo\" | \"audio\" | \"file\" | \"video\" | \"location\" | string | undefined",
+    "defaultValue": "\"text\"",
+    "description": "Optional contentType prop."
+  },
+  {
+    "name": "onReply",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onReply prop."
+  },
+  {
+    "name": "onCopy",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onCopy prop."
+  },
+  {
+    "name": "onForward",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onForward prop."
+  },
+  {
+    "name": "onStar",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onStar prop."
+  },
+  {
+    "name": "onPin",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onPin prop."
+  },
+  {
+    "name": "onDelete",
+    "type": "() => void",
+    "typeDetail": "() => void | undefined",
+    "description": "Optional onDelete prop."
+  },
+  {
+    "name": "onQuickReaction",
+    "type": "(emoji: string) => void",
+    "typeDetail": "(emoji: string) => void | undefined",
+    "description": "Optional onQuickReaction prop."
+  },
+  {
+    "name": "className",
+    "type": "string",
+    "typeDetail": "string | undefined",
+    "description": "Optional className prop."
+  }
+]}
+/>

@@ -1,0 +1,66 @@
+---
+title: "Media Grid"
+description: "Grid of shared photos and videos inside the details media tab."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/details/tabs/media-tab-content.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Media Grid"
+  registryName="media-tab-content"
+  targetPath="components/chat/details/tabs/media-tab-content.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react"]}
+  includeCnHelper={false}
+  docPath="/components/media-tab-content.md"
+/>
+
+## Usage
+
+Import and render `MediaTabContent` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,9]}
+/>
+
+## API reference
+
+### MediaTabContent
+
+<PropsTable
+  items={[
+  {
+    "name": "mediaMessages",
+    "type": "ChatMessage[]",
+    "typeDetail": "ChatMessage[]",
+    "description": "Required mediaMessages prop."
+  },
+  {
+    "name": "onSelectMedia",
+    "type": "(msg: ChatMessage) => void",
+    "typeDetail": "(msg: ChatMessage) => void",
+    "description": "Required onSelectMedia prop."
+  }
+]}
+/>

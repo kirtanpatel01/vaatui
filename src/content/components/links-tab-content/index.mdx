@@ -1,0 +1,60 @@
+---
+title: "Links List"
+description: "List of shared URLs and link previews inside the details links tab."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/details/tabs/links-tab-content.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Links List"
+  registryName="links-tab-content"
+  targetPath="components/chat/details/tabs/links-tab-content.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react"]}
+  includeCnHelper={false}
+  docPath="/components/links-tab-content.md"
+/>
+
+## Usage
+
+Import and render `LinksTabContent` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[1,6]}
+/>
+
+## API reference
+
+### LinksTabContent
+
+<PropsTable
+  items={[
+  {
+    "name": "links",
+    "type": "ExtractedLinkItem[]",
+    "typeDetail": "ExtractedLinkItem[]",
+    "description": "Required links prop."
+  }
+]}
+/>

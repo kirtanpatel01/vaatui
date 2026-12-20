@@ -37,7 +37,11 @@ export function formatChatTimestamp(timestamp: string | Date | number): string {
 
   // Today -> "3:14 pm"
   if (diffDays === 0) {
-    return date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", hour12: true })
+    return date.toLocaleTimeString([], {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    })
   }
 
   // Yesterday
@@ -62,4 +66,3 @@ export function formatChatTimestamp(timestamp: string | Date | number): string {
     year: "2-digit",
   })
 }
-

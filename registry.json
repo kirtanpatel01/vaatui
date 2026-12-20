@@ -4,16 +4,1222 @@
   "homepage": "https://github.com/kirtanpatel01/vaatui",
   "items": [
     {
+      "name": "chat-layout",
+      "type": "registry:component",
+      "title": "Chat Layout",
+      "description": "Full responsive 3-panel chat application layout with resizable sidebar, main feed, and details drawer.",
+      "dependencies": [
+        "motion",
+        "cn"
+      ],
+      "registryDependencies": [
+        "resizable"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/chat-layout.tsx",
+          "type": "registry:component",
+          "target": "components/chat/chat-layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-sidebar",
+      "type": "registry:component",
+      "title": "Sidebar",
+      "description": "Conversation sidebar with search, dynamic filter tabs, archived drawer, and context menu actions.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/chat-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/chat-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-main",
+      "type": "registry:component",
+      "title": "Chat Panel",
+      "description": "Active chat panel combining header, search, pinned messages, feed, and input bar.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/chat-main.tsx",
+          "type": "registry:component",
+          "target": "components/chat/chat-main.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-details",
+      "type": "registry:component",
+      "title": "Chat Details",
+      "description": "Side drawer displaying contact profile, media gallery, shared docs, links, and group members.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/chat-details.tsx",
+          "type": "registry:component",
+          "target": "components/chat/chat-details.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-input-bar",
+      "type": "registry:component",
+      "title": "Input Bar",
+      "description": "Composed chat input with attachment menu, voice note recorder, emoji picker, and send action.",
+      "dependencies": [
+        "motion",
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/chat-input-bar.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/chat-input-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "voice-recorder",
+      "type": "registry:component",
+      "title": "Voice Recorder",
+      "description": "Active voice recording overlay with real-time audio waveform frequencies, timer, and playback controls.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/attachments/voice-recorder.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/attachments/voice-recorder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "attachment-menu",
+      "type": "registry:component",
+      "title": "Attachment Menu",
+      "description": "Plus button popover menu for photo, file, camera, contact, and poll attachments.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/attachments/attachment-menu.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/attachments/attachment-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:component",
+      "title": "Emoji Picker",
+      "description": "Emoji Mart popover picker with theme detection and cursor-accurate insertion.",
+      "dependencies": [
+        "@emoji-mart/data",
+        "@emoji-mart/react",
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/attachments/emoji-picker.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/attachments/emoji-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-reply-bar",
+      "type": "registry:component",
+      "title": "Reply Bar",
+      "description": "Quoted message preview bar shown above the text input when replying.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-reply-bar.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-reply-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pending-attachment-preview",
+      "type": "registry:component",
+      "title": "Attachment Preview",
+      "description": "Compact chip preview of media or document attachments pending send.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/attachments/pending-attachment-preview.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/attachments/pending-attachment-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "camera-modal",
+      "type": "registry:component",
+      "title": "Camera",
+      "description": "Live camera capture modal with real-time video stream and snapshot shutter.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/attachments/camera-modal.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/attachments/camera-modal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "create-poll-modal",
+      "type": "registry:component",
+      "title": "Create Poll",
+      "description": "Interactive dialog for composing multi-choice polls with multiple vote toggling.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/attachments/create-poll-modal.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/attachments/create-poll-modal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-contact-modal",
+      "type": "registry:component",
+      "title": "Share Contact",
+      "description": "Modal dialog to select and share a contact profile card with direct search.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/attachments/share-contact-modal.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/attachments/share-contact-modal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gif-picker",
+      "type": "registry:component",
+      "title": "GIF Picker",
+      "description": "Animated Tenor GIF search and picker popover.",
+      "dependencies": [
+        "@tanstack/react-query",
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/attachments/gif-picker.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/attachments/gif-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-bubble",
+      "type": "registry:component",
+      "title": "Text Bubble",
+      "description": "Rich text message bubble supporting links, mentions, and search keyword highlighting.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/text-bubble.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/text-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "voice-note-bubble",
+      "type": "registry:component",
+      "title": "Voice Note",
+      "description": "Audio voice note player with scrubbing waveform bars, duration ticker, and play/pause controls.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/voice-note-bubble.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/voice-note-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "photo-attachment-bubble",
+      "type": "registry:component",
+      "title": "Photo Bubble",
+      "description": "Photo and media bubble with thumbnail, image preview, timestamp overlay, and caption.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/photo-attachment-bubble.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/photo-attachment-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-attachment-bubble",
+      "type": "registry:component",
+      "title": "File Bubble",
+      "description": "Document and file attachment card with extension icon, file size, and download action.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/file-attachment-bubble.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/file-attachment-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "poll-bubble",
+      "type": "registry:component",
+      "title": "Poll Bubble",
+      "description": "Interactive poll bubble with voting, option percentages, and voter count indicators.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/poll-bubble.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/poll-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-bubble",
+      "type": "registry:component",
+      "title": "Contact Bubble",
+      "description": "VCard profile contact card with direct message shortcut button.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/contact-bubble.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/contact-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link-attachment-bubble",
+      "type": "registry:component",
+      "title": "Link Bubble",
+      "description": "Rich OpenGraph link card with image banner, domain badge, and preview text.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/link-attachment-bubble.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/link-attachment-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-reactions",
+      "type": "registry:component",
+      "title": "Reactions",
+      "description": "Interactive emoji reaction badges with count and active user reaction highlight.",
+      "dependencies": [
+        "motion",
+        "@emoji-mart/data",
+        "@emoji-mart/react",
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/message-reactions.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/message-reactions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-reply-preview",
+      "type": "registry:component",
+      "title": "Reply Preview",
+      "description": "Quoted parent message chip embedded inside a reply message bubble.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/message-reply-preview.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/message-reply-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "delivery-status-icon",
+      "type": "registry:component",
+      "title": "Delivery Status",
+      "description": "Visual message status indicator: sending (clock), sent, delivered, read (blue ticks), failed.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/delivery-status-icon.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/delivery-status-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-date-separator",
+      "type": "registry:component",
+      "title": "Date Separator",
+      "description": "Sticky date divider pill grouping messages by day.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/message-date-separator.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/message-date-separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-avatar",
+      "type": "registry:component",
+      "title": "Avatar",
+      "description": "Universal avatar with size variants, online status dot, and fallback badges.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/ui/chat-avatar.tsx",
+          "type": "registry:component",
+          "target": "components/chat/ui/chat-avatar.tsx"
+        }
+      ]
+    },
+    {
       "name": "typing-indicator",
       "type": "registry:component",
       "title": "Typing Indicator",
-      "description": "Animated typing indicator with dots and text variants for chat interfaces.",
-      "dependencies": ["cn"],
+      "description": "Animated 3-dot typing wave or text indicator for chat feeds and sidebar rows.",
+      "dependencies": [
+        "motion",
+        "cn"
+      ],
       "files": [
         {
           "path": "src/components/chat/ui/typing-indicator.tsx",
           "type": "registry:component",
           "target": "components/chat/ui/typing-indicator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-main-item",
+      "type": "registry:component",
+      "title": "Chat Item",
+      "description": "Conversation row with avatar, last message preview, unread count badge, and context menu.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/sidebar-main-item.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/sidebar-main-item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-header",
+      "type": "registry:component",
+      "title": "Sidebar Header",
+      "description": "Top sidebar header with search input, compose new chat button, and filter tabs.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/header/sidebar-header.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/header/sidebar-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filter-tabs",
+      "type": "registry:component",
+      "title": "Filter Tabs",
+      "description": "Horizontal scrollable filter tabs (All, Unread, Favorites, Groups) with add tab button.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "motion",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/header/filter-tabs.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/header/filter-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-search",
+      "type": "registry:component",
+      "title": "Sidebar Search",
+      "description": "Search bar with focus keyboard shortcut pill (`/`) and instant filter callback.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "input-group",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/header/sidebar-search.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/header/sidebar-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-footer",
+      "type": "registry:component",
+      "title": "Sidebar Footer",
+      "description": "Bottom profile card with user avatar, status pill, and settings gear launcher.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/sidebar-footer.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/sidebar-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "user-settings-sheet",
+      "type": "registry:component",
+      "title": "User Settings",
+      "description": "Comprehensive settings sheet covering Profile, Appearance (Dark/Light mode), and Privacy.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "alert-dialog",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/settings/user-settings-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/settings/user-settings-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "archived-chats-sheet",
+      "type": "registry:component",
+      "title": "Archived Chats",
+      "description": "Slide-out sheet listing archived conversations with quick restore and delete actions.",
+      "dependencies": [
+        "motion",
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/archived-chats-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/archived-chats-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-header",
+      "type": "registry:component",
+      "title": "Chat Header",
+      "description": "Active conversation top bar with participant avatar, online status, search bar, and options menu.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/chat-header.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/chat-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-header-search",
+      "type": "registry:component",
+      "title": "Header Search",
+      "description": "Animated expanding search bar with match counter (`x/y`) and previous/next navigation.",
+      "dependencies": [
+        "motion",
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/chat-header-search.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/chat-header-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-header-options-menu",
+      "type": "registry:component",
+      "title": "Header Menu",
+      "description": "Dropdown menu for muting notifications, viewing starred/pinned messages, exporting, clearing, or blocking.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "dropdown-menu",
+        "alert-dialog",
+        "button",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/chat-header-options-menu.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/chat-header-options-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pinned-message-bar",
+      "type": "registry:component",
+      "title": "Pinned Bar",
+      "description": "Header notification strip for pinned messages with jump-to-message navigation.",
+      "dependencies": [
+        "motion",
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/pinned-message-bar.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/pinned-message-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "forward-message-dialog",
+      "type": "registry:component",
+      "title": "Forward Dialog",
+      "description": "Multi-select modal dialog to forward messages to multiple direct or group chats.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "button",
+        "kbd",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/forward-message-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/forward-message-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "saved-messages-sheet",
+      "type": "registry:component",
+      "title": "Saved Messages",
+      "description": "Slide-out browser for all starred and pinned messages with bulk unpin and delete.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "sheet",
+        "button",
+        "dropdown-menu",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/saved-messages-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/saved-messages-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "details-hero",
+      "type": "registry:component",
+      "title": "Details Hero",
+      "description": "Prominent contact profile hero banner with avatar, status text, and quick call/mute actions.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/details/details-hero.tsx",
+          "type": "registry:component",
+          "target": "components/chat/details/details-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-info-card",
+      "type": "registry:component",
+      "title": "Contact Info",
+      "description": "Direct contact info card with mutual groups, block button, and clear chat actions.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "separator",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/details/contact-info-card.tsx",
+          "type": "registry:component",
+          "target": "components/chat/details/contact-info-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "group-info-card",
+      "type": "registry:component",
+      "title": "Group Info",
+      "description": "Group profile card showing members list, admin badges, and online indicators.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "separator",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/details/group-info-card.tsx",
+          "type": "registry:component",
+          "target": "components/chat/details/group-info-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "announcement-info-card",
+      "type": "registry:component",
+      "title": "Announcement Info",
+      "description": "Broadcast channel card with subscriber count, channel description, and mute toggle.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/details/announcement-info-card.tsx",
+          "type": "registry:component",
+          "target": "components/chat/details/announcement-info-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "details-tabs",
+      "type": "registry:component",
+      "title": "Media Tabs",
+      "description": "Categorized media browser tabs grouping Photos, Documents, and Extracted Links.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "motion",
+        "cn"
+      ],
+      "registryDependencies": [
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/details/tabs/details-tabs.tsx",
+          "type": "registry:component",
+          "target": "components/chat/details/tabs/details-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "media-lightbox-modal",
+      "type": "registry:component",
+      "title": "Media Lightbox",
+      "description": "Full-screen media lightbox modal with zoom, rotation, forwarding, and download tools.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/details/tabs/media-lightbox-modal.tsx",
+          "type": "registry:component",
+          "target": "components/chat/details/tabs/media-lightbox-modal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quick-compose",
+      "type": "registry:component",
+      "title": "Quick Compose",
+      "description": "Circular plus icon button that opens a contact search and new chat dialog.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/header/quick-compose.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/header/quick-compose.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-to-bottom",
+      "type": "registry:component",
+      "title": "Scroll Bottom",
+      "description": "Floating button to jump back to the latest message with an optional unread count badge.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/scroll-to-bottom-button.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/scroll-to-bottom-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "unread-divider",
+      "type": "registry:component",
+      "title": "Unread Divider",
+      "description": "Horizontal divider marking where unread messages begin in a conversation.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/unread-divider.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/unread-divider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropzone-overlay",
+      "type": "registry:component",
+      "title": "Dropzone Overlay",
+      "description": "Drag-and-drop overlay shown over the chat panel when dragging files to send.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/attachments/dropzone-overlay.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/attachments/dropzone-overlay.tsx"
+        }
+      ]
+    },
+    {
+      "name": "call-modal",
+      "type": "registry:component",
+      "title": "Call Modal",
+      "description": "Voice and video call dialog with mute, camera, speaker, and end-call controls.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/call-modal.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/call-modal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "details-header",
+      "type": "registry:component",
+      "title": "Details Header",
+      "description": "Top header bar for the chat details panel with close action.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/details/details-header.tsx",
+          "type": "registry:component",
+          "target": "components/chat/details/details-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "media-preview-card",
+      "type": "registry:component",
+      "title": "Media Preview",
+      "description": "Compact media thumbnail grid preview in the details panel.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/details/media-preview-card.tsx",
+          "type": "registry:component",
+          "target": "components/chat/details/media-preview-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "media-tab-content",
+      "type": "registry:component",
+      "title": "Media Grid",
+      "description": "Grid of shared photos and videos inside the details media tab.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/details/tabs/media-tab-content.tsx",
+          "type": "registry:component",
+          "target": "components/chat/details/tabs/media-tab-content.tsx"
+        }
+      ]
+    },
+    {
+      "name": "files-tab-content",
+      "type": "registry:component",
+      "title": "Files List",
+      "description": "List of shared documents and files inside the details files tab.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/details/tabs/files-tab-content.tsx",
+          "type": "registry:component",
+          "target": "components/chat/details/tabs/files-tab-content.tsx"
+        }
+      ]
+    },
+    {
+      "name": "links-tab-content",
+      "type": "registry:component",
+      "title": "Links List",
+      "description": "List of shared URLs and link previews inside the details links tab.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/details/tabs/links-tab-content.tsx",
+          "type": "registry:component",
+          "target": "components/chat/details/tabs/links-tab-content.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-autocomplete",
+      "type": "registry:component",
+      "title": "Mention Menu",
+      "description": "Floating autocomplete menu for mentioning group members or @all.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/attachments/mention-autocomplete.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/attachments/mention-autocomplete.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-actions-popover",
+      "type": "registry:component",
+      "title": "Message Actions",
+      "description": "Quick reaction and action popover (reply, copy, forward, star, pin, delete).",
+      "dependencies": [
+        "@emoji-mart/data",
+        "@emoji-mart/react",
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/main/message-feed/message-actions-popover.tsx",
+          "type": "registry:component",
+          "target": "components/chat/main/message-feed/message-actions-popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-item-context-menu",
+      "type": "registry:component",
+      "title": "Chat Context Menu",
+      "description": "Context menu for pinning, muting, marking unread, archiving, or deleting a chat.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/sidebar-item-context-menu.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/sidebar-item-context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "create-tab-sheet",
+      "type": "registry:component",
+      "title": "Create Tab",
+      "description": "Slide-out sheet to create custom filter tabs with selected conversations.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "checkbox",
+        "scroll-area",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/header/create-tab-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/header/create-tab-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "profile-settings-view",
+      "type": "registry:component",
+      "title": "Profile Settings",
+      "description": "Profile editor view for name, username, about bio, and avatar.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/settings/profile-settings-view.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/settings/profile-settings-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "appearance-settings-view",
+      "type": "registry:component",
+      "title": "Appearance Settings",
+      "description": "Theme mode and Enter-to-send preference controls.",
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "switch",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/settings/appearance-settings-view.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/settings/appearance-settings-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "privacy-settings-view",
+      "type": "registry:component",
+      "title": "Privacy Settings",
+      "description": "Blocked contacts management view.",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/chat/sidebar/settings/privacy-settings-view.tsx",
+          "type": "registry:component",
+          "target": "components/chat/sidebar/settings/privacy-settings-view.tsx"
         }
       ]
     }

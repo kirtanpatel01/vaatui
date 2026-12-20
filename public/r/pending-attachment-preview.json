@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pending-attachment-preview",
+  "title": "Attachment Preview",
+  "description": "Compact chip preview of media or document attachments pending send.",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/attachments/pending-attachment-preview.tsx",
+      "content": "import * as React from \"react\"\nimport { IconFile, IconX } from \"@tabler/icons-react\"\nimport { type MessageAttachment } from \"@/data/mock-messages\"\nimport { cn } from \"cn\"\n\nexport interface PendingAttachmentPreviewProps extends React.HTMLAttributes<HTMLDivElement> {\n  attachment: MessageAttachment\n  onRemove?: () => void\n}\n\nexport function PendingAttachmentPreview({\n  attachment,\n  onRemove,\n  className,\n  ...props\n}: PendingAttachmentPreviewProps) {\n  return (\n    <div className={cn(\"flex items-center\", className)} {...props}>\n      <div className=\"inline-flex items-center gap-2.5 rounded-2xl bg-muted/70 border border-border/70 p-1.5 pr-2.5 text-xs shadow-xs max-w-sm animate-in fade-in-0 zoom-in-95 duration-100\">\n        {attachment.thumbnailUrl ? (\n          <img\n            src={attachment.thumbnailUrl}\n            alt=\"Upload preview\"\n            className=\"size-9 rounded-xl object-cover ring-1 ring-border/50 shrink-0\"\n          />\n        ) : (\n          <div className=\"flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary\">\n            <IconFile className=\"size-4.5\" />\n          </div>\n        )}\n        <div className=\"min-w-0 pr-1\">\n          <p className=\"font-semibold text-foreground text-xs truncate max-w-[180px] leading-tight\">\n            {attachment.fileName || \"Attachment\"}\n          </p>\n          <p className=\"text-xs text-muted-foreground mt-0.5\">{attachment.fileSize}</p>\n        </div>\n\n        {onRemove && (\n          <button\n            type=\"button\"\n            onClick={onRemove}\n            className=\"text-muted-foreground hover:text-foreground p-1 rounded-full hover:bg-background/80 transition-colors cursor-pointer shrink-0 ml-1\"\n            title=\"Remove attachment\"\n            aria-label=\"Remove attachment\"\n          >\n            <IconX className=\"size-3.5\" />\n          </button>\n        )}\n      </div>\n    </div>\n  )\n}\n\nexport default PendingAttachmentPreview\n",
+      "type": "registry:component",
+      "target": "components/chat/main/attachments/pending-attachment-preview.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

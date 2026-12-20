@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link-attachment-bubble",
+  "title": "Link Bubble",
+  "description": "Rich OpenGraph link card with image banner, domain badge, and preview text.",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/main/message-feed/link-attachment-bubble.tsx",
+      "content": "import { IconExternalLink, IconLink } from \"@tabler/icons-react\"\nimport { type LinkPreviewData } from \"@/data/mock-messages\"\nimport { useState } from \"react\"\nimport { cn } from \"cn\"\n\nexport interface LinkAttachmentBubbleProps {\n  link?: LinkPreviewData\n  url?: string\n  isSentByMe: boolean\n  className?: string\n}\n\nexport function LinkAttachmentBubble({\n  link,\n  url,\n  isSentByMe,\n  className,\n}: LinkAttachmentBubbleProps) {\n  const [imgError, setImgError] = useState(false)\n  const targetUrl = link?.url || url || \"\"\n  const domain =\n    link?.domain ||\n    (targetUrl\n      ? targetUrl.replace(/^(?:https?:\\/\\/)?(?:www\\.)?([^/]+).*/, \"$1\")\n      : \"link\")\n  const iconSrc =\n    link?.image ||\n    (domain && domain !== \"link\"\n      ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`\n      : \"\")\n\n  const handleOpen = (e: React.MouseEvent) => {\n    e.stopPropagation()\n    if (!targetUrl) return\n    const href = targetUrl.startsWith(\"http\") ? targetUrl : `https://${targetUrl}`\n    window.open(href, \"_blank\", \"noopener,noreferrer\")\n  }\n\n  return (\n    <div\n      onClick={handleOpen}\n      role=\"link\"\n      tabIndex={0}\n      onKeyDown={(e) => {\n        if (e.key === \"Enter\" || e.key === \" \") {\n          e.preventDefault()\n          handleOpen(e as unknown as React.MouseEvent)\n        }\n      }}\n      className={cn(\n        \"group/link flex items-center gap-2.5 w-full max-w-[280px] rounded-xl px-3 py-2 transition-colors cursor-pointer select-none\",\n        isSentByMe\n          ? \"bg-primary-foreground/10 hover:bg-primary-foreground/15 text-primary-foreground\"\n          : \"bg-background/70 hover:bg-background text-foreground border border-border/50\",\n        className\n      )}\n    >\n      {iconSrc && !imgError ? (\n        <img\n          src={iconSrc}\n          alt={link?.title || domain}\n          onError={() => setImgError(true)}\n          className=\"size-9 rounded-lg object-cover shrink-0 bg-muted\"\n        />\n      ) : (\n        <IconLink className=\"size-4 shrink-0 opacity-70\" />\n      )}\n\n      <div className=\"flex-1 min-w-0\">\n        <p className=\"text-xs font-medium truncate leading-tight\">\n          {link?.title || domain}\n        </p>\n        <p\n          className={cn(\n            \"text-xs truncate leading-tight mt-0.5\",\n            isSentByMe ? \"text-primary-foreground/65\" : \"text-muted-foreground\"\n          )}\n        >\n          {domain}\n        </p>\n      </div>\n\n      <IconExternalLink\n        className={cn(\n          \"size-3.5 shrink-0 opacity-60\",\n          isSentByMe ? \"text-primary-foreground\" : \"text-muted-foreground\"\n        )}\n      />\n    </div>\n  )\n}\n\nexport default LinkAttachmentBubble\n",
+      "type": "registry:component",
+      "target": "components/chat/main/message-feed/link-attachment-bubble.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

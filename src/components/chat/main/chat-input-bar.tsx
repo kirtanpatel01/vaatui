@@ -1,12 +1,7 @@
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { Button } from "@/components/ui/button"
-import {
-  IconGif,
-  IconAt,
-  IconMicrophone,
-  IconSend,
-} from "@tabler/icons-react"
+import { IconGif, IconAt, IconMicrophone, IconSend } from "@tabler/icons-react"
 import CameraModal from "./attachments/camera-modal"
 import CreatePollModal from "./attachments/create-poll-modal"
 import ShareContactModal from "./attachments/share-contact-modal"
@@ -70,14 +65,17 @@ export function ChatInputBar({
   const [contactModalOpen, setContactModalOpen] = React.useState(false)
 
   // Selected file / photo attachment pending send
-  const [pendingAttachment, setPendingAttachment] = React.useState<MessageAttachment | null>(null)
+  const [pendingAttachment, setPendingAttachment] =
+    React.useState<MessageAttachment | null>(null)
 
   // Voice recording state
   const [isRecording, setIsRecording] = React.useState(false)
   const [isPaused, setIsPaused] = React.useState(false)
   const [recordingSeconds, setRecordingSeconds] = React.useState(0)
   // Continuous scrolling history of waveform bars (like Telegram / WhatsApp)
-  const [liveFrequencies, setLiveFrequencies] = React.useState<number[]>(new Array(36).fill(12))
+  const [liveFrequencies, setLiveFrequencies] = React.useState<number[]>(
+    new Array(36).fill(12)
+  )
 
   const mediaRecorderRef = React.useRef<MediaRecorder | null>(null)
   const audioChunksRef = React.useRef<Blob[]>([])
@@ -103,7 +101,8 @@ export function ChatInputBar({
   React.useEffect(() => {
     return () => {
       if (recordingTimerRef.current) clearInterval(recordingTimerRef.current)
-      if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current)
+      if (animationFrameRef.current)
+        cancelAnimationFrame(animationFrameRef.current)
       if (audioContextRef.current) {
         audioContextRef.current.close().catch(() => {})
       }
@@ -125,7 +124,8 @@ export function ChatInputBar({
       streamRef.current = stream
 
       // Set up real Web Audio API Analyser to read user's mic frequencies
-      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext
+      const AudioContextClass =
+        window.AudioContext || (window as any).webkitAudioContext
       const audioCtx = new AudioContextClass()
       audioContextRef.current = audioCtx
 
@@ -180,11 +180,17 @@ export function ChatInputBar({
           const targetBars = 26
           const step = Math.max(1, Math.floor(history.length / targetBars))
           waveform = []
-          for (let i = 0; i < history.length && waveform.length < targetBars; i += step) {
+          for (
+            let i = 0;
+            i < history.length && waveform.length < targetBars;
+            i += step
+          ) {
             waveform.push(history[i])
           }
         } else {
-          waveform = [30, 50, 75, 90, 60, 45, 80, 65, 40, 70, 95, 55, 35, 85, 40, 60]
+          waveform = [
+            30, 50, 75, 90, 60, 45, 80, 65, 40, 70, 95, 55, 35, 85, 40, 60,
+          ]
         }
 
         // Automatically dispatch voice note message
@@ -231,7 +237,10 @@ export function ChatInputBar({
         const avg = sum / (endBin - startBin)
 
         // Amplify vocal sensitivity and clamp between 12% and 100%
-        const normalized = Math.min(100, Math.max(12, Math.round((avg / 140) * 100)))
+        const normalized = Math.min(
+          100,
+          Math.max(12, Math.round((avg / 140) * 100))
+        )
 
         // Push new beat every ~80ms so waveform smoothly flows/forwards from right to left
         if (now - lastPushTime >= 80) {
@@ -250,12 +259,17 @@ export function ChatInputBar({
     } catch (err) {
       console.error("Microphone access failed:", err)
       setIsRecording(false)
-      alert("Could not access microphone. Please check your browser audio permissions.")
+      alert(
+        "Could not access microphone. Please check your browser audio permissions."
+      )
     }
   }
 
   const pauseVoiceRecording = () => {
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state === "recording") {
+    if (
+      mediaRecorderRef.current &&
+      mediaRecorderRef.current.state === "recording"
+    ) {
       mediaRecorderRef.current.pause()
       setIsPaused(true)
       if (recordingTimerRef.current) {
@@ -270,7 +284,10 @@ export function ChatInputBar({
   }
 
   const resumeVoiceRecording = () => {
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state === "paused") {
+    if (
+      mediaRecorderRef.current &&
+      mediaRecorderRef.current.state === "paused"
+    ) {
       mediaRecorderRef.current.resume()
       setIsPaused(false)
 
@@ -292,7 +309,10 @@ export function ChatInputBar({
             sum += dataArray[i]
           }
           const avg = sum / (endBin - startBin)
-          const normalized = Math.min(100, Math.max(12, Math.round((avg / 140) * 100)))
+          const normalized = Math.min(
+            100,
+            Math.max(12, Math.round((avg / 140) * 100))
+          )
 
           if (now - lastPushTime >= 80) {
             lastPushTime = now
@@ -313,7 +333,10 @@ export function ChatInputBar({
       recordingTimerRef.current = null
     }
 
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+    if (
+      mediaRecorderRef.current &&
+      mediaRecorderRef.current.state !== "inactive"
+    ) {
       mediaRecorderRef.current.stop()
     }
   }
@@ -332,7 +355,10 @@ export function ChatInputBar({
       audioContextRef.current = null
     }
 
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+    if (
+      mediaRecorderRef.current &&
+      mediaRecorderRef.current.state !== "inactive"
+    ) {
       mediaRecorderRef.current.ondataavailable = null
       mediaRecorderRef.current.onstop = null
       mediaRecorderRef.current.stop()
@@ -427,7 +453,8 @@ export function ChatInputBar({
     const textAfterCursor = text.slice(cursor)
 
     const atIndex = textBeforeCursor.lastIndexOf("@")
-    const newPrefix = atIndex >= 0 ? textBeforeCursor.slice(0, atIndex) : textBeforeCursor
+    const newPrefix =
+      atIndex >= 0 ? textBeforeCursor.slice(0, atIndex) : textBeforeCursor
     const newFullText = newPrefix + mentionTag + textAfterCursor
 
     setText(newFullText)
@@ -460,7 +487,11 @@ export function ChatInputBar({
     })
   }
 
-  const handleCreatePoll = (question: string, options: string[], allowMultiple: boolean) => {
+  const handleCreatePoll = (
+    question: string,
+    options: string[],
+    allowMultiple: boolean
+  ) => {
     onSendMessage?.("", {
       type: "poll",
       poll: {
@@ -530,7 +561,7 @@ export function ChatInputBar({
   return (
     <div
       className={cn(
-        "relative z-30 flex flex-col gap-2 p-3 bg-background/95 backdrop-blur-md border-t border-border/40 w-full",
+        "relative z-30 flex w-full flex-col gap-2 border-t border-border/40 bg-background/95 p-3 backdrop-blur-md",
         className
       )}
       {...props}
@@ -555,10 +586,7 @@ export function ChatInputBar({
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
           >
-            <MessageReplyBar
-              replyingTo={replyingTo}
-              onCancel={onCancelReply}
-            />
+            <MessageReplyBar replyingTo={replyingTo} onCancel={onCancelReply} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -585,7 +613,7 @@ export function ChatInputBar({
         />
       ) : (
         /* Main Bar with Plus icon, Input, and Actions */
-        <div className="flex items-center gap-2 w-full">
+        <div className="flex w-full items-center gap-2">
           {/* Plus (+) Attachments Menu */}
           <AttachmentMenu
             open={attachmentOpen}
@@ -606,7 +634,7 @@ export function ChatInputBar({
           />
 
           {/* Input Textarea Container */}
-          <div className="flex-1 min-w-0 flex items-center rounded-2xl bg-secondary/50 border border-border/40 px-3.5 py-2 focus-within:ring-2 focus-within:ring-ring focus-within:border-transparent transition-all">
+          <div className="flex min-w-0 flex-1 items-center rounded-2xl border border-border/40 bg-secondary/50 px-3.5 py-2 transition-all focus-within:border-transparent focus-within:ring-2 focus-within:ring-ring">
             <textarea
               ref={textareaRef}
               rows={1}
@@ -614,11 +642,11 @@ export function ChatInputBar({
               onChange={handleTextChange}
               onKeyDown={handleKeyDown}
               placeholder={placeholder}
-              className="w-full resize-none bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none max-h-32 leading-relaxed"
+              className="max-h-32 w-full resize-none bg-transparent text-sm leading-relaxed text-foreground outline-none placeholder:text-muted-foreground"
             />
 
             {/* Right inline icons: Emoji, GIF, Mention (group only) */}
-            <div className="flex items-center gap-1 ml-2 text-muted-foreground shrink-0 select-none">
+            <div className="ml-2 flex shrink-0 items-center gap-1 text-muted-foreground select-none">
               {/* Emoji Mart Picker Popover */}
               <EmojiPicker
                 open={emojiOpen}
@@ -635,7 +663,7 @@ export function ChatInputBar({
                 <button
                   type="button"
                   className={cn(
-                    "p-1 hover:text-foreground transition-colors cursor-pointer",
+                    "cursor-pointer p-1 transition-colors hover:text-foreground",
                     gifOpen && "text-foreground"
                   )}
                   aria-label="Insert GIF"
@@ -654,7 +682,7 @@ export function ChatInputBar({
                     textareaRef.current?.focus()
                   }}
                   className={cn(
-                    "p-1 hover:text-foreground transition-colors cursor-pointer",
+                    "cursor-pointer p-1 transition-colors hover:text-foreground",
                     mentionOpen && "text-primary"
                   )}
                   aria-label="Mention group member"

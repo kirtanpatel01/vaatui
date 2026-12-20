@@ -40,7 +40,8 @@ export function PinnedMessageBar({
     if (msg.text) return msg.text
     if (msg.attachment?.type === "photo") return "Photo"
     if (msg.attachment?.type === "audio") return "Voice note"
-    if (msg.attachment?.type === "file") return msg.attachment.fileName || "File document"
+    if (msg.attachment?.type === "file")
+      return msg.attachment.fileName || "File document"
     return "Message"
   }
 
@@ -51,34 +52,34 @@ export function PinnedMessageBar({
       transition={{ duration: 0.15, ease: "easeOut" }}
       onClick={() => onJumpToMessage(currentMsg.id)}
       className={cn(
-        "relative z-20 flex h-9 w-full items-center justify-between border-b border-border/50 bg-background/95 px-3.5 text-xs backdrop-blur-md transition-all cursor-pointer select-none hover:bg-muted/40",
+        "relative z-20 flex h-9 w-full cursor-pointer items-center justify-between border-b border-border/50 bg-background/95 px-3.5 text-xs backdrop-blur-md transition-all select-none hover:bg-muted/40",
         className
       )}
     >
-      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
         {/* Vertical Pin icon (upright, 0deg) */}
-        <IconPin className="size-3.5 shrink-0 text-muted-foreground stroke-[2]" />
+        <IconPin className="size-3.5 shrink-0 stroke-[2] text-muted-foreground" />
 
         {/* Only the message text/content */}
-        <p className="min-w-0 flex-1 truncate text-xs text-foreground/90 font-normal">
+        <p className="min-w-0 flex-1 truncate text-xs font-normal text-foreground/90">
           {getPreviewText(currentMsg)}
         </p>
 
         {/* Counter indicator if multiple pins */}
         {totalCount > 1 && (
-          <span className="text-xs font-medium text-muted-foreground shrink-0 tabular-nums">
+          <span className="shrink-0 text-xs font-medium text-muted-foreground tabular-nums">
             {currentIndex + 1}/{totalCount}
           </span>
         )}
       </div>
 
       {/* Right controls */}
-      <div className="flex items-center gap-1 shrink-0 ml-2">
+      <div className="ml-2 flex shrink-0 items-center gap-1">
         {totalCount > 1 && (
           <button
             type="button"
             onClick={handleNextPin}
-            className="flex size-5 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
+            className="flex size-5 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             title="Next pinned message"
           >
             <IconChevronRight className="size-3.5" />
@@ -92,7 +93,7 @@ export function PinnedMessageBar({
               e.stopPropagation()
               onUnpin(currentMsg.id)
             }}
-            className="flex size-5 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
+            className="flex size-5 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             title="Unpin message"
           >
             <IconX className="size-3" />

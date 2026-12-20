@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-header",
+  "title": "Sidebar Header",
+  "description": "Top sidebar header with search input, compose new chat button, and filter tabs.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/sidebar/header/sidebar-header.tsx",
+      "content": "import * as React from \"react\"\nimport SidebarSearch from \"./sidebar-search\"\nimport QuickCompose from \"./quick-compose\"\nimport FilterTabs, { type FilterTabItem } from \"./filter-tabs\"\nimport { cn } from \"cn\"\n\ninterface SidebarHeaderProps extends React.ComponentProps<\"div\"> {\n  searchValue?: string\n  onSearchChange?: (event: React.ChangeEvent<HTMLInputElement>) => void\n  onSearch?: (value: string) => void\n  onNewChat?: () => void\n  onSelectContact?: (contact: { name: string; phone: string }) => void\n  tabs?: FilterTabItem[]\n  activeTab?: string\n  onTabChange?: (tabId: string) => void\n  onAddTab?: () => void\n}\n\nfunction SidebarHeader({\n  className,\n  searchValue,\n  onSearchChange,\n  onSearch,\n  onNewChat,\n  onSelectContact,\n  tabs,\n  activeTab,\n  onTabChange,\n  onAddTab,\n  ...props\n}: SidebarHeaderProps) {\n  return (\n    <div className={cn(\"space-y-2 p-2 min-w-0 shrink-0\", className)} {...props}>\n      <div className=\"flex gap-2 min-w-0\">\n        <SidebarSearch\n          value={searchValue}\n          onChange={onSearchChange}\n          onSearch={onSearch}\n        />\n        <QuickCompose onOpen={onNewChat} onSelectContact={onSelectContact} />\n      </div>\n\n      <FilterTabs\n        tabs={tabs}\n        activeTab={activeTab}\n        onTabChange={onTabChange}\n        onAddTab={onAddTab}\n      />\n    </div>\n  )\n}\n\nexport { SidebarHeader }\nexport default SidebarHeader\n",
+      "type": "registry:component",
+      "target": "components/chat/sidebar/header/sidebar-header.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

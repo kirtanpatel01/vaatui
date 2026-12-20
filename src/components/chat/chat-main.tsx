@@ -1,5 +1,9 @@
 import * as React from "react"
-import { useChatStore, useActiveContact, useActiveMessages } from "@/stores/chat-store"
+import {
+  useChatStore,
+  useActiveContact,
+  useActiveMessages,
+} from "@/stores/chat-store"
 import ChatHeader from "./main/chat-header"
 import MessageFeed from "./main/message-feed"
 import ChatInputBar from "./main/chat-input-bar"
@@ -28,11 +32,14 @@ export function ChatMain({ className, showScrollbar = false }: ChatMainProps) {
   const toggleChatDetails = useChatStore((s) => s.toggleChatDetails)
 
   const [replyingTo, setReplyingTo] = React.useState<ChatMessage | null>(null)
-  const [forwardingMessage, setForwardingMessage] = React.useState<ChatMessage | null>(null)
+  const [forwardingMessage, setForwardingMessage] =
+    React.useState<ChatMessage | null>(null)
   const [forwardDialogOpen, setForwardDialogOpen] = React.useState(false)
 
   // Starred & Pinned Messages Modal state
-  const [savedModalType, setSavedModalType] = React.useState<"starred" | "pinned" | null>(null)
+  const [savedModalType, setSavedModalType] = React.useState<
+    "starred" | "pinned" | null
+  >(null)
 
   // Search state
   const [isSearchOpen, setIsSearchOpen] = React.useState(false)
@@ -53,7 +60,10 @@ export function ChatMain({ className, showScrollbar = false }: ChatMainProps) {
 
   // Scroll to active match when currentMatchIndex or matchingMessages change
   React.useEffect(() => {
-    if (matchingMessages.length > 0 && currentMatchIndex < matchingMessages.length) {
+    if (
+      matchingMessages.length > 0 &&
+      currentMatchIndex < matchingMessages.length
+    ) {
       const activeMatch = matchingMessages[currentMatchIndex]
       const el = document.getElementById(`message-${activeMatch.id}`)
       if (el) {
@@ -69,7 +79,9 @@ export function ChatMain({ className, showScrollbar = false }: ChatMainProps) {
 
   const handlePrevMatch = () => {
     if (matchingMessages.length === 0) return
-    setCurrentMatchIndex((prev) => (prev - 1 + matchingMessages.length) % matchingMessages.length)
+    setCurrentMatchIndex(
+      (prev) => (prev - 1 + matchingMessages.length) % matchingMessages.length
+    )
   }
 
   const handleReply = (message: ChatMessage) => {
@@ -81,7 +93,10 @@ export function ChatMain({ className, showScrollbar = false }: ChatMainProps) {
     setForwardDialogOpen(true)
   }
 
-  const handleForwardConfirm = (targetChatIds: string[], message: ChatMessage) => {
+  const handleForwardConfirm = (
+    targetChatIds: string[],
+    message: ChatMessage
+  ) => {
     forwardMessage(targetChatIds, message)
     setForwardingMessage(null)
   }
@@ -106,7 +121,12 @@ export function ChatMain({ className, showScrollbar = false }: ChatMainProps) {
     const el = document.getElementById(`message-${messageId}`)
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "center" })
-      el.classList.add("ring-2", "ring-primary", "rounded-2xl", "transition-all")
+      el.classList.add(
+        "ring-2",
+        "ring-primary",
+        "rounded-2xl",
+        "transition-all"
+      )
       setTimeout(() => {
         el.classList.remove("ring-2", "ring-primary")
       }, 1500)
@@ -130,7 +150,9 @@ export function ChatMain({ className, showScrollbar = false }: ChatMainProps) {
       ? {
           id: replyingTo.id,
           senderName: replyingTo.senderName,
-          text: replyingTo.text || (replyingTo.attachment ? `[${replyingTo.attachment.type}]` : ""),
+          text:
+            replyingTo.text ||
+            (replyingTo.attachment ? `[${replyingTo.attachment.type}]` : ""),
         }
       : null
 
@@ -142,12 +164,14 @@ export function ChatMain({ className, showScrollbar = false }: ChatMainProps) {
     return (
       <main
         className={cn(
-          "relative flex h-full w-full min-w-0 flex-col items-center justify-center rounded-xl border bg-background text-center p-6",
+          "relative flex h-full w-full min-w-0 flex-col items-center justify-center rounded-xl border bg-background p-6 text-center",
           className
         )}
       >
-        <p className="text-sm font-medium text-foreground">No conversation selected</p>
-        <p className="text-xs text-muted-foreground mt-1">
+        <p className="text-sm font-medium text-foreground">
+          No conversation selected
+        </p>
+        <p className="mt-1 text-xs text-muted-foreground">
           Select a chat or start a new conversation.
         </p>
       </main>

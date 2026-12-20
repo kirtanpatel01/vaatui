@@ -34,4 +34,3 @@ export const chat15Messages: ChatMessage[] = [
     status: "read",
   },
 ]
-

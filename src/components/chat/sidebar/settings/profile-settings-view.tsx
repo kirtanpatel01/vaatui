@@ -1,5 +1,10 @@
 import { useState, useRef } from "react"
-import { IconArrowLeft, IconCamera, IconCheck, IconSparkles } from "@tabler/icons-react"
+import {
+  IconArrowLeft,
+  IconCamera,
+  IconCheck,
+  IconSparkles,
+} from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -76,14 +81,14 @@ export function ProfileSettingsView({ onBack }: ProfileSettingsViewProps) {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background text-foreground select-none">
+    <div className="flex h-full flex-col bg-background text-foreground select-none">
       {/* Header */}
-      <div className="flex h-14 shrink-0 items-center gap-2 px-4 border-b border-border/60 bg-muted/20">
+      <div className="flex h-14 shrink-0 items-center gap-2 border-b border-border/60 bg-muted/20 px-4">
         <Button
           variant="ghost"
           size="icon-xs"
           onClick={onBack}
-          className="text-muted-foreground hover:text-foreground cursor-pointer rounded-lg"
+          className="cursor-pointer rounded-lg text-muted-foreground hover:text-foreground"
           title="Back to Settings"
         >
           <IconArrowLeft className="size-4" />
@@ -94,7 +99,7 @@ export function ProfileSettingsView({ onBack }: ProfileSettingsViewProps) {
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto min-h-0 p-4 space-y-5 [scrollbar-width:thin]">
+      <div className="min-h-0 flex-1 [scrollbar-width:thin] space-y-5 overflow-y-auto p-4">
         {/* Avatar Section */}
         <div className="flex flex-col items-center">
           <input
@@ -106,9 +111,9 @@ export function ProfileSettingsView({ onBack }: ProfileSettingsViewProps) {
           />
           <div
             onClick={handleAvatarClick}
-            className="relative group/avatar cursor-pointer"
+            className="group/avatar relative cursor-pointer"
           >
-            <div className="size-24 rounded-full overflow-hidden bg-muted border-2 border-border shadow-md flex items-center justify-center font-bold text-2xl text-foreground">
+            <div className="flex size-24 items-center justify-center overflow-hidden rounded-full border-2 border-border bg-muted text-2xl font-bold text-foreground shadow-md">
               {currentUser.avatar ? (
                 <img
                   src={currentUser.avatar}
@@ -121,27 +126,27 @@ export function ProfileSettingsView({ onBack }: ProfileSettingsViewProps) {
             </div>
 
             {/* Change Avatar Overlay */}
-            <div className="absolute inset-0 rounded-full bg-background/60 opacity-0 group-hover/avatar:opacity-100 transition-opacity flex flex-col items-center justify-center text-foreground gap-1 backdrop-blur-2xs">
+            <div className="backdrop-blur-2xs absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-full bg-background/60 text-foreground opacity-0 transition-opacity group-hover/avatar:opacity-100">
               <IconCamera className="size-5" />
               <span className="text-sm font-medium">Change</span>
             </div>
           </div>
-          <p className="text-sm text-muted-foreground mt-2">
+          <p className="mt-2 text-sm text-muted-foreground">
             Click avatar to change profile picture
           </p>
         </div>
 
         {/* Thought Status Pill */}
         <div className="rounded-xl border border-border/60 bg-card p-3 shadow-2xs">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-semibold tracking-wider text-muted-foreground flex items-center gap-1">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="flex items-center gap-1 text-sm font-semibold tracking-wider text-muted-foreground">
               <IconSparkles className="size-3 text-primary" />
               Status / Thought
             </span>
             <button
               type="button"
               onClick={() => setIsEditingThought(!isEditingThought)}
-              className="text-sm text-primary hover:underline font-medium cursor-pointer"
+              className="cursor-pointer text-sm font-medium text-primary hover:underline"
             >
               {isEditingThought ? "Cancel" : "Change"}
             </button>
@@ -153,7 +158,7 @@ export function ProfileSettingsView({ onBack }: ProfileSettingsViewProps) {
                 value={thought}
                 onChange={(e) => setThought(e.target.value)}
                 placeholder="What's on your mind?"
-                className="text-sm h-8"
+                className="h-8 text-sm"
               />
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {PRESET_THOUGHTS.map((t) => (
@@ -161,7 +166,7 @@ export function ProfileSettingsView({ onBack }: ProfileSettingsViewProps) {
                     key={t}
                     type="button"
                     onClick={() => handlePresetThought(t)}
-                    className="text-sm px-2 py-0.5 rounded-full bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground border border-border/40 transition-colors cursor-pointer"
+                    className="cursor-pointer rounded-full border border-border/40 bg-muted px-2 py-0.5 text-sm text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground"
                   >
                     {t}
                   </button>
@@ -177,33 +182,33 @@ export function ProfileSettingsView({ onBack }: ProfileSettingsViewProps) {
 
         {/* Display Name */}
         <div className="space-y-1.5">
-          <label className="text-sm font-semibold tracking-wider text-muted-foreground block">
+          <label className="block text-sm font-semibold tracking-wider text-muted-foreground">
             Your Name
           </label>
           <Input
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
-            className="text-sm h-9"
+            className="h-9 text-sm"
           />
         </div>
 
         {/* Username */}
         <div className="space-y-1.5">
-          <label className="text-sm font-semibold tracking-wider text-muted-foreground block">
+          <label className="block text-sm font-semibold tracking-wider text-muted-foreground">
             Username
           </label>
           <Input
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="@username"
-            className="text-sm h-9"
+            className="h-9 text-sm"
           />
         </div>
 
         {/* About / Bio */}
         <div className="space-y-1.5">
-          <label className="text-sm font-semibold tracking-wider text-muted-foreground block">
+          <label className="block text-sm font-semibold tracking-wider text-muted-foreground">
             About
           </label>
           <Textarea
@@ -211,14 +216,14 @@ export function ProfileSettingsView({ onBack }: ProfileSettingsViewProps) {
             onChange={(e) => setBio(e.target.value)}
             placeholder="Write a few lines about yourself"
             rows={3}
-            className="text-sm resize-none"
+            className="resize-none text-sm"
           />
         </div>
 
         {/* Save Button */}
         <Button
           onClick={handleSave}
-          className="w-full h-9 text-sm gap-1.5 cursor-pointer"
+          className="h-9 w-full cursor-pointer gap-1.5 text-sm"
         >
           <IconCheck className="size-4" />
           <span>Save Profile Changes</span>

@@ -1,0 +1,79 @@
+---
+title: "Media Lightbox"
+description: "Full-screen media lightbox modal with zoom, rotation, forwarding, and download tools."
+toc:
+  - title: "Installation"
+    url: "#installation"
+    depth: 2
+  - title: "Usage"
+    url: "#usage"
+    depth: 2
+  - title: "API reference"
+    url: "#api-reference"
+    depth: 2
+---
+
+import sourceCode from "@/components/chat/details/tabs/media-lightbox-modal.tsx?raw"
+import UsageExample from "./examples/usage"
+import usageCode from "./examples/usage.tsx?raw"
+
+<CodePreview code={usageCode} language="tsx">
+  <UsageExample />
+</CodePreview>
+
+## Installation
+
+<ComponentInstallation
+  title="Media Lightbox"
+  registryName="media-lightbox-modal"
+  targetPath="components/chat/details/tabs/media-lightbox-modal.tsx"
+  sourceCode={sourceCode}
+  dependencies={["@tabler/icons-react","cn"]}
+  includeCnHelper={true}
+  docPath="/components/media-lightbox-modal.md"
+/>
+
+## Usage
+
+Import and render `MediaLightboxModal` in your chat interface:
+
+<CodeFileBlock
+  filename="components/chat/example.tsx"
+  language="tsx"
+  code={usageCode}
+  highlightLines={[2,30]}
+/>
+
+## API reference
+
+### MediaLightboxModal
+
+<PropsTable
+  items={[
+  {
+    "name": "media",
+    "type": "ChatMessage | null",
+    "typeDetail": "ChatMessage | null",
+    "description": "Required media prop."
+  },
+  {
+    "name": "allMedia",
+    "type": "ChatMessage[]",
+    "typeDetail": "ChatMessage[] | undefined",
+    "defaultValue": "[]",
+    "description": "Optional allMedia prop."
+  },
+  {
+    "name": "onClose",
+    "type": "() => void",
+    "typeDetail": "() => void",
+    "description": "Required onClose prop."
+  },
+  {
+    "name": "onSelectMedia",
+    "type": "(media: ChatMessage) => void",
+    "typeDetail": "(media: ChatMessage) => void | undefined",
+    "description": "Optional onSelectMedia prop."
+  }
+]}
+/>

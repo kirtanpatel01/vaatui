@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "details-header",
+  "title": "Details Header",
+  "description": "Top header bar for the chat details panel with close action.",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "src/components/chat/details/details-header.tsx",
+      "content": "import {\n  IconX,\n  IconInfoCircle,\n  IconUsers,\n  IconSpeakerphone,\n  IconArrowLeft,\n} from \"@tabler/icons-react\"\nimport { Button } from \"@/components/ui/button\"\nimport { type ChatType } from \"@/data/mock-contacts\"\n\nexport interface DetailsHeaderProps {\n  type: ChatType\n  onClose: () => void\n  view?: \"overview\" | \"media\"\n  onBack?: () => void\n}\n\nexport function DetailsHeader({\n  type,\n  onClose,\n  view = \"overview\",\n  onBack,\n}: DetailsHeaderProps) {\n  const isGroup = type === \"group\"\n  const isAnnouncement = type === \"announcement\"\n\n  if (view === \"media\") {\n    return (\n      <div className=\"flex h-14 shrink-0 items-center justify-between border-b px-3 bg-muted/20\">\n        <div className=\"flex items-center gap-1 min-w-0\">\n          <Button\n            variant=\"ghost\"\n            size=\"icon-xs\"\n            onClick={onBack}\n            className=\"text-muted-foreground hover:text-foreground cursor-pointer rounded-lg\"\n            title=\"Back to details\"\n            aria-label=\"Back to details\"\n          >\n            <IconArrowLeft className=\"size-4\" />\n          </Button>\n          <h3 className=\"text-sm font-semibold tracking-wider text-muted-foreground truncate ml-1\">\n            Media, links and docs\n          </h3>\n        </div>\n\n        <Button\n          variant=\"ghost\"\n          size=\"icon-xs\"\n          onClick={onClose}\n          className=\"text-muted-foreground hover:text-foreground cursor-pointer rounded-lg\"\n          title=\"Close details (Esc)\"\n          aria-label=\"Close details\"\n        >\n          <IconX className=\"size-4\" />\n        </Button>\n      </div>\n    )\n  }\n\n  return (\n    <div className=\"flex h-14 shrink-0 items-center justify-between border-b px-4 bg-muted/20\">\n      <div className=\"flex items-center gap-2 min-w-0\">\n        {isGroup ? (\n          <IconUsers className=\"size-4 text-muted-foreground shrink-0\" />\n        ) : isAnnouncement ? (\n          <IconSpeakerphone className=\"size-4 text-muted-foreground shrink-0\" />\n        ) : (\n          <IconInfoCircle className=\"size-4 text-muted-foreground shrink-0\" />\n        )}\n        <h3 className=\"text-sm font-semibold tracking-wider text-muted-foreground truncate\">\n          {isGroup ? \"Group Details\" : isAnnouncement ? \"Channel Details\" : \"Contact Details\"}\n        </h3>\n      </div>\n\n      <Button\n        variant=\"ghost\"\n        size=\"icon-xs\"\n        onClick={onClose}\n        className=\"text-muted-foreground hover:text-foreground cursor-pointer rounded-lg\"\n        title=\"Close details (Esc)\"\n        aria-label=\"Close details\"\n      >\n        <IconX className=\"size-4\" />\n      </Button>\n    </div>\n  )\n}\n\nexport default DetailsHeader\n",
+      "type": "registry:component",
+      "target": "components/chat/details/details-header.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -22,7 +22,10 @@ export const chat7Messages: ChatMessage[] = [
     timestamp: "10:30 am",
     date: "28 Oct 2026",
     isSentByMe: false,
-    reactions: [{ emoji: "🎉", count: 18 }, { emoji: "🚀", count: 12 }],
+    reactions: [
+      { emoji: "🎉", count: 18 },
+      { emoji: "🚀", count: 12 },
+    ],
   },
 
   // --- 1 Nov 2026 ---
@@ -46,7 +49,10 @@ export const chat7Messages: ChatMessage[] = [
     timestamp: "3:45 pm",
     date: "1 Nov 2026",
     isSentByMe: false,
-    reactions: [{ emoji: "✅", count: 15 }, { emoji: "🔥", count: 8 }],
+    reactions: [
+      { emoji: "✅", count: 15 },
+      { emoji: "🔥", count: 8 },
+    ],
   },
 
   // --- 5 Nov 2026 ---
@@ -72,7 +78,10 @@ export const chat7Messages: ChatMessage[] = [
     timestamp: "2:00 pm",
     date: "Monday",
     isSentByMe: false,
-    reactions: [{ emoji: "🚀", count: 28 }, { emoji: "❤️", count: 19 }],
+    reactions: [
+      { emoji: "🚀", count: 28 },
+      { emoji: "❤️", count: 19 },
+    ],
   },
   {
     id: "ann_3",
